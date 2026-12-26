@@ -3,3 +3,10 @@ blind language model or the second coder began. The codes are published once
 the second coder has finished.
 
 949adcefdde6fef3ebcd7908cd09800670bde7016dadedf5e762b29f20f6cfcd
+
+SHA-256 of the blind language model's codes (run 1, then run 2), fixed before
+the second coder had finished. An earlier pair of runs was discarded unused,
+because the model had been shown some of the practice answers.
+
+8b43a1b40a154c602113a2fd553bbeb0da11cfbc2c182ee1f2febc06cae9b5fb
+ca15c83f4d3d722ff296e63b91e57b908aff6944959a943bda1966ec8c0af9fa
