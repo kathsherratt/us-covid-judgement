@@ -1,0 +1,300 @@
+week,state,logged
+2021-03-08,US,median
+2021-03-08,Colorado,median
+2021-03-08,California,median
+2021-03-08,Missouri,median
+2021-03-08,Texas,median
+2021-03-15,Oklahoma,Timeseries
+2021-03-15,Idaho,Rt
+2021-03-15,Michigan,Rt
+2021-03-15,Virginia,Rt
+2021-03-15,Minnesota,Case convolution
+2021-03-22,Virginia,mean
+2021-03-22,New Jersey,median
+2021-03-22,Minnesota,median
+2021-03-22,Michigan,median
+2021-03-29,New York,mean
+2021-03-29,New Jersey,median
+2021-03-29,Georgia,median
+2021-03-29,District of Columbia,Rt
+2021-03-29,Colorado,Rt
+2021-03-29,Connecticut,Rt
+2021-03-29,Florida,Rt
+2021-03-29,Delaware,Rt
+2021-03-29,Minnesota,Rt
+2021-03-29,Michigan,Rt
+2021-03-29,Pennsylvania,Rt
+2021-04-05,Michigan,Timeseries
+2021-04-05,New Jersey,Timeseries
+2021-04-05,North Dakota,Timeseries
+2021-04-05,Pennsylvania,Timeseries
+2021-04-05,US,Timeseries
+2021-04-05,Illinois,Rt
+2021-04-05,Massachusetts,Rt
+2021-04-05,Indiana,Rt
+2021-04-05,Maryland,Rt
+2021-04-05,New Hampshire,Rt
+2021-04-05,Minnesota,Rt
+2021-04-12,Massachusetts,median
+2021-04-12,Nevada,median
+2021-04-12,New Jersey,median
+2021-04-12,Puerto Rico,median
+2021-04-12,California,Case convolution
+2021-04-19,Alabama,mean
+2021-04-19,Colorado,mean
+2021-04-19,District of Columbia,mean
+2021-04-19,Georgia,mean
+2021-04-19,Hawaii,mean
+2021-04-19,Illinois,mean
+2021-04-19,Minnesota,mean
+2021-04-19,New Hampshire,mean
+2021-04-19,New Jersey,mean
+2021-04-19,Pennsylvania,mean
+2021-04-19,Texas,mean
+2021-04-19,Vermont,mean
+2021-04-19,Wisconsin,mean
+2021-04-19,US,mean
+2021-04-19,Florida,median
+2021-04-19,Maryland,median
+2021-04-19,Massachusetts,median
+2021-04-19,Mississippi,median
+2021-04-19,New York,median
+2021-04-26,Maryland,Rt
+2021-04-26,Michigan,Rt
+2021-04-26,Oklahoma,Rt
+2021-04-26,Ohio,Rt
+2021-04-26,US,Rt
+2021-05-03,Oklahoma,Rt
+2021-05-10,Arkansas,Rt
+2021-05-10,Florida,Rt
+2021-05-10,Michigan,Rt
+2021-05-10,New Jersey,Rt
+2021-05-10,Texas,Rt
+2021-05-10,Pennsylvania,Rt
+2021-05-10,US,Rt
+2021-05-17,Alabama,Rt
+2021-05-17,Illinois,Rt
+2021-05-24,Alabama,Rt
+2021-05-24,Colorado,Rt
+2021-05-24,Connecticut,Rt
+2021-05-24,Illinois,Rt
+2021-05-24,Minnesota,Rt
+2021-05-24,Pennsylvania,Rt
+2021-05-24,Washington,Rt
+2021-05-31,Illinois,Rt
+2021-05-31,Pennsylvania,Rt
+2021-05-31,US,Rt
+2021-05-31,Georgia,Rt
+2021-05-31,Maryland,Rt
+2021-06-07,Wisconsin,Rt
+2021-06-14,Maryland,Rt
+2021-06-21,Maryland,Rt
+2021-06-21,California,Rt
+2021-07-05,Florida,Rt
+2021-07-12,Alabama,median
+2021-07-12,Alaska,median
+2021-07-12,Arizona,median
+2021-07-12,Arkansas,median
+2021-07-12,California,median
+2021-07-12,Colorado,median
+2021-07-12,Connecticut,median
+2021-07-12,Delaware,median
+2021-07-12,District of Columbia,median
+2021-07-12,Florida,median
+2021-07-12,Georgia,median
+2021-07-12,Hawaii,median
+2021-07-12,Idaho,median
+2021-07-12,Illinois,median
+2021-07-12,Indiana,median
+2021-07-12,Iowa,median
+2021-07-12,Kansas,median
+2021-07-12,Kentucky,median
+2021-07-12,Louisiana,median
+2021-07-12,Maine,median
+2021-07-12,Maryland,median
+2021-07-12,Massachusetts,median
+2021-07-12,Michigan,median
+2021-07-12,Minnesota,median
+2021-07-12,Mississippi,median
+2021-07-12,Missouri,median
+2021-07-12,Montana,median
+2021-07-12,Nebraska,median
+2021-07-12,Nevada,median
+2021-07-12,New Hampshire,median
+2021-07-12,New Jersey,median
+2021-07-12,New Mexico,median
+2021-07-12,New York,median
+2021-07-12,North Carolina,median
+2021-07-12,North Dakota,median
+2021-07-12,Ohio,median
+2021-07-12,Oklahoma,median
+2021-07-12,Oregon,median
+2021-07-12,Pennsylvania,median
+2021-07-12,Rhode Island,median
+2021-07-12,South Carolina,median
+2021-07-12,South Dakota,median
+2021-07-12,Tennessee,median
+2021-07-12,Texas,median
+2021-07-12,Utah,median
+2021-07-12,Vermont,median
+2021-07-12,Virginia,median
+2021-07-12,Washington,median
+2021-07-12,West Virginia,median
+2021-07-12,Wisconsin,median
+2021-07-12,Wyoming,median
+2021-07-12,American Samoa,median
+2021-07-12,Guam,median
+2021-07-12,Northern Mariana Islands,median
+2021-07-12,Puerto Rico,median
+2021-07-12,U.S. Minor Outlying Islands,median
+2021-07-12,Virgin Islands,median
+2021-07-12,US,median
+2021-07-19,Alabama,median
+2021-07-19,Alaska,median
+2021-07-19,Arizona,median
+2021-07-19,Arkansas,median
+2021-07-19,California,median
+2021-07-19,Colorado,median
+2021-07-19,Connecticut,median
+2021-07-19,Delaware,median
+2021-07-19,District of Columbia,median
+2021-07-19,Florida,median
+2021-07-19,Georgia,median
+2021-07-19,Hawaii,median
+2021-07-19,Idaho,median
+2021-07-19,Illinois,median
+2021-07-19,Indiana,median
+2021-07-19,Iowa,median
+2021-07-19,Kansas,median
+2021-07-19,Kentucky,median
+2021-07-19,Louisiana,median
+2021-07-19,Maine,median
+2021-07-19,Maryland,median
+2021-07-19,Massachusetts,median
+2021-07-19,Michigan,median
+2021-07-19,Minnesota,median
+2021-07-19,Mississippi,median
+2021-07-19,Missouri,median
+2021-07-19,Montana,median
+2021-07-19,Nebraska,median
+2021-07-19,Nevada,median
+2021-07-19,New Hampshire,median
+2021-07-19,New Jersey,median
+2021-07-19,New Mexico,median
+2021-07-19,New York,median
+2021-07-19,North Carolina,median
+2021-07-19,North Dakota,median
+2021-07-19,Ohio,median
+2021-07-19,Oklahoma,median
+2021-07-19,Oregon,median
+2021-07-19,Pennsylvania,median
+2021-07-19,Rhode Island,median
+2021-07-19,South Carolina,median
+2021-07-19,South Dakota,median
+2021-07-19,Tennessee,median
+2021-07-19,Texas,median
+2021-07-19,Utah,median
+2021-07-19,Vermont,median
+2021-07-19,Virginia,median
+2021-07-19,Washington,median
+2021-07-19,West Virginia,median
+2021-07-19,Wisconsin,median
+2021-07-19,Wyoming,median
+2021-07-19,American Samoa,median
+2021-07-19,Guam,median
+2021-07-19,Northern Mariana Islands,median
+2021-07-19,Puerto Rico,median
+2021-07-19,U.S. Minor Outlying Islands,median
+2021-07-19,Virgin Islands,median
+2021-07-19,US,median
+2021-07-26,Alabama,median
+2021-07-26,Alaska,median
+2021-07-26,Arizona,median
+2021-07-26,Arkansas,median
+2021-07-26,California,median
+2021-07-26,Colorado,median
+2021-07-26,Connecticut,median
+2021-07-26,Delaware,median
+2021-07-26,District of Columbia,median
+2021-07-26,Florida,median
+2021-07-26,Georgia,median
+2021-07-26,Hawaii,median
+2021-07-26,Idaho,median
+2021-07-26,Illinois,median
+2021-07-26,Indiana,median
+2021-07-26,Iowa,median
+2021-07-26,Kansas,median
+2021-07-26,Kentucky,median
+2021-07-26,Louisiana,median
+2021-07-26,Maine,median
+2021-07-26,Maryland,median
+2021-07-26,Massachusetts,median
+2021-07-26,Michigan,median
+2021-07-26,Minnesota,median
+2021-07-26,Mississippi,median
+2021-07-26,Missouri,median
+2021-07-26,Montana,median
+2021-07-26,Nebraska,median
+2021-07-26,Nevada,median
+2021-07-26,New Hampshire,median
+2021-07-26,New Jersey,median
+2021-07-26,New Mexico,median
+2021-07-26,New York,median
+2021-07-26,North Carolina,median
+2021-07-26,North Dakota,median
+2021-07-26,Ohio,median
+2021-07-26,Oklahoma,median
+2021-07-26,Oregon,median
+2021-07-26,Pennsylvania,median
+2021-07-26,Rhode Island,median
+2021-07-26,South Carolina,median
+2021-07-26,South Dakota,median
+2021-07-26,Tennessee,median
+2021-07-26,Texas,median
+2021-07-26,Utah,median
+2021-07-26,Vermont,median
+2021-07-26,Virginia,median
+2021-07-26,Washington,median
+2021-07-26,West Virginia,median
+2021-07-26,Wisconsin,median
+2021-07-26,Wyoming,median
+2021-07-26,American Samoa,median
+2021-07-26,Guam,median
+2021-07-26,Northern Mariana Islands,median
+2021-07-26,Puerto Rico,median
+2021-07-26,U.S. Minor Outlying Islands,median
+2021-07-26,Virgin Islands,median
+2021-07-26,US,median
+2021-08-02,Michigan,median
+2021-08-02,Massachusetts,median
+2021-08-02,Georgia,median
+2021-08-02,North Carolina,median
+2021-08-02,Tennessee,median
+2021-08-02,Wisconsin,median
+2021-10-04,Ohio,Timeseries
+2021-10-11,Colorado,median
+2021-10-11,Ohio,Timeseries
+2021-10-18,Arkansas,median
+2021-10-25,Arkansas,median
+2021-10-25,Ohio,median
+2021-11-08,Arkansas,median
+2021-11-08,Iowa,median
+2021-11-08,New Hampshire,median
+2021-11-15,Arizona,median
+2021-11-15,California,median
+2021-11-15,Iowa,median
+2021-11-15,Ohio,median
+2021-11-15,Pennsylvania,median
+2021-11-22,Florida,median
+2021-11-22,Iowa,median
+2021-11-22,Michigan,median
+2021-11-22,Missouri,median
+2021-12-06,Kansas,Timeseries
+2021-12-13,Iowa,Timeseries
+2021-12-27,Tennessee,Case convolution
+2022-01-10,Montana,Rt
+2022-01-10,Tennessee,Rt
+2022-01-17,Ohio,Timeseries
+2022-02-07,Tennessee,Timeseries
+2022-02-14,Tennessee,Timeseries
+2022-02-28,Florida,Rt

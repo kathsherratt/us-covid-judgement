@@ -53,3 +53,9 @@ rsconnect/
 src/*.o
 src/*.so
 src/*.dll
+
+# Source files downloaded by R/00-get-forecasts.R
+data-raw/
+
+# Private evidence: never commit
+private/

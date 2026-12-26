@@ -1,0 +1,11 @@
+Package: uscovidjudgement
+Title: Human Judgement in Selecting COVID-19 Forecasts
+Version: 0.0.1
+Imports:
+    data.table,
+    ggplot2,
+    lme4,
+    scoringutils,
+    knitr,
+    rmarkdown,
+    R.utils
