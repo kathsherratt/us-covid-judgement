@@ -27,7 +27,7 @@ source("R/01-decisions.R")
 ```
 
 `R/00-get-forecasts.R` is only needed to recreate `data/forecasts.csv.gz`, and
-downloads about 1.5 GB.
+downloads about 1 GB.
 
 ## Types of decision
 
