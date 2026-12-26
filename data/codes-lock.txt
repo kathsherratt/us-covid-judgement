@@ -1,0 +1,5 @@
+SHA-256 of the first coder's codes for all 80 statements, fixed before the
+blind language model or the second coder began. The codes are published once
+the second coder has finished.
+
+949adcefdde6fef3ebcd7908cd09800670bde7016dadedf5e762b29f20f6cfcd
