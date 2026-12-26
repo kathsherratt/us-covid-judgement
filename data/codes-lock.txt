@@ -15,3 +15,9 @@ Round two, codebook version 2. SHA-256 of the first coder's codes, fixed before
 the blind language model or the second coder began.
 
 75114d90dd82c953a11a0c76b67d67d3edfc99cd73ea2c44d771e59b9f20d41f
+
+Round two, blind language model (run 1, then run 2), fixed before the second
+coder had finished.
+
+e52d5a9dd3cfa878b873aabebc9fed2123e6c1315671cc72225d91e12cbeb5d3
+37306de48408f5426b079e10bf1d7754d29bb33666e6d533a69867b22bea885e
