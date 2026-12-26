@@ -1,7 +1,7 @@
 # Codebook: why reviewers doubted a forecast
 
-**Status: frozen** after practice coding on five statements, and before any scoring.
-See [practice round](#practice-round).
+**Status: version 2, frozen** after one round of coding, and before any scoring.
+See [practice round](#practice-round) and [round one](#round-one).
 
 ## Framework
 
@@ -33,7 +33,7 @@ More than one can apply.
 
 | Code | Use when the words say | Invented example |
 |---|---|---|
-| `level` | Too high, too low, far from the data, wrong trend, too steep | "Drops to zero in two weeks, no way" |
+| `level` | The forecast is too high, too low, far from the data, the wrong trend or too steep | "Drops to zero in two weeks, no way" |
 | `wide` | Uncertainty is too large | "The ribbon fills the whole plot" |
 | `narrow` | Uncertainty is too small | "Far too sure of itself" |
 | `none` | Only general words | "This one looks strange" |
@@ -44,18 +44,25 @@ One main code, and one second code if needed.
 
 | Code | Use when the words point to | Invented example |
 |---|---|---|
-| `information` | The data: spikes, backlogs, missing or revised reports, in cases or deaths | "They added 300 old deaths on Tuesday" |
-| `rigour` | The model or ensemble: poor weights, known instability, a missing part | "This model always overshoots" |
-| `volatility` | The epidemic: cases and deaths diverging, vaccination, a turning point | "Cases are up but deaths are still falling" |
+| `information` | Faulty data: spikes, backlogs, missing or revised reports, in cases or deaths | "They added 300 old deaths on Tuesday" |
+| `rigour` | Doubt about a model behind the default, or about how an ensemble was weighted or run. This can be a fault or only an opinion | "I don't trust the growth model here" |
+| `volatility` | The epidemic: cases and deaths diverging, models pulling apart, vaccination, a turning point | "Cases are up but deaths are still falling" |
 | `none` | No cause given | "I'd swap this one" |
 
-## C. How strong was the doubt?
+## Model doubted
 
-| Code | Use when | Invented example |
-|---|---|---|
-| `clear` | Strong wording, or described as needing change | "We can't send this" |
-| `marginal` | Called minor or a judgement call, or another reviewer disagreed | "Could go either way" |
-| `unclear` | Neither | "Suggest the median here" |
+Always recorded, whatever the code in part B: `qra`, `median`, `mean`, `rt`,
+`timeseries` or `convolution`. More than one can apply.
+
+- Record the most specific model the message doubts. If an ensemble is said to
+  lean too heavily on one model, record that model and not the ensemble.
+- If no model is singled out, record the default for that week.
+
+## C. Was the doubt marginal?
+
+`yes` if the message calls the doubt or the change an opinion, subjective, a
+judgement call, marginal, minor, or fine to leave, or if reviewers disagreed
+about whether to change. This holds even alongside strong wording. Otherwise `no`.
 
 ## Flag: no usable default
 
@@ -69,20 +76,24 @@ replacing them was not a judgement about a forecast.
 2. If a message gives a chain of causes, the main code is whatever set the others
    off, not whatever is mentioned first. Bad data that upsets a model is
    `information`, with `rigour` second.
-3. Cases and deaths moving in different directions is always `volatility`. If a
-   model fault follows from it, `rigour` is second. `information` is kept for
-   faulty data.
-4. `rigour` needs a named fault, such as an ensemble leaning too heavily on one
-   model. Saying only that the default looks wrong is `none`.
-5. "Too optimistic" or "too pessimistic" is `level`. `narrow` needs words about
+3. Cases and deaths moving in different directions is always `volatility`. So are
+   models pulling in different directions. If one model is also blamed, `rigour`
+   is second.
+4. If one model is singled out as out of line with the rest, that is `rigour`
+   and not `volatility`.
+5. Saying only that the default looks wrong is `none`: part A already records
+   that. `rigour` needs the message to point behind the default, to a model that
+   feeds it or to how it was weighted or run.
+6. Models disagreeing with each other is not enough for `level`. The message must
+   say how the default, or a model singled out as the problem, was off.
+7. "Too optimistic" or "too pessimistic" is `level`. `narrow` needs words about
    uncertainty.
-6. Words such as "wild" or "mad" count for part A only if the message says what
-   was wild. They can still count as `clear` for part C.
-7. A near miss is not automatically `marginal`. Strength comes from the wording.
-   If reviewers disagreed about whether to change, code `marginal`.
+8. Words such as "wild", "mad" or "way off" count for part A only if the message
+   says what was wild.
+9. A near miss is not automatically marginal. Code the wording.
 
-Agreement between coders is measured on part A, the main code in part B, and
-part C. Second codes are descriptive only.
+Agreement between coders is measured on part A, the main code in part B, the
+model doubted, and part C. Second codes are descriptive only.
 
 ## Practice round
 
@@ -96,5 +107,23 @@ figures.
 | B. Main reason for doubt | 3 of 5 |
 | C. Strength | 5 of 5 |
 
-The differences led to rules 3, 4 and 5, and to the clearer wording of rule 2.
-Rule 6 was added at the same time.
+The differences led to clearer rules on chains of causes, on cases and deaths
+diverging, on naming a cause, and on "too optimistic".
+
+## Round one
+
+The first coder and a blind language model coded all statements with version 1.
+The second coder coded a random 20. In version 1, `rigour` needed a named fault,
+part C was `clear`, `marginal` or `unclear`, and the model doubted was not
+recorded.
+
+| Part, first and second coder | Exact matches | Kappa |
+|---|---|---|
+| A. What looked unbelievable | 15 of 20 | 0.57 |
+| B. Main reason for doubt | 15 of 20 | 0.67 |
+| C. Strength | 7 of 20 | 0.09 |
+
+Version 2 changes the meaning of `rigour`, records the model doubted, codes
+models pulling apart as `volatility`, tightens `level`, and reduces part C to
+marginal or not. Everything is then recoded, and the second coder codes new
+statements. All pairs of coders are in `data/coding-agreement-round1.csv`.
