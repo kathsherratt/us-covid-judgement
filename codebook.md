@@ -1,6 +1,7 @@
 # Codebook: why reviewers doubted a forecast
 
-**Status: draft.** To be frozen after practice coding, and before any scoring.
+**Status: frozen** after practice coding on five statements, and before any scoring.
+See [practice round](#practice-round).
 
 ## Framework
 
@@ -65,6 +66,35 @@ replacing them was not a judgement about a forecast.
 
 1. Code only what the words say. Do not infer from the plot, or from what
    happened next.
-2. If a message gives a chain of causes, the main code is the first cause. Bad
-   data that upsets a model is `information`, with `rigour` second.
-3. A near miss is not automatically `marginal`. Strength comes from the wording.
+2. If a message gives a chain of causes, the main code is whatever set the others
+   off, not whatever is mentioned first. Bad data that upsets a model is
+   `information`, with `rigour` second.
+3. Cases and deaths moving in different directions is always `volatility`. If a
+   model fault follows from it, `rigour` is second. `information` is kept for
+   faulty data.
+4. `rigour` needs a named fault, such as an ensemble leaning too heavily on one
+   model. Saying only that the default looks wrong is `none`.
+5. "Too optimistic" or "too pessimistic" is `level`. `narrow` needs words about
+   uncertainty.
+6. Words such as "wild" or "mad" count for part A only if the message says what
+   was wild. They can still count as `clear` for part C.
+7. A near miss is not automatically `marginal`. Strength comes from the wording.
+   If reviewers disagreed about whether to change, code `marginal`.
+
+Agreement between coders is measured on part A, the main code in part B, and
+part C. Second codes are descriptive only.
+
+## Practice round
+
+Two coders separately coded five statements with the draft codebook. These, and
+four others already discussed between the coders, are left out of the agreement
+figures.
+
+| Part | Exact matches |
+|---|---|
+| A. What looked unbelievable | 3 of 5 |
+| B. Main reason for doubt | 3 of 5 |
+| C. Strength | 5 of 5 |
+
+The differences led to rules 3, 4 and 5, and to the clearer wording of rule 2.
+Rule 6 was added at the same time.
