@@ -10,3 +10,8 @@ because the model had been shown some of the practice answers.
 
 8b43a1b40a154c602113a2fd553bbeb0da11cfbc2c182ee1f2febc06cae9b5fb
 ca15c83f4d3d722ff296e63b91e57b908aff6944959a943bda1966ec8c0af9fa
+
+Round two, codebook version 2. SHA-256 of the first coder's codes, fixed before
+the blind language model or the second coder began.
+
+75114d90dd82c953a11a0c76b67d67d3edfc99cd73ea2c44d771e59b9f20d41f
