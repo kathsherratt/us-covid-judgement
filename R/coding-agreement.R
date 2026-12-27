@@ -1,11 +1,7 @@
-# Agreement between coders, on part A, the main code in part B, and part C.
-# Practice and discussed statements are left out.
+# Agreement between coders in each round of coding.
+# Practice and discussed statements are left out. In round two, the second
+# coder's statements are new; the blind model is also compared on all 71.
 library(data.table)
-
-codes <- fread("data/codes-round1.csv", colClasses = "character")
-codes <- codes[round == "1" & !use %in% c("practice", "discussed")]
-# Part C again, as marginal or not
-codes[, marginal := ifelse(C == "marginal", "yes", "no")]
 
 kappa <- function(x, y) {
   levels <- union(x, y)
@@ -14,7 +10,7 @@ kappa <- function(x, y) {
   (sum(diag(p)) - expected) / (1 - expected)
 }
 
-compare <- function(one, two, part) {
+compare <- function(codes, one, two, part) {
   both <- merge(codes[coder == one], codes[coder == two], by = "statement")
   x <- both[[paste0(part, ".x")]]
   y <- both[[paste0(part, ".y")]]
@@ -25,8 +21,26 @@ compare <- function(one, two, part) {
 pairs <- list(c("first", "second"), c("second", "blind-1"),
               c("second", "blind-2"), c("first", "blind-1"),
               c("first", "blind-2"), c("blind-1", "blind-2"))
-agreement <- rbindlist(lapply(pairs, function(p) {
-  rbindlist(lapply(c("A", "B", "C", "marginal"), compare, one = p[1], two = p[2]))
-}))
-fwrite(agreement, "data/coding-agreement-round1.csv")
-print(agreement)
+
+agreement <- function(codes, parts) {
+  codes <- codes[!use %in% c("practice", "discussed")]
+  rbindlist(lapply(pairs, function(p) {
+    rbindlist(lapply(parts, function(x) compare(codes, p[1], p[2], x)))
+  }))
+}
+
+one <- fread("data/codes-round1.csv", colClasses = "character")[round == "1"]
+# Part C again, as marginal or not
+one[, marginal := ifelse(C == "marginal", "yes", "no")]
+fwrite(agreement(one, c("A", "B", "C", "marginal")),
+       "data/coding-agreement-round1.csv")
+
+two <- fread("data/codes-round2.csv", colClasses = "character")
+# Whether each single model was doubted, whatever else was
+for (m in c("convolution", "timeseries", "rt")) {
+  two[, (m) := ifelse(grepl(m, model, fixed = TRUE), "yes", "no")]
+}
+result <- agreement(two, c("A", "B", "model", "convolution", "timeseries", "rt",
+                           "marginal"))
+fwrite(result, "data/coding-agreement-round2.csv")
+print(result)

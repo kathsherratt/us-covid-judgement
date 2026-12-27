@@ -1,0 +1,253 @@
+statement,week,states,use,coder,A,B,B2,model,marginal,no_default
+S01,2021-02-22,Iowa,,first,none,rigour,,convolution,yes,no
+S01,2021-02-22,Iowa,,blind-1,none,rigour,,convolution,yes,no
+S01,2021-02-22,Iowa,,blind-2,none,rigour,,convolution,yes,no
+S02,2021-02-22,Virginia,round 2 sample,first,none,information,rigour,timeseries+convolution,no,no
+S02,2021-02-22,Virginia,round 2 sample,second,none,rigour,,qra+timeseries+convolution,no,
+S02,2021-02-22,Virginia,round 2 sample,blind-1,none,information,rigour,convolution,no,no
+S02,2021-02-22,Virginia,round 2 sample,blind-2,none,information,rigour,convolution,no,no
+S03,2021-03-01,Colorado; Hawaii; Maine; Utah; Virginia; District of Columbia; Texas; Iowa,,first,wide,none,,qra,no,no
+S03,2021-03-01,Colorado; Hawaii; Maine; Utah; Virginia; District of Columbia; Texas; Iowa,,blind-1,wide,none,,qra,no,no
+S03,2021-03-01,Colorado; Hawaii; Maine; Utah; Virginia; District of Columbia; Texas; Iowa,,blind-2,wide,none,,qra,no,no
+S04,2021-03-01,Delaware,,first,none,information,rigour,qra,no,no
+S04,2021-03-01,Delaware,,blind-1,none,information,,qra,no,no
+S04,2021-03-01,Delaware,,blind-2,none,information,,qra,no,no
+S05,2021-03-01,Ohio; Rhode Island,,first,none,none,,qra,no,no
+S05,2021-03-01,Ohio; Rhode Island,,blind-1,none,none,,qra,no,no
+S05,2021-03-01,Ohio; Rhode Island,,blind-2,none,none,,qra,no,no
+S06,2021-03-01,New Hampshire,round 1 sample,first,none,volatility,,qra,no,no
+S06,2021-03-01,New Hampshire,round 1 sample,blind-1,level,volatility,,qra,no,no
+S06,2021-03-01,New Hampshire,round 1 sample,blind-2,level,volatility,,qra,no,no
+S07,2021-03-01,Arkansas,round 1 sample,first,wide,information,rigour,convolution,no,no
+S07,2021-03-01,Arkansas,round 1 sample,blind-1,wide,information,rigour,convolution,no,no
+S07,2021-03-01,Arkansas,round 1 sample,blind-2,wide,information,rigour,convolution,no,no
+S08,2021-03-08,California; Missouri; Texas,round 2 sample,first,level+wide,none,,qra,no,no
+S08,2021-03-08,California; Missouri; Texas,round 2 sample,second,level+wide,none,,qra,no,
+S08,2021-03-08,California; Missouri; Texas,round 2 sample,blind-1,level+wide,none,,qra,no,no
+S08,2021-03-08,California; Missouri; Texas,round 2 sample,blind-2,level+wide,none,,qra,no,no
+S09,2021-03-08,US,round 1 sample,first,level,none,,qra,no,no
+S09,2021-03-08,US,round 1 sample,blind-1,level,none,,qra,no,no
+S09,2021-03-08,US,round 1 sample,blind-2,level,none,,qra,no,no
+S10,2021-03-08,Colorado,,first,none,none,,qra,no,no
+S10,2021-03-08,Colorado,,blind-1,none,none,,qra,no,no
+S10,2021-03-08,Colorado,,blind-2,none,none,,qra,no,no
+S11,2021-03-15,Idaho; Oklahoma,,first,level,none,,median,no,no
+S11,2021-03-15,Idaho; Oklahoma,,blind-1,level,none,,median,no,no
+S11,2021-03-15,Idaho; Oklahoma,,blind-2,level,none,,median,no,no
+S12,2021-03-15,Michigan,round 1 sample,first,level,none,,median,no,no
+S12,2021-03-15,Michigan,round 1 sample,blind-1,level,none,,median,no,no
+S12,2021-03-15,Michigan,round 1 sample,blind-2,level,none,,median,no,no
+S13,2021-03-15,Minnesota,,first,none,information,,median,no,no
+S13,2021-03-15,Minnesota,,blind-1,none,information,,median,no,no
+S13,2021-03-15,Minnesota,,blind-2,none,information,,median,no,no
+S14,2021-03-15,Virginia,,first,none,information,,median,no,no
+S14,2021-03-15,Virginia,,blind-1,none,information,,median,no,no
+S14,2021-03-15,Virginia,,blind-2,none,information,,median,no,no
+S15,2021-03-22,New Jersey; Minnesota; Michigan; Virginia,round 1 sample,first,none,none,,qra,yes,no
+S15,2021-03-22,New Jersey; Minnesota; Michigan; Virginia,round 1 sample,blind-1,none,none,,qra,yes,no
+S15,2021-03-22,New Jersey; Minnesota; Michigan; Virginia,round 1 sample,blind-2,none,none,,qra,yes,no
+S16,2021-03-29,Colorado; Connecticut; Delaware; District of Columbia; Florida; Michigan; Pennsylvania; New York; Georgia,round 1 sample,first,none,volatility,,qra,yes,no
+S16,2021-03-29,Colorado; Connecticut; Delaware; District of Columbia; Florida; Michigan; Pennsylvania; New York; Georgia,round 1 sample,blind-1,none,volatility,,qra,yes,no
+S16,2021-03-29,Colorado; Connecticut; Delaware; District of Columbia; Florida; Michigan; Pennsylvania; New York; Georgia,round 1 sample,blind-2,none,volatility,,qra,yes,no
+S17,2021-03-29,New Jersey,practice,first,none,volatility,,qra,no,no
+S17,2021-03-29,New Jersey,practice,blind-1,none,volatility,,qra,no,no
+S17,2021-03-29,New Jersey,practice,blind-2,none,volatility,,qra,no,no
+S18,2021-03-29,Minnesota,,first,none,information,,qra,no,no
+S18,2021-03-29,Minnesota,,blind-1,none,information,,qra,no,no
+S18,2021-03-29,Minnesota,,blind-2,none,information,,qra,no,no
+S19,2021-03-29,Illinois; Maryland; Massachusetts; West Virginia,round 2 sample,first,none,none,,qra,yes,no
+S19,2021-03-29,Illinois; Maryland; Massachusetts; West Virginia,round 2 sample,second,none,none,,qra,yes,
+S19,2021-03-29,Illinois; Maryland; Massachusetts; West Virginia,round 2 sample,blind-1,none,none,,qra,yes,no
+S19,2021-03-29,Illinois; Maryland; Massachusetts; West Virginia,round 2 sample,blind-2,none,none,,qra,yes,no
+S20,2021-04-05,Illinois; Indiana; Maryland; Massachusetts; New Hampshire; Minnesota; Michigan; New Jersey; North Dakota; Pennsylvania; US,round 1 sample,first,level,volatility,rigour,convolution,no,no
+S20,2021-04-05,Illinois; Indiana; Maryland; Massachusetts; New Hampshire; Minnesota; Michigan; New Jersey; North Dakota; Pennsylvania; US,round 1 sample,blind-1,level,rigour,volatility,convolution,no,no
+S20,2021-04-05,Illinois; Indiana; Maryland; Massachusetts; New Hampshire; Minnesota; Michigan; New Jersey; North Dakota; Pennsylvania; US,round 1 sample,blind-2,level,volatility,rigour,convolution,no,no
+S21,2021-04-12,California,round 2 sample,first,none,volatility,information,qra,no,no
+S21,2021-04-12,California,round 2 sample,second,none,rigour,,rt,no,
+S21,2021-04-12,California,round 2 sample,blind-1,none,information,rigour,rt,no,no
+S21,2021-04-12,California,round 2 sample,blind-2,none,information,rigour,rt,no,no
+S22,2021-04-12,Arizona; Illinois; Florida; Washington,round 1 sample,first,none,volatility,information,qra,yes,no
+S22,2021-04-12,Arizona; Illinois; Florida; Washington,round 1 sample,blind-1,none,information,volatility,qra,yes,no
+S22,2021-04-12,Arizona; Illinois; Florida; Washington,round 1 sample,blind-2,none,information,volatility,qra,yes,no
+S23,2021-04-12,Massachusetts; Puerto Rico,,first,none,none,,qra,no,no
+S23,2021-04-12,Massachusetts; Puerto Rico,,blind-1,none,none,,qra,no,no
+S23,2021-04-12,Massachusetts; Puerto Rico,,blind-2,none,none,,qra,no,no
+S24,2021-04-12,Nevada,round 2 sample,first,none,information,,qra,yes,no
+S24,2021-04-12,Nevada,round 2 sample,second,none,information,,qra,yes,
+S24,2021-04-12,Nevada,round 2 sample,blind-1,none,information,,qra,yes,no
+S24,2021-04-12,Nevada,round 2 sample,blind-2,none,information,,qra,yes,no
+S25,2021-04-12,New Jersey,,first,none,rigour,,qra,no,no
+S25,2021-04-12,New Jersey,,blind-1,none,rigour,,qra,no,no
+S25,2021-04-12,New Jersey,,blind-2,none,rigour,,qra,no,no
+S26,2021-04-19,Alabama; Colorado; District of Columbia; Georgia; Hawaii; Illinois; Minnesota; New Jersey; Pennsylvania; Texas; Vermont; Wisconsin; Florida; Mississippi; Michigan; Missouri,,first,none,none,,qra,yes,no
+S26,2021-04-19,Alabama; Colorado; District of Columbia; Georgia; Hawaii; Illinois; Minnesota; New Jersey; Pennsylvania; Texas; Vermont; Wisconsin; Florida; Mississippi; Michigan; Missouri,,blind-1,none,none,,qra,yes,no
+S26,2021-04-19,Alabama; Colorado; District of Columbia; Georgia; Hawaii; Illinois; Minnesota; New Jersey; Pennsylvania; Texas; Vermont; Wisconsin; Florida; Mississippi; Michigan; Missouri,,blind-2,none,none,,qra,yes,no
+S27,2021-04-19,Massachusetts; Maryland; New Hampshire; New York,,first,none,none,,qra,no,no
+S27,2021-04-19,Massachusetts; Maryland; New Hampshire; New York,,blind-1,none,none,,qra,yes,no
+S27,2021-04-19,Massachusetts; Maryland; New Hampshire; New York,,blind-2,none,none,,qra,yes,no
+S28,2021-04-19,US,round 2 sample,first,level,none,,qra,yes,no
+S28,2021-04-19,US,round 2 sample,second,level,volatility,,qra,yes,
+S28,2021-04-19,US,round 2 sample,blind-1,none,none,,qra,yes,no
+S28,2021-04-19,US,round 2 sample,blind-2,none,none,,qra,yes,no
+S29,2021-04-19,Iowa; Utah,,first,none,none,,qra,yes,no
+S29,2021-04-19,Iowa; Utah,,blind-1,none,none,,qra,yes,no
+S29,2021-04-19,Iowa; Utah,,blind-2,none,none,,qra,yes,no
+S30,2021-04-26,Maryland,,first,level,rigour,,convolution,no,no
+S30,2021-04-26,Maryland,,blind-1,level,rigour,,convolution,no,no
+S30,2021-04-26,Maryland,,blind-2,level,rigour,,convolution,no,no
+S31,2021-04-26,Michigan,round 1 sample,first,level,information,rigour,timeseries+convolution,no,no
+S31,2021-04-26,Michigan,round 1 sample,blind-1,level,information,rigour,timeseries+convolution,no,no
+S31,2021-04-26,Michigan,round 1 sample,blind-2,level,information,rigour,timeseries+convolution,no,no
+S32,2021-04-26,Oklahoma,round 1 sample,first,none,information,,qra,no,no
+S32,2021-04-26,Oklahoma,round 1 sample,blind-1,none,information,,qra,no,no
+S32,2021-04-26,Oklahoma,round 1 sample,blind-2,none,information,,qra,no,no
+S33,2021-04-26,Ohio,round 1 sample,first,level,rigour,,convolution,no,no
+S33,2021-04-26,Ohio,round 1 sample,blind-1,level,rigour,,convolution,no,no
+S33,2021-04-26,Ohio,round 1 sample,blind-2,level,rigour,,convolution,no,no
+S34,2021-04-26,US,practice,first,level,information,rigour,timeseries,no,no
+S34,2021-04-26,US,practice,blind-1,level,information,rigour,timeseries,no,no
+S34,2021-04-26,US,practice,blind-2,level,information,rigour,timeseries,no,no
+S35,2021-05-03,Oklahoma,discussed,first,none,information,rigour,timeseries,no,no
+S35,2021-05-03,Oklahoma,discussed,blind-1,none,information,rigour,timeseries,no,no
+S35,2021-05-03,Oklahoma,discussed,blind-2,none,information,rigour,timeseries,no,no
+S36,2021-05-03,Maryland,round 1 sample,first,level,volatility,rigour,convolution,yes,no
+S36,2021-05-03,Maryland,round 1 sample,blind-1,level,volatility,rigour,convolution,yes,no
+S36,2021-05-03,Maryland,round 1 sample,blind-2,level,volatility,rigour,convolution,yes,no
+S37,2021-05-03,Michigan,round 1 sample,first,none,volatility,,qra,yes,no
+S37,2021-05-03,Michigan,round 1 sample,blind-1,none,volatility,,qra,yes,no
+S37,2021-05-03,Michigan,round 1 sample,blind-2,none,volatility,,qra,yes,no
+S38,2021-05-03,US,,first,level,rigour,,convolution,yes,no
+S38,2021-05-03,US,,blind-1,level,rigour,volatility,convolution,yes,no
+S38,2021-05-03,US,,blind-2,level,rigour,,convolution,yes,no
+S39,2021-05-10,Michigan; Pennsylvania; Texas; US,discussed,first,none,rigour,,convolution,no,no
+S39,2021-05-10,Michigan; Pennsylvania; Texas; US,discussed,blind-1,none,rigour,,convolution,no,no
+S39,2021-05-10,Michigan; Pennsylvania; Texas; US,discussed,blind-2,none,rigour,,convolution,no,no
+S40,2021-05-10,Arkansas,round 1 sample,first,level,rigour,,convolution,no,no
+S40,2021-05-10,Arkansas,round 1 sample,blind-1,level,rigour,,convolution,no,no
+S40,2021-05-10,Arkansas,round 1 sample,blind-2,level,rigour,,convolution,no,no
+S41,2021-05-10,Florida,,first,none,rigour,,convolution,no,no
+S41,2021-05-10,Florida,,blind-1,none,rigour,,convolution,no,no
+S41,2021-05-10,Florida,,blind-2,none,rigour,,convolution,no,no
+S42,2021-05-10,New Jersey,,first,none,information,rigour,convolution,no,no
+S42,2021-05-10,New Jersey,,blind-1,none,information,rigour,convolution,no,no
+S42,2021-05-10,New Jersey,,blind-2,none,information,rigour,convolution,no,no
+S43,2021-05-10,Idaho; Illinois; Maryland; Minnesota; New York,,first,none,rigour,,convolution,yes,no
+S43,2021-05-10,Idaho; Illinois; Maryland; Minnesota; New York,,blind-1,none,rigour,volatility,convolution,yes,no
+S43,2021-05-10,Idaho; Illinois; Maryland; Minnesota; New York,,blind-2,none,rigour,,convolution,yes,no
+S44,2021-05-17,Alabama,,first,none,information,rigour,convolution,no,no
+S44,2021-05-17,Alabama,,blind-1,none,information,rigour,convolution,no,no
+S44,2021-05-17,Alabama,,blind-2,none,information,rigour,convolution,no,no
+S45,2021-05-17,Illinois,round 1 sample,first,level,rigour,,convolution,yes,no
+S45,2021-05-17,Illinois,round 1 sample,blind-1,level,rigour,,convolution,yes,no
+S45,2021-05-17,Illinois,round 1 sample,blind-2,level,rigour,,convolution,yes,no
+S46,2021-05-17,Maryland; New Hampshire; New Jersey; Pennsylvania; Puerto Rico,,first,none,rigour,,convolution,yes,no
+S46,2021-05-17,Maryland; New Hampshire; New Jersey; Pennsylvania; Puerto Rico,,blind-1,none,rigour,,convolution,yes,no
+S46,2021-05-17,Maryland; New Hampshire; New Jersey; Pennsylvania; Puerto Rico,,blind-2,none,rigour,,convolution,yes,no
+S47,2021-05-24,Colorado; Connecticut; Illinois; Minnesota; Pennsylvania; Washington,practice,first,level,volatility,rigour,convolution,no,no
+S47,2021-05-24,Colorado; Connecticut; Illinois; Minnesota; Pennsylvania; Washington,practice,blind-1,level,volatility,rigour,convolution,no,no
+S47,2021-05-24,Colorado; Connecticut; Illinois; Minnesota; Pennsylvania; Washington,practice,blind-2,level,volatility,rigour,convolution,no,no
+S48,2021-05-24,Alabama,,first,wide,information,rigour,qra,no,no
+S48,2021-05-24,Alabama,,blind-1,wide,information,,qra,no,no
+S48,2021-05-24,Alabama,,blind-2,wide,information,,qra,no,no
+S49,2021-05-24,Indiana; Maryland,round 2 sample,first,level,rigour,,convolution,yes,no
+S49,2021-05-24,Indiana; Maryland,round 2 sample,second,level,rigour,,convolution,yes,
+S49,2021-05-24,Indiana; Maryland,round 2 sample,blind-1,level,rigour,,convolution,yes,no
+S49,2021-05-24,Indiana; Maryland,round 2 sample,blind-2,level,rigour,,convolution,yes,no
+S50,2021-05-31,Illinois; Pennsylvania; US,,first,none,rigour,,convolution,no,no
+S50,2021-05-31,Illinois; Pennsylvania; US,,blind-1,none,rigour,,convolution,no,no
+S50,2021-05-31,Illinois; Pennsylvania; US,,blind-2,none,rigour,,convolution,no,no
+S51,2021-05-31,Georgia,round 2 sample,first,none,none,,qra,no,no
+S51,2021-05-31,Georgia,round 2 sample,second,none,none,,qra,no,
+S51,2021-05-31,Georgia,round 2 sample,blind-1,none,none,,qra,no,no
+S51,2021-05-31,Georgia,round 2 sample,blind-2,none,none,,qra,no,no
+S52,2021-05-31,Maryland,,first,none,information,,qra,no,no
+S52,2021-05-31,Maryland,,blind-1,none,information,,qra,no,no
+S52,2021-05-31,Maryland,,blind-2,none,information,,qra,no,no
+S53,2021-06-07,Wisconsin,round 2 sample,first,level,rigour,,convolution,yes,no
+S53,2021-06-07,Wisconsin,round 2 sample,second,level,rigour,,qra+convolution,yes,
+S53,2021-06-07,Wisconsin,round 2 sample,blind-1,level,rigour,,convolution,yes,no
+S53,2021-06-07,Wisconsin,round 2 sample,blind-2,level,rigour,,convolution,yes,no
+S54,2021-06-07,Delaware; Illinois; Michigan; Minnesota; South Dakota; US,practice,first,level,rigour,,convolution,yes,no
+S54,2021-06-07,Delaware; Illinois; Michigan; Minnesota; South Dakota; US,practice,blind-1,level,rigour,,convolution,yes,no
+S54,2021-06-07,Delaware; Illinois; Michigan; Minnesota; South Dakota; US,practice,blind-2,level,rigour,,convolution,yes,no
+S55,2021-06-07,Indiana,,first,level,rigour,information,convolution,yes,no
+S55,2021-06-07,Indiana,,blind-1,level,rigour,information,convolution,yes,no
+S55,2021-06-07,Indiana,,blind-2,level,rigour,information,convolution,yes,no
+S56,2021-06-14,Maryland,,first,none,information,rigour,timeseries+convolution,no,no
+S56,2021-06-14,Maryland,,blind-1,none,information,,qra,no,no
+S56,2021-06-14,Maryland,,blind-2,none,information,rigour,timeseries+convolution,no,no
+S57,2021-06-21,California; Maryland,,first,none,information,,qra,no,no
+S57,2021-06-21,California; Maryland,,blind-1,none,information,,qra,no,no
+S57,2021-06-21,California; Maryland,,blind-2,none,information,,qra,no,no
+S58,2021-07-05,Florida,practice,first,wide,none,,qra,no,no
+S58,2021-07-05,Florida,practice,blind-1,wide,none,,qra,no,no
+S58,2021-07-05,Florida,practice,blind-2,wide,none,,qra,no,no
+S59,2021-07-05,Kansas; Mississippi; South Carolina,round 1 sample,first,wide,none,,qra,yes,no
+S59,2021-07-05,Kansas; Mississippi; South Carolina,round 1 sample,blind-1,wide,none,,qra,yes,no
+S59,2021-07-05,Kansas; Mississippi; South Carolina,round 1 sample,blind-2,wide,none,,qra,yes,no
+S60,2021-07-12,all states,,first,level,rigour,,qra,no,yes
+S60,2021-07-12,all states,,blind-1,none,none,,qra,no,yes
+S60,2021-07-12,all states,,blind-2,level,rigour,,qra,no,yes
+S61,2021-07-19,all states,,first,wide,rigour,,convolution,yes,no
+S61,2021-07-19,all states,,blind-1,wide,rigour,,convolution,yes,no
+S61,2021-07-19,all states,,blind-2,wide,rigour,,convolution,yes,no
+S62,2021-07-26,all states,round 2 sample,first,wide,rigour,volatility,convolution,no,no
+S62,2021-07-26,all states,round 2 sample,second,wide,volatility,,qra,yes,
+S62,2021-07-26,all states,round 2 sample,blind-1,wide,rigour,volatility,convolution,no,no
+S62,2021-07-26,all states,round 2 sample,blind-2,wide,rigour,volatility,convolution,no,no
+S63,2021-08-02,Michigan; Massachusetts; Georgia; North Carolina; Tennessee; Wisconsin,discussed,first,wide,none,,qra,no,no
+S63,2021-08-02,Michigan; Massachusetts; Georgia; North Carolina; Tennessee; Wisconsin,discussed,blind-1,wide,none,,qra,no,no
+S63,2021-08-02,Michigan; Massachusetts; Georgia; North Carolina; Tennessee; Wisconsin,discussed,blind-2,wide,none,,qra,no,no
+S64,2021-08-16,Texas,discussed,first,narrow,rigour,,timeseries,yes,no
+S64,2021-08-16,Texas,discussed,blind-1,narrow,rigour,,timeseries,yes,no
+S64,2021-08-16,Texas,discussed,blind-2,narrow,rigour,,timeseries,yes,no
+S65,2021-10-04,Ohio,,first,none,rigour,,rt+convolution,no,no
+S65,2021-10-04,Ohio,,blind-1,none,rigour,,rt+convolution,no,no
+S65,2021-10-04,Ohio,,blind-2,level,rigour,,rt+convolution,no,no
+S66,2021-10-11,Colorado,,first,none,rigour,,convolution,no,no
+S66,2021-10-11,Colorado,,blind-1,level,rigour,,convolution,no,no
+S66,2021-10-11,Colorado,,blind-2,none,rigour,,convolution,no,no
+S67,2021-10-11,Idaho,,first,none,rigour,,convolution,no,no
+S67,2021-10-11,Idaho,,blind-1,none,rigour,,convolution,no,no
+S67,2021-10-11,Idaho,,blind-2,none,rigour,,convolution,no,no
+S68,2021-10-11,Ohio,round 1 sample,first,none,rigour,,rt,no,no
+S68,2021-10-11,Ohio,round 1 sample,blind-1,none,rigour,,rt,no,no
+S68,2021-10-11,Ohio,round 1 sample,blind-2,level,rigour,,rt,no,no
+S69,2021-10-18,Arkansas,round 2 sample,first,none,information,rigour,timeseries,no,no
+S69,2021-10-18,Arkansas,round 2 sample,second,none,information,,qra+timeseries,no,
+S69,2021-10-18,Arkansas,round 2 sample,blind-1,none,information,rigour,timeseries,no,no
+S69,2021-10-18,Arkansas,round 2 sample,blind-2,none,information,rigour,timeseries,no,no
+S70,2021-10-25,Arkansas,round 1 sample,first,none,information,rigour,timeseries,no,no
+S70,2021-10-25,Arkansas,round 1 sample,blind-1,none,information,rigour,timeseries,no,no
+S70,2021-10-25,Arkansas,round 1 sample,blind-2,none,information,rigour,timeseries,no,no
+S71,2021-10-25,Ohio,,first,none,none,,qra,no,no
+S71,2021-10-25,Ohio,,blind-1,none,none,,qra,no,no
+S71,2021-10-25,Ohio,,blind-2,none,none,,qra,no,no
+S72,2021-11-08,Arkansas,,first,none,information,rigour,timeseries,no,no
+S72,2021-11-08,Arkansas,,blind-1,none,information,rigour,timeseries,no,no
+S72,2021-11-08,Arkansas,,blind-2,none,information,rigour,timeseries,no,no
+S73,2021-11-08,Iowa,round 1 sample,first,level,none,,qra,no,no
+S73,2021-11-08,Iowa,round 1 sample,blind-1,level,none,,qra,no,no
+S73,2021-11-08,Iowa,round 1 sample,blind-2,level,none,,qra,no,no
+S74,2021-11-08,New Hampshire,,first,level,rigour,,qra,no,yes
+S74,2021-11-08,New Hampshire,,blind-1,none,none,,qra,no,yes
+S74,2021-11-08,New Hampshire,,blind-2,level,rigour,,qra,no,yes
+S75,2021-11-15,Arizona; California; Iowa; Ohio; Pennsylvania,,first,none,rigour,,convolution,no,no
+S75,2021-11-15,Arizona; California; Iowa; Ohio; Pennsylvania,,blind-1,none,rigour,,convolution,no,no
+S75,2021-11-15,Arizona; California; Iowa; Ohio; Pennsylvania,,blind-2,none,rigour,,convolution,no,no
+S76,2021-11-15,Illinois; Indiana; Michigan; Nebraska,,first,wide,rigour,,convolution,no,no
+S76,2021-11-15,Illinois; Indiana; Michigan; Nebraska,,blind-1,wide,rigour,,convolution,no,no
+S76,2021-11-15,Illinois; Indiana; Michigan; Nebraska,,blind-2,wide,rigour,,convolution,no,no
+S77,2021-11-15,US,round 2 sample,first,none,volatility,,qra,yes,no
+S77,2021-11-15,US,round 2 sample,second,none,volatility,,qra+convolution,yes,
+S77,2021-11-15,US,round 2 sample,blind-1,none,volatility,,qra,yes,no
+S77,2021-11-15,US,round 2 sample,blind-2,none,volatility,,qra,yes,no
+S78,2021-11-22,Florida; Iowa; Michigan; Missouri,round 1 sample,first,none,rigour,,qra,no,yes
+S78,2021-11-22,Florida; Iowa; Michigan; Missouri,round 1 sample,blind-1,none,none,,qra,no,yes
+S78,2021-11-22,Florida; Iowa; Michigan; Missouri,round 1 sample,blind-2,none,rigour,,qra,no,yes
+S79,2021-12-06,Kansas,,first,wide,none,,median,no,no
+S79,2021-12-06,Kansas,,blind-1,wide,none,,median,no,no
+S79,2021-12-06,Kansas,,blind-2,wide,none,,median,no,no
+S80,2021-12-27,Tennessee,,first,none,information,,median,no,no
+S80,2021-12-27,Tennessee,,blind-1,none,information,,median,no,no
+S80,2021-12-27,Tennessee,,blind-2,none,information,,median,no,no
