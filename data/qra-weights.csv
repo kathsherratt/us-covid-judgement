@@ -1,0 +1,115 @@
+week,model,weight
+2021-02-22,Case convolution,0.9246
+2021-02-22,Rt,4e-04
+2021-02-22,Timeseries,0.075
+2021-03-01,Case convolution,0.7638
+2021-03-01,Rt,0.2234
+2021-03-01,Timeseries,0.0128
+2021-03-08,Case convolution,0.9104
+2021-03-08,Rt,0
+2021-03-08,Timeseries,0.0896
+2021-03-22,Case convolution,0.8595
+2021-03-22,Rt,0.0331
+2021-03-22,Timeseries,0.1077
+2021-03-29,Case convolution,0.8544
+2021-03-29,Rt,0
+2021-03-29,Timeseries,0.1456
+2021-04-05,Case convolution,0.969
+2021-04-05,Rt,0.0172
+2021-04-05,Timeseries,0.0138
+2021-04-12,Case convolution,0.999
+2021-04-12,Rt,0.001
+2021-04-12,Timeseries,0
+2021-04-19,Case convolution,0.9997
+2021-04-19,Rt,3e-04
+2021-04-19,Timeseries,0
+2021-04-26,Case convolution,0.7551
+2021-04-26,Rt,0
+2021-04-26,Timeseries,0.2449
+2021-05-03,Case convolution,0.38
+2021-05-03,Rt,0
+2021-05-03,Timeseries,0.62
+2021-05-10,Case convolution,0.993
+2021-05-10,Rt,0.0069
+2021-05-10,Timeseries,1e-04
+2021-05-17,Case convolution,0.9971
+2021-05-17,Rt,0.0029
+2021-05-17,Timeseries,0
+2021-05-24,Case convolution,0.9767
+2021-05-24,Rt,0.004
+2021-05-24,Timeseries,0.0193
+2021-05-31,Case convolution,0.7103
+2021-05-31,Rt,0.0099
+2021-05-31,Timeseries,0.2793
+2021-06-07,Case convolution,0.9638
+2021-06-07,Rt,0.0059
+2021-06-07,Timeseries,0.0303
+2021-06-14,Case convolution,0.6709
+2021-06-14,Rt,0
+2021-06-14,Timeseries,0.3291
+2021-06-21,Case convolution,0.8606
+2021-06-21,Rt,0.004
+2021-06-21,Timeseries,0.1353
+2021-06-28,Case convolution,0.9948
+2021-06-28,Rt,0.0052
+2021-06-28,Timeseries,0
+2021-07-05,Case convolution,0.9152
+2021-07-05,Rt,0.002
+2021-07-05,Timeseries,0.0828
+2021-08-02,Case convolution,0.4089
+2021-08-02,Rt,0.0031
+2021-08-02,Timeseries,0.5879
+2021-08-09,Case convolution,0.2516
+2021-08-09,Rt,0.0223
+2021-08-09,Timeseries,0.7263
+2021-08-16,Case convolution,0.1838
+2021-08-16,Rt,0.0028
+2021-08-16,Timeseries,0.8135
+2021-08-23,Case convolution,0.2774
+2021-08-23,Rt,0.0045
+2021-08-23,Timeseries,0.718
+2021-08-30,Case convolution,0.2891
+2021-08-30,Rt,0.0018
+2021-08-30,Timeseries,0.709
+2021-09-06,Case convolution,0.4562
+2021-09-06,Rt,0.0108
+2021-09-06,Timeseries,0.5329
+2021-09-13,Case convolution,0.3339
+2021-09-13,Rt,0.0143
+2021-09-13,Timeseries,0.6519
+2021-09-20,Case convolution,0.4626
+2021-09-20,Rt,1e-04
+2021-09-20,Timeseries,0.5374
+2021-09-27,Case convolution,0.324
+2021-09-27,Rt,2e-04
+2021-09-27,Timeseries,0.6757
+2021-10-04,Case convolution,0.2158
+2021-10-04,Rt,0.1185
+2021-10-04,Timeseries,0.6651
+2021-10-11,Case convolution,0.3586
+2021-10-11,Rt,0.2144
+2021-10-11,Timeseries,0.4267
+2021-10-18,Case convolution,0.6999
+2021-10-18,Rt,0.0202
+2021-10-18,Timeseries,0.28
+2021-10-25,Case convolution,0.3951
+2021-10-25,Rt,0.4364
+2021-10-25,Timeseries,0.1688
+2021-11-08,Case convolution,0.7514
+2021-11-08,Rt,0.0056
+2021-11-08,Timeseries,0.2431
+2021-11-15,Case convolution,1
+2021-11-15,Rt,0
+2021-11-15,Timeseries,0
+2021-11-22,Case convolution,0.9947
+2021-11-22,Rt,0.0053
+2021-11-22,Timeseries,0
+2021-07-12,Case convolution,0.7202
+2021-07-12,Rt,0.2798
+2021-07-12,Timeseries,0
+2021-07-19,Case convolution,0.3243
+2021-07-19,Rt,0.009
+2021-07-19,Timeseries,0
+2021-07-26,Case convolution,0.6425
+2021-07-26,Rt,1e-04
+2021-07-26,Timeseries,0.3573
