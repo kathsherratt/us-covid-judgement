@@ -1,0 +1,66 @@
+---
+title: "Supplement: what a team valued when choosing between epidemic forecasts"
+output:
+  html_document:
+    self_contained: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+knitr::opts_knit$set(root.dir = "..")
+library(data.table)
+show <- function(f, caption, names = NULL) {
+  x <- fread(sprintf("data/supplement/%s.csv", f))
+  d <- names(x)[sapply(x, is.double)]
+  x[, (d) := lapply(.SD, signif, 3), .SDcols = d]
+  if ("B" %in% names(x)) x[, B := c(all = "All", information = "Faulty data", rigour = "Doubt about a model", volatility = "Volatile epidemic", none = "Not stated")[B]]
+  if ("check" %in% names(x)) setcolorder(x, "check")
+  knitr::kable(x, caption = caption, col.names = if (is.null(names)) names(x) else names)
+}
+```
+
+Below 1 means changing the forecast was better. "Better" is the share below 1.
+
+## Checks on the main result
+
+```{r}
+cols <- c("Check", "Reason", "Choices", "Geometric mean", "Median", "Better")
+show("checks-state-choice", "**S1.** State forecasts replaced.", cols)
+show("checks-near-miss", "**S2.** Near misses: suggested, not made.", cols)
+```
+
+## Always submitting the median
+
+```{r}
+show("always-median", "**S3.** WIS relative to the default. Untouched forecasts count as 1 for what was submitted.", c("Submitting", "Forecasts", "Geometric mean", "Median", "Better", "Worse", "Set"))
+```
+
+## Coverage
+
+```{r}
+show("coverage-choices", "**S4.** Share of reported deaths inside the 50% and 95% intervals, over four horizons.", c("Group", "Reason", "Forecast", "Forecasts", "50%", "95%"))
+```
+
+## What made a replacement more likely
+
+```{r}
+show("multilevel", "**S5.** Multilevel logistic model, with intercepts for state and week. Width, jump, change and distance from trend (`off_trend`) are per standard deviation. Models are compared with weeks when all three agreed on direction.", c("Term", "Odds ratio", "2.5%", "97.5%", "Forecasts", "Replaced"))
+```
+
+## Each model
+
+```{r}
+show("models", "**S6.** WIS relative to the QRA (geometric mean), for states, leaving out 12 July 2021 when the QRA failed.", c("Model", "Forecasts", "Relative to QRA", "Better than QRA", "50% coverage", "95% coverage"))
+```
+
+## Direction
+
+```{r}
+show("direction-right", "**S7.** Share with the right direction from week 1 to week 4.")
+```
+
+## Earlier submissions
+
+```{r}
+show("earlier-submissions", "**S8.** Submitted forecasts before and during the study period. The last three columns are shares of total WIS.", c("Area", "Period", "Weeks", "Forecasts", "Mean WIS", "50% coverage", "95% coverage", "Overprediction", "Underprediction", "Dispersion"))
+```

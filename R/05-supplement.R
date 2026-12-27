@@ -96,6 +96,8 @@ observed[, observed := fcase(
   value4 > value1, "rise", default = "fall")]
 directions <- merge(directions, observed[, .(week, location, observed)],
                     by = c("week", "location"))
+directions <- merge(directions, pairs[, .(week, location, single_models)],
+                    by = c("week", "location"))
 directions <- directions[default == "QRA" & !group %in% c(failed, "median everywhere")]
 directions[, choice := fcase(group %in% c("state choice", "US choice"), "replaced",
                              group %like% "near miss", "near miss", default = "kept")]
@@ -108,7 +110,10 @@ save(rbind(right(directions, "all"),
            rbindlist(lapply(unique(directions$models), function(k)
              right(directions[models == k], paste("models", k)))),
            rbindlist(lapply(c("information", "rigour", "volatility", "none"), function(k)
-             right(directions[choice == "replaced" & B == k], paste("replaced:", k))))),
+             right(directions[choice == "replaced" & B == k], paste("replaced:", k)))),
+           # Added after scoring: state choices where case convolution was doubted
+           right(directions[group == "state choice" & single_models %like% "convolution"],
+                 "replaced: case convolution doubted")),
      "direction-right")
 save(directions[, .(n = .N, replaced = sum(choice == "replaced"),
                     near_miss = sum(choice == "near miss")), by = models],

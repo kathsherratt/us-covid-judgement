@@ -129,4 +129,13 @@ averaged over quantiles, where saved.
 
 ## Changes to this plan
 
-None yet.
+Nothing planned was dropped or redefined. These were added after seeing the scores,
+and the paper marks them as unplanned:
+
+- Results without the 14 state choices whose default had a mean WIS above 1,000,
+  because these dominate the geometric mean.
+- Doubt about a model split into choices before and after 1 July 2021, because
+  results differed sharply between the two.
+- How often case convolution had the right direction where it was the doubted model.
+- The number of separate statements and weeks behind each reason, because one
+  statement can cover up to 14 choices.
