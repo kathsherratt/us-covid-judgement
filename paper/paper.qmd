@@ -1,6 +1,6 @@
 ---
 title: "What did we know that the models didn't? Human judgement in choosing between epidemic forecasts"
-subtitle: "Second draft, in bullet points. Authors to be agreed."
+subtitle: "Third draft, 27 December 2026, in bullet points. Authors to be agreed."
 output:
   html_document:
     self_contained: true
