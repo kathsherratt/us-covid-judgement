@@ -1,71 +1,166 @@
 ---
-title: "Supplement: what a team valued when choosing between epidemic forecasts"
+title: "Supplement: what did we know that the models didn't?"
 output:
   html_document:
     self_contained: true
+    toc: true
+    toc_depth: 2
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = FALSE)
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
 knitr::opts_knit$set(root.dir = "..")
 library(data.table)
-show <- function(f, caption, names = NULL) {
-  x <- fread(sprintf("data/supplement/%s.csv", f))
-  d <- names(x)[sapply(x, is.double)]
-  x[, (d) := lapply(.SD, signif, 3), .SDcols = d]
-  if ("B" %in% names(x)) x[, B := c(all = "All", information = "Faulty data", rigour = "Doubt about a model", volatility = "Volatile epidemic", none = "Not stated")[B]]
-  if ("check" %in% names(x)) setcolorder(x, "check")
-  knitr::kable(x, caption = caption, col.names = if (is.null(names)) names(x) else names)
+reason <- c(all = "All", information = "Faulty data", rigour = "Doubt about a model",
+            volatility = "Volatile epidemic", none = "Not stated")
+label <- c("Default, no review" = "Our default, no review", submitted = "Our submission",
+           mean = "Our mean", median = "Our median")
+fig <- function(v) ifelse(is.na(v), "", ifelse(abs(v) >= 1000, format(round(v), big.mark = ",", trim = TRUE),
+         ifelse(abs(v) >= 100, sprintf("%.0f", v), sprintf("%.2f", v))))
+table_of <- function(x, caption, names) {
+  x <- copy(x)
+  num <- names(x)[sapply(x, is.double)]
+  for (v in num) set(x, j = v, value = fig(x[[v]]))
+  for (v in intersect(c("B", "reason"), names(x))) set(x, j = v, value = reason[x[[v]]])
+  if ("model" %in% names(x)) x[model %in% names(label), model := label[model]]
+  knitr::kable(x, caption = caption, col.names = names, align = ifelse(seq_along(x) == 1, "l", ifelse(sapply(x, is.character) & !names(x) %in% num, "l", "r")))
 }
+sup <- function(f) fread(sprintf("data/supplement/%s.csv", f))
 ```
-
 ```{css, echo=FALSE}
 table { display: block; overflow-x: auto; font-size: 0.9em; }
-a { overflow-wrap: anywhere; }
 ```
 
-Below 1 means changing the forecast was better. "Better" is the share below 1.
+Unless stated, scores are WIS on the natural scale against the final JHU file, averaged over
+the four horizons. "Typical" is the geometric mean. Below 1 is better.
 
-## Checks on the main result
+# 1. Performance
 
 ```{r}
-cols <- c("Check", "Reason", "Choices", "Geometric mean", "Median", "Better")
-show("checks-state-choice", "**S1.** State forecasts replaced.", cols)
-show("checks-near-miss", "**S2.** Near misses: suggested, not made.", cols)
+p <- sup("performance")
+cols <- c("model", "forecasts", "mean_wis", "median_wis", "total_vs_baseline", "vs_baseline", "vs_ensemble", "beat_baseline", "beat_ensemble", "cover50", "cover95")
+nm <- c("Model", "Forecasts", "Mean WIS", "Median WIS", "Total, vs baseline", "Typical, vs baseline", "Typical, vs ensemble", "Beat baseline", "Beat ensemble", "50% coverage", "95% coverage")
+one <- function(a, s) p[area == a & set == s][order(vs_baseline), ..cols]
+table_of(one("states", "all weeks"), "**S1.** State forecasts, all weeks except 12 July 2021. Every model is scored on the same forecasts.", nm)
+table_of(one("US", "all weeks"), "**S2.** US national forecasts, all weeks except 12 July 2021.", nm)
+table_of(one("states", "weeks with a QRA"), "**S3.** State forecasts, only weeks when the QRA ran.", nm)
 ```
 
-## Always submitting the median
-
 ```{r}
-show("always-median", "**S3.** WIS relative to the default. Untouched forecasts count as 1 for what was submitted.", c("Submitting", "Forecasts", "Geometric mean", "Median", "Better", "Worse", "Set"))
+w <- sup("performance-when")
+x <- dcast(w, split + level + forecasts ~ model, value.var = "vs_baseline")
+table_of(x[, .(split, level, forecasts, `Hub ensemble`, submitted, `Default, no review`, median, mean, `Case convolution`, Rt, Timeseries)],
+  "**S4.** When each model did well: typical WIS relative to the Hub baseline.", c("By", "", "Forecasts", "Hub ensemble", "Our submission", "Our default, no review", "Our median", "Our mean", "Case convolution", "Rt", "Timeseries"))
+table_of(sup("performance-by-choice"), "**S5.** Typical performance where the default was kept, nearly swapped and swapped. The Hub ensemble shows how hard each set was to forecast.",
+  c("Choice", "Forecasts", "Default, vs ensemble", "Submitted, vs ensemble", "Default, vs baseline", "Submitted, vs baseline", "Ensemble, vs baseline", "Ensemble's median WIS"))
+table_of(sup("performance-checks"), "**S6.** The comparison with first-reported deaths, and on the log scale.", c("Check", "Model", "Forecasts", "Typical, vs baseline", "Typical, vs ensemble", "Beat baseline"))
 ```
 
-## Coverage
+**Multilevel model of performance.** For forecast *i* (one state in one week) by model *m*,
+log(WIS) depends on the model, with varying intercepts for forecast, state and week, and varying
+differences between models by state and by week. Fitted with `lme4` to the same forecasts for every
+model. Ratios compare each model with our submission.
 
 ```{r}
-show("coverage-choices", "**S4.** Share of reported deaths inside the 50% and 95% intervals, over four horizons.", c("Group", "Reason", "Forecast", "Forecasts", "50%", "95%"))
+m <- sup("performance-multilevel")
+m[, fit := c(all = "All", agree = "Our models agree", "partly disagree" = "Partly disagree", opposed = "Opposed")[fit]]
+m[term %in% names(label), term := label[term]]
+table_of(m, "**S7.** WIS relative to our submission, with 95% intervals.", c("Forecasts", "Model", "Ratio", "2.5%", "97.5%"))
 ```
 
-## What made a replacement more likely
+# 2. What prompted a swap
+
+**Outcome:** whether the default was swapped for another model's forecast in a state. **Data:**
+weeks when the QRA was the default, all three models ran, and choices were made state by state.
+Fitted as a logistic model with varying intercepts for state and week, using `lme4`.
+
+| Predictor | Definition |
+|---|---|
+| Model agreement | Each single model *rises* or *falls* if its median changes by at least 10% and one death from week 1 to week 4, and is otherwise *flat*. The three *agree*, are *opposed* (one rises, one falls), or *partly disagree* |
+| Steepness | Size of the change in the QRA's median from week 1 to week 4, on the log scale |
+| Jump | Distance from the latest weekly count to the week 1 median, on the log scale |
+| Distance from trend | Distance from the week 4 median to a straight line through the last four counts, on the log scale |
+| Relative width | log((upper + 1) / (lower + 1)) for the 95% interval at week 4 |
+| Recent deaths | log(latest weekly count + 1), as seen that Monday |
 
 ```{r}
-show("multilevel", "**S5.** Multilevel logistic model, with intercepts for state and week. Width, jump, change and distance from trend (`off_trend`) are per standard deviation. Models are compared with weeks when all three agreed on direction.", c("Term", "Odds ratio", "2.5%", "97.5%", "Forecasts", "Replaced"))
+terms <- c("(Intercept)" = "Intercept", "width_groupnarrowest quarter" = "Narrowest quarter (vs middle half)", "width_groupwidest quarter" = "Widest quarter (vs middle half)", size = "Recent deaths", jump = "Jump", change = "Steepness", off_trend = "Distance from trend", "modelspartly disagree" = "Partly disagree (vs agree)", modelsopposed = "Opposed (vs agree)", width = "Relative width")
+f <- sup("multilevel-fuller"); g <- sup("multilevel"); v <- sup("multilevel-variation")
+table_of(f[, .(terms[term], odds_ratio, low, high)], sprintf("**S8.** Fuller model, shown in the paper. Odds ratios, per standard deviation unless stated. Standard deviation between weeks %.2f and between states %.2f. AIC %.0f.", f$sd_week[1], f$sd_state[1], f$aic[1]), c("", "Odds ratio", "2.5%", "97.5%"))
+table_of(g[, .(terms[term], odds_ratio, low, high)], sprintf("**S9.** Planned model, with relative width as a straight line and without recent deaths. Standard deviation between weeks %.2f and between states %.2f. AIC %.0f.", v[grp == "week", sd], v[grp == "state", sd], f$aic_planned[1]), c("", "Odds ratio", "2.5%", "97.5%"))
+k <- sup("multilevel-counts")
+k[, measure := c(steepness = "Steepness (1 = flattest quarter)", relative_width = "Relative width (1 = narrowest quarter)", size_quarter = "Recent deaths (1 = fewest)", models = "Model agreement")[measure]]
+table_of(k[, .(measure, level, forecasts, replaced, sprintf("%.0f%%", 100 * replaced / forecasts))], "**S10.** The same pattern in plain counts.", c("", "", "Forecasts", "Swapped", "Share"))
 ```
 
-## Each model
+# 3. Were the data later revised?
+
+We compared the last five weeks of deaths and cases, as seen each Monday, with the final JHU file.
+*Revised* is any change. *Large* is a total change of at least 10 and more than a quarter of the
+final count. A *spike* is a week more than twice the median of the five, as seen at the time. JHU
+often left known problems in place, so "not revised" does not mean "correct".
 
 ```{r}
-show("models", "**S6.** WIS relative to the QRA (geometric mean), for states, leaving out 12 July 2021 when the QRA failed.", c("Model", "Forecasts", "Relative to QRA", "Better than QRA", "50% coverage", "95% coverage"))
+table_of(sup("revisions")[, .(what, choice, reason, forecasts, revised, large, spike)], "**S11.** State forecasts with revised or spiking data. *Either* means deaths or cases.", c("Data", "Choice", "Reason", "Forecasts", "Revised", "Large", "Spike"))
+table_of(sup("revisions-odds"), "**S12.** Odds of a swap with each signal, allowing for the number of deaths or cases, week and state. Large revisions of deaths were mostly in Ohio and Colorado.", c("Data", "Signal", "Swaps", "Forecasts", "Swaps", "Swaps with signal", "Odds ratio", "2.5%", "97.5%"))
 ```
 
-## Direction
+# 4. Reasons for doubt
 
 ```{r}
-show("direction-right", "**S7.** Share with the right direction from week 1 to week 4.")
+a <- fread("data/coding-agreement-round2.csv")[one == "first" & two == "second"]
+ag <- function(p) a[part == p, sprintf("%d of %d (kappa %.2f)", matches, statements, kappa)]
 ```
 
-## Earlier submissions
+- We coded 80 statements from the team's private messages for what looked wrong, why the forecast
+  was doubted, whether the doubt was marginal, and which model was doubted. The definitions are in
+  `codebook.md`.
+- An AI assistant coded every statement first. One author (KS) coded 32 without seeing those codes:
+  20 with a first codebook, then 12 with a revised one. A separate language model coded all of them
+  twice, without knowing our questions. [Name the models.]
+- With the final codebook, the assistant and KS agreed on `r ag("A")` for what looked wrong,
+  `r ag("B")` for the reason, and `r ag("marginal")` for marginal. KS settled the differences.
+- Codes were locked before any forecast was scored.
 
 ```{r}
-show("earlier-submissions", "**S8.** Submitted forecasts before and during the study period. The last three columns are shares of total WIS.", c("Area", "Period", "Weeks", "Forecasts", "Mean WIS", "50% coverage", "95% coverage", "Overprediction", "Underprediction", "Dispersion"))
+rel <- fread("data/relative-wis.csv", colClasses = c(location = "character"))
+ch <- fread("data/changes.csv", colClasses = c(location = "character"))
+r <- ch[group %in% c("state choice", "US choice", "near miss", "near miss, no alternative")]
+r[, looked := factor(A, c("level", "wide", "level+wide", "narrow", "none"), c("Level or direction", "Too wide", "Both", "Too narrow", "Not stated"))]
+r[, why := factor(reason[B], reason[-1])]
+r[, miss := group %like% "near miss"]
+stopifnot(!anyNA(r$looked), !anyNA(r$why))
+count <- function(m) sprintf("%d (%d)", sum(!m), sum(m))
+t1 <- dcast(rbind(r[, .(v = count(miss)), by = .(looked, why)], r[, .(why = "Total", v = count(miss)), by = looked],
+  r[, .(looked = "Total", v = count(miss)), by = why], r[, .(looked = "Total", why = "Total", v = count(miss))]),
+  factor(looked, c(levels(r$looked), "Total")) ~ factor(why, c(reason[-1], "Total")), value.var = "v", fill = "0 (0)")
+knitr::kable(t1, col.names = c("What looked wrong", names(t1)[-1]), caption = "**S13.** What looked wrong (rows) by the main reason for doubt (columns). Forecasts swapped, with near misses in brackets. Includes the US.")
+```
+
+```{r}
+cols <- c("Check", "Reason", "Swaps", "Typical", "Median", "Share better")
+s <- function(f) { x <- sup(f); setcolorder(x, "check"); x }
+main <- rel[truth == "latest" & scale == "natural" & group == "state choice"]
+b <- main[, .(swaps = .N, messages = uniqueN(statement[statement != ""]), weeks = uniqueN(week), better = sum(relative_wis < 1), median = median(relative_wis), before = sprintf("%d of %d", sum(relative_wis < 1 & week < as.IDate("2021-07-01")), sum(week < as.IDate("2021-07-01"))), after = sprintf("%d of %d", sum(relative_wis < 1 & week >= as.IDate("2021-07-01")), sum(week >= as.IDate("2021-07-01")))), by = B]
+table_of(b, "**S14.** WIS of the chosen forecast relative to the default, by reason. A few messages and weeks lie behind each reason, so these are descriptions, not evidence on which reason to trust.", c("Reason", "Swaps", "Messages", "Weeks", "Better", "Median relative WIS", "Better before July 2021", "Better after"))
+```
+
+![**Fig S1.** Change in level and in width of the 95% interval for each swap, by reason. On the dashed line, width changed in step with level.](../figures/figS1.png)
+
+![**Fig S2.** Whether each change was better, by reason. Values below 0.01 are drawn at 0.01.](../figures/figS2.png)
+
+```{r}
+table_of(s("checks-state-choice"), "**S15.** Checks on the results by reason, for swaps.", cols)
+table_of(s("checks-near-miss"), "**S16.** Checks on the results by reason, for near misses.", cols)
+```
+
+# 5. Other results
+
+```{r}
+table_of(sup("always-median")[, .(set, strategy, n, geometric_mean, middle, better, worse)], "**S17.** Submitting the median everywhere, or what we chose, relative to the default. Untouched forecasts count as 1.", c("Set", "Submitting", "Forecasts", "Typical", "Median", "Better", "Worse"))
+d <- sup("direction-right"); d[, set := sub("information", "faulty data", sub("rigour", "doubt about a model", sub("volatility", "volatile epidemic", sub(": none", ": not stated", set))))]
+table_of(d, "**S18.** Share with the right direction (rise, fall or flat) from week 1 to week 4.", c("Set", "Forecasts", "QRA", "Mean", "Median", "Submitted", "Rt", "Timeseries", "Case convolution"))
+cv <- sup("coverage-choices"); cv[, code := reason[code]]
+table_of(cv, "**S19.** Coverage of the 50% and 95% intervals for the default and the alternative. Counts are over four horizons.", c("Group", "Reason", "Forecast", "Forecasts", "50%", "95%"))
+table_of(sup("earlier-submissions"), "**S20.** Submissions before and during the study period. The last three columns are shares of total WIS.", c("Area", "Period", "Weeks", "Forecasts", "Mean WIS", "50% coverage", "95% coverage", "Overprediction", "Underprediction", "Dispersion"))
 ```

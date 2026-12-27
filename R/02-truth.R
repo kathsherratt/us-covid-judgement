@@ -4,6 +4,7 @@
 # Weeks run Sunday to Saturday. Each count is the difference between two
 # Saturday cumulative totals, so negative corrections are kept.
 # data/jhu-vintages.csv lists the JHU commit that was live each Monday.
+# Weekly cases are read the same way, only to see what was later revised.
 
 library(data.table)
 source("R/functions.R")
@@ -12,15 +13,17 @@ locations <- fread("data/locations.csv", colClasses = c(location = "character"))
 vintages <- fread("data/jhu-vintages.csv", colClasses = "character")
 jhu <- paste0("https://raw.githubusercontent.com/CSSEGISandData/COVID-19/%s/",
               "csse_covid_19_data/csse_covid_19_time_series/",
-              "time_series_covid19_deaths_US.csv")
+              "time_series_covid19_%s_US.csv")
 
-read_vintage <- function(monday, sha) {
-  f <- file.path("data-raw", "jhu", paste0(sha, ".csv"))
+read_vintage <- function(monday, sha, what = "deaths") {
+  f <- file.path("data-raw", if (what == "deaths") "jhu" else "jhu-cases",
+                 paste0(sha, ".csv"))
   if (!file.exists(f)) {
     dir.create(dirname(f), recursive = TRUE, showWarnings = FALSE)
+    what <- if (what == "cases") "confirmed" else what
     part <- paste0(f, ".part")
     for (try in 1:4) {
-      ok <- tryCatch(utils::download.file(sprintf(jhu, sha), part, quiet = TRUE),
+      ok <- tryCatch(utils::download.file(sprintf(jhu, sha, what), part, quiet = TRUE),
                      error = function(e) 1, warning = function(w) 1)
       if (ok == 0) break
       Sys.sleep(2^try)
@@ -67,6 +70,22 @@ recent <- seen[week_end >= monday - 2 - 28 & week_end <= monday - 2 &
                .(week = monday, location, week_end, deaths)]
 setkey(recent, week, location, week_end)
 fwrite(recent, "data/deaths-as-seen.csv")
+
+# Cases for the same five weeks, as seen each Monday and as finally reported
+study <- vintages[monday == "latest" | (monday >= first_week & monday <= last_week)]
+cases <- rbindlist(parallel::mcmapply(read_vintage, study$monday, study$sha,
+                                      MoreArgs = list(what = "cases"),
+                                      SIMPLIFY = FALSE, mc.cores = 6))
+cases <- merge(cases, locations[, .(location, state)], by = "state")
+setnames(cases, "deaths", "cases")
+final <- cases[monday == "latest", .(location, week_end, latest = cases)]
+cases <- cases[monday != "latest"][, week := as.IDate(monday)]
+cases <- cases[week_end >= week - 2 - 28 & week_end <= week - 2,
+               .(week, location, week_end, cases)]
+cases <- merge(cases, final, by = c("location", "week_end"))
+setcolorder(cases, c("week", "location", "week_end"))
+setkey(cases, week, location, week_end)
+fwrite(cases, "data/cases-as-seen.csv.gz")
 
 cat("Weeks:", uniqueN(deaths$week_end), " Locations:", uniqueN(deaths$location), "\n")
 print(deaths[, .(negative_first = sum(first < 0), negative_latest = sum(latest < 0),

@@ -152,6 +152,30 @@ save(est[, .(term, odds_ratio = exp(Estimate), low = exp(Estimate - 1.96 * `Std.
              replaced = sum(x$replaced))], "multilevel")
 v <- as.data.table(lme4::VarCorr(fit))
 save(v[, .(grp, sd = sdcor)], "multilevel-variation")
+# The same pattern in plain counts: quarters of steepness, relative width and size
+quarter <- function(v) cut(rank(v, ties.method = "first"), 4, labels = 1:4)
+x[, `:=`(steepness = quarter(change), relative_width = quarter(width),
+         size = as.numeric(scale(last)), size_quarter = quarter(last))]
+# Added after seeing the planned model: swaps were more common at both ends of
+# relative width, which a straight line hides, and in states with more deaths,
+# where relative width is smaller
+x[, width_group := factor(fcase(relative_width == 1, "narrowest quarter",
+                                relative_width == 4, "widest quarter",
+                                default = "middle half"),
+                          c("middle half", "narrowest quarter", "widest quarter"))]
+fuller <- lme4::glmer(replaced ~ width_group + size + jump + change + off_trend + models +
+                        (1 | state) + (1 | week), data = x, family = binomial,
+                      control = lme4::glmerControl(optimizer = "bobyqa"))
+est <- as.data.table(coef(summary(fuller)), keep.rownames = "term")
+v <- as.data.table(lme4::VarCorr(fuller))
+save(est[, .(term, odds_ratio = exp(Estimate), low = exp(Estimate - 1.96 * `Std. Error`),
+             high = exp(Estimate + 1.96 * `Std. Error`), sd_state = v[grp == "state", sdcor],
+             sd_week = v[grp == "week", sdcor], aic = AIC(fuller), aic_planned = AIC(fit),
+             forecasts = nrow(x), weeks = uniqueN(x$week))], "multilevel-fuller")
+save(rbindlist(lapply(c("steepness", "relative_width", "size_quarter", "models"), function(k)
+  x[, .(measure = k, forecasts = .N, replaced = sum(replaced),
+        weeks = uniqueN(x$week)), keyby = .(level = as.character(get(k)))])),
+  "multilevel-counts")
 
 # --- Submissions before the settled phase -----------------------------------
 if (nzchar(Sys.getenv("COVID_US_FORECASTS"))) {

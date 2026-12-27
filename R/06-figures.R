@@ -20,7 +20,8 @@ name_reason <- function(b) factor(reasons[b], reasons)
 read <- function(f) fread(f, colClasses = c(location = "character"))
 relative <- read("data/relative-wis.csv")[truth == "latest" & scale == "natural"]
 changes <- read("data/changes.csv")
-forecasts <- read("data/forecasts.csv.gz")[location == "US" & model == "submitted"]
+single <- c("Rt", "Case convolution", "Timeseries")
+forecasts <- read("data/forecasts.csv.gz")[location == "US" & model %in% c("submitted", single)]
 deaths <- read("data/deaths.csv")[location == "US"]
 
 # Stack plots of the same width without another package
@@ -48,7 +49,7 @@ stack_plots <- function(plots, heights, file, width, height, align_after = 0) {
 
 # --- Figure 1: the weekly review, US deaths, and choices made ---------------
 steps <- data.table(x = 1:5, label = c(
-  "Three models\nRt, timeseries,\ncase convolution", "Three ensembles\nmean, median,\nQRA",
+  "Three models\nwith different\nassumptions", "Three ensembles\nmean, median,\nQRA",
   "Default\nQRA for every\nstate", "Weekly review\nKeep, or swap\nin a state",
   "Submitted\nto the US\nForecast Hub"))
 flow <- ggplot(steps, aes(x, 0)) +
@@ -63,41 +64,117 @@ flow <- ggplot(steps, aes(x, 0)) +
                                   margin = margin(b = 6)), plot.title.position = "plot",
         plot.margin = margin(5, 5, 8, 5))
 
-forecasts[, week_end := week - 2L + 7L * horizon]
-fan <- dcast(forecasts[round(quantile, 3) %in% c(0.025, 0.25, 0.5, 0.75, 0.975)],
-             week + week_end ~ paste0("q", round(quantile, 3) * 1000), value.var = "value")
-fan <- fan[week %in% seq(as.IDate("2021-02-22"), as.IDate("2022-03-07"), by = 28)]
+forecasts[, `:=`(week_end = week - 2L + 7L * horizon, quantile = round(quantile, 3))]
+shown <- seq(as.IDate("2021-02-22"), as.IDate("2022-03-07"), by = 28)
+fan <- dcast(forecasts[week %in% shown & model == "submitted" & quantile %in% c(0.025, 0.975)],
+             week + week_end ~ paste0("q", quantile * 1000), value.var = "value")
+paths <- forecasts[week %in% shown & model %in% single & quantile == 0.5]
 span <- as.IDate(c("2021-02-15", "2022-04-04"))
+line_hue <- c("Rt" = "#257de0", "Case convolution" = "#f47230", "Timeseries" = "#00b894",
+              "Reported deaths" = ink)
 us <- ggplot(fan, aes(week_end, group = week)) +
-  geom_ribbon(aes(ymin = q25, ymax = q975, fill = "95% interval")) +
-  geom_ribbon(aes(ymin = q250, ymax = q750, fill = "50% interval")) +
-  geom_line(aes(y = q500, colour = "Submitted median"), linewidth = 0.7) +
+  geom_ribbon(aes(ymin = q25, ymax = q975, fill = "Submitted, 95% interval")) +
   geom_line(data = deaths[week_end %between% span], aes(week_end, latest,
             colour = "Reported deaths"), inherit.aes = FALSE, linewidth = 0.7) +
-  scale_fill_manual(values = c("95% interval" = "#cfe2fa", "50% interval" = "#8fbcf0")) +
-  scale_colour_manual(values = c("Submitted median" = "#257de0", "Reported deaths" = ink)) +
+  geom_line(data = paths, aes(week_end, value, colour = model, group = paste(week, model)),
+            linewidth = 0.7) +
+  scale_fill_manual(values = c("Submitted, 95% interval" = "#e3e3e3")) +
+  scale_colour_manual(values = line_hue, breaks = names(line_hue)) +
   scale_y_continuous(labels = scales::comma) +
   scale_x_date(limits = span, date_breaks = "2 months", date_labels = "%b %Y") +
   coord_cartesian(ylim = c(0, 32000)) +
-  labs(title = "b. Weekly deaths in the US, with every fourth submitted forecast",
+  labs(title = "b. Weekly US deaths, with each model's median forecast every fourth week",
        x = NULL, y = NULL)
 
-made <- changes[group %in% c("state choice", "US choice"),
-                .N, by = .(week, reason = name_reason(B))]
-count <- ggplot(made, aes(week, N, fill = reason)) +
-  geom_col(width = 5, colour = "white", linewidth = 0.3) +
+made <- changes[group %in% c("state choice", "US choice"), .N, by = week]
+count <- ggplot(made, aes(week, N)) +
+  geom_col(width = 5, fill = "#257de0") +
   annotate("text", x = as.IDate("2021-07-19"), y = 9.5, size = 2.6, colour = muted,
            label = "Median submitted\neverywhere, three weeks", lineheight = 0.95) +
   annotate("segment", x = as.IDate("2021-07-09"), xend = as.IDate("2021-07-29"),
            y = 6.4, yend = 6.4, colour = muted) +
-  scale_fill_manual(values = hue) +
   scale_x_date(limits = span, date_breaks = "2 months", date_labels = "%b %Y") +
-  labs(title = "c. Forecasts replaced each week, by main reason for doubt",
-       x = NULL, y = NULL)
-stack_plots(list(flow, us, count), c(1.15, 2.6, 2), "figures/fig1.png", 7, 7,
+  labs(title = "c. Forecasts swapped each week", x = NULL, y = NULL)
+stack_plots(list(flow, us, count), c(1.15, 2.8, 1.5), "figures/fig1.png", 7, 6.6,
             align_after = 1)
 
-# --- Figure 2: change in level and width ------------------------------------
+# --- Figure 2: performance against the Hub baseline -------------------------
+grey <- "#8c8c8c"
+weekly <- fread("data/supplement/performance-weekly.csv")[model %in% c("submitted", "Hub ensemble")]
+weekly[, model := factor(model, c("submitted", "Hub ensemble"), c("Our submission", "Hub ensemble"))]
+over_time <- ggplot(weekly, aes(week, vs_baseline, colour = model)) +
+  geom_hline(yintercept = 1, colour = muted, linewidth = 0.3) +
+  annotate("text", x = as.IDate("2021-02-22"), y = 1.05, label = "Hub baseline", hjust = 0,
+           vjust = 0, size = 2.8, colour = muted) +
+  geom_line(linewidth = 0.8) +
+  scale_colour_manual(values = c("Our submission" = "#257de0", "Hub ensemble" = ink)) +
+  scale_y_continuous(limits = c(0.35, 1.4), breaks = c(0.4, 0.6, 0.8, 1, 1.2, 1.4)) +
+  scale_x_date(date_breaks = "2 months", date_labels = "%b %Y") +
+  labs(title = "a. Typical state forecast each week: WIS relative to the baseline",
+       x = NULL, y = NULL)
+
+overall <- fread("data/supplement/performance.csv")[area == "states" & set == "all weeks",
+  .(level = "all", model, vs_baseline)]
+when <- rbind(overall, fread("data/supplement/performance-when.csv")[
+  split == "our three models", .(level, model, vs_baseline)])
+when <- when[model != "Hub baseline"]
+order <- when[level == "all"][order(-vs_baseline), model]
+name_model <- function(m) fcase(m == "submitted", "Our submission",
+                                m %in% c("mean", "median"), paste("Our", m),
+                                m == "Default, no review", "Our default, no review",
+                                default = m)
+when[, `:=`(name = factor(name_model(model), name_model(order)),
+            kind = fcase(model == "submitted", "a", model == "Hub ensemble", "b", default = "c"),
+            level = factor(level, c("all", "agree", "partly disagree", "opposed"),
+                           c("All forecasts", "Models agree", "Partly disagree", "Opposed")))]
+by_model <- ggplot(when, aes(vs_baseline, name, colour = kind)) +
+  geom_vline(xintercept = 1, colour = muted, linewidth = 0.3) +
+  geom_point(size = 2.6) +
+  geom_text(aes(label = sprintf("%.2f", vs_baseline)), colour = ink, size = 2.6, vjust = -0.9) +
+  scale_colour_manual(values = c(a = "#257de0", b = ink, c = grey), guide = "none") +
+  scale_x_continuous(limits = c(0.5, 1.4), breaks = c(0.6, 1, 1.4)) +
+  scale_y_discrete(expand = expansion(add = c(0.5, 0.9))) +
+  facet_wrap(~level, nrow = 1) +
+  labs(title = "b. By model, and by whether our three models agreed on direction",
+       x = "Typical WIS relative to the Hub baseline (below 1: better)", y = NULL)
+stack_plots(list(over_time, by_model), c(2.1, 3), "figures/fig2.png", 7.6, 6.2)
+
+# --- Figure 3: what prompted a swap, and whether it helped ------------------
+terms <- c(modelsopposed = "Models opposed (vs agree)",
+           "modelspartly disagree" = "Models partly disagree (vs agree)",
+           size = "More recent deaths*", change = "Steeper forecast*",
+           jump = "Bigger jump from latest data*", off_trend = "Further from recent trend*",
+           "width_groupnarrowest quarter" = "Narrowest forecasts (vs middle half)",
+           "width_groupwidest quarter" = "Widest forecasts (vs middle half)")
+odds <- fread("data/supplement/multilevel-fuller.csv")[term != "(Intercept)"]
+odds[, name := factor(terms[term], rev(terms))]
+stopifnot(!anyNA(odds$name))
+forest <- ggplot(odds, aes(odds_ratio, name)) +
+  geom_vline(xintercept = 1, colour = muted, linewidth = 0.3) +
+  geom_segment(aes(x = low, xend = high, yend = name), colour = "#257de0", linewidth = 0.8) +
+  geom_point(size = 2.8, colour = "#257de0") +
+  scale_x_log10(breaks = c(0.5, 1, 2, 5, 10)) +
+  labs(title = "a. What prompted a swap: odds ratio with 95% interval",
+       x = "Odds ratio (above 1: more likely). *Per standard deviation", y = NULL)
+swaps <- relative[group %in% c("state choice", "near miss")]
+swaps[, set := factor(group, c("near miss", "state choice"),
+                      c("Near miss: suggested, not made", "Swapped"))]
+mid <- swaps[, .(relative_wis = median(relative_wis), n = .N,
+                 better = sum(relative_wis < 1)), by = set]
+helped <- ggplot(swaps, aes(pmax(relative_wis, 0.01), set)) +
+  geom_vline(xintercept = 1, colour = muted, linewidth = 0.3) +
+  geom_point(size = 1.8, alpha = 0.6, colour = "#257de0",
+             position = position_jitter(height = 0.22, width = 0, seed = 1)) +
+  geom_point(data = mid, aes(relative_wis), shape = "|", size = 10, colour = ink) +
+  geom_text(data = mid, aes(x = 60, label = sprintf("%d of %d\nbetter", better, n)),
+            colour = ink, size = 2.9, hjust = 1, lineheight = 0.95) +
+  scale_x_log10(breaks = c(0.01, 0.1, 1, 10), labels = c("<0.01", "0.1", "1", "10"),
+                limits = c(0.009, 70)) +
+  labs(title = "b. Whether it helped: WIS of the alternative divided by the default",
+       x = "Relative WIS (below 1: changing was better). Line shows the median", y = NULL)
+stack_plots(list(forest, helped), c(3, 2), "figures/fig3.png", 7.2, 5.6)
+
+# --- Supplement: change in level and width, by reason -----------------------
 two <- changes[group == "state choice"]
 two[, reason := name_reason(B)]
 floor2 <- 0.01
@@ -114,9 +191,9 @@ fig2 <- ggplot(two, aes(pmax(level, floor2), pmax(width95, floor2), colour = rea
   scale_colour_manual(values = hue, guide = "none") + facet_wrap(~reason, nrow = 1) +
   coord_equal(xlim = c(0.01, 12), ylim = c(0.01, 14)) +
   labs(x = "Level: chosen forecast divided by default", y = "Width of 95% interval:\nchosen divided by default")
-ggsave("figures/fig2.png", fig2, width = 7.6, height = 2.45, dpi = 200)
+ggsave("figures/figS1.png", fig2, width = 7.6, height = 2.45, dpi = 200)
 
-# --- Figure 3: relative WIS and its components ------------------------------
+# --- Supplement: relative WIS and its components, by reason -----------------
 three <- relative[group %in% c("state choice", "near miss")]
 three[, `:=`(reason = name_reason(B), set = factor(group, c("state choice", "near miss"),
   c("Replaced in a state", "Near miss: suggested, not made")))]
@@ -148,4 +225,4 @@ bottom <- ggplot(part, aes(value, reason, colour = reason)) +
   facet_wrap(~variable) +
   labs(title = "b. Mean change in each part of WIS, for replaced state forecasts",
        x = "Change as a share of the default's WIS (below 0: less penalty)", y = NULL)
-stack_plots(list(top, bottom), c(3.1, 2), "figures/fig3.png", 7.6, 5.8)
+stack_plots(list(top, bottom), c(3.1, 2), "figures/figS2.png", 7.6, 5.8)

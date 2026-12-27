@@ -1,0 +1,82 @@
+level,model,split,forecasts,vs_baseline,vs_ensemble
+fall,Case convolution,what deaths did,1170,0.672457145048256,1.24995677341993
+fall,Rt,what deaths did,1170,0.934134729891257,1.73636051235739
+fall,Timeseries,what deaths did,1170,1.17394651716887,2.18212032034052
+fall,mean,what deaths did,1170,0.816771235637283,1.51820639551109
+fall,median,what deaths did,1170,0.681571824015784,1.26689904966297
+fall,submitted,what deaths did,1170,0.661527391413007,1.22964065411212
+fall,Hub baseline,what deaths did,1170,1,1.85879023313855
+fall,Hub ensemble,what deaths did,1170,0.537984320216439,1
+fall,"Default, no review",what deaths did,1170,0.687926190446569,1.27871048392229
+rise,Case convolution,what deaths did,1034,0.937102127326527,1.36133312229141
+rise,Rt,what deaths did,1034,1.20912846832392,1.75650719920016
+rise,Timeseries,what deaths did,1034,1.0203952988725,1.4823335447424
+rise,mean,what deaths did,1034,0.873173385296388,1.26846350706565
+rise,median,what deaths did,1034,0.842631044694856,1.22409449041238
+rise,submitted,what deaths did,1034,0.796158876305773,1.15658413028413
+rise,Hub baseline,what deaths did,1034,1,1.45270518825432
+rise,Hub ensemble,what deaths did,1034,0.688370915231379,1
+rise,"Default, no review",what deaths did,1034,0.809756939739217,1.1763381075841
+flat,Case convolution,what deaths did,295,0.862920641688039,1.33942451399205
+flat,Rt,what deaths did,295,1.12662607662055,1.74874781321292
+flat,Timeseries,what deaths did,295,0.955104254561998,1.48251182110548
+flat,mean,what deaths did,295,0.846530595010242,1.31398390074774
+flat,median,what deaths did,295,0.796775717983459,1.23675443286763
+flat,submitted,what deaths did,295,0.751132181313589,1.16590658317275
+flat,Hub baseline,what deaths did,295,1,1.5521989500354
+flat,Hub ensemble,what deaths did,295,0.644247311194994,1
+flat,"Default, no review",what deaths did,295,0.806986797941108,1.25260406045662
+opposed,Case convolution,our three models,776,0.929803669526053,1.46850326873656
+opposed,Rt,our three models,776,1.31577909247818,2.07810095998475
+opposed,Timeseries,our three models,776,1.20302228569022,1.90001633334006
+opposed,mean,our three models,776,1.04955360487619,1.65763262717661
+opposed,median,our three models,776,0.85098397516086,1.34401787186229
+opposed,submitted,our three models,776,0.824260798928038,1.30181211065152
+opposed,Hub baseline,our three models,776,1,1.5793691903637
+opposed,Hub ensemble,our three models,776,0.633164181054916,1
+opposed,"Default, no review",our three models,776,0.903847164569176,1.42750836451815
+partly disagree,Case convolution,our three models,1245,0.753395056459656,1.23280811387046
+partly disagree,Rt,our three models,1245,0.99701021841833,1.63144458719142
+partly disagree,Timeseries,our three models,1245,1.10101285457375,1.80162793604272
+partly disagree,mean,our three models,1245,0.798875289981313,1.3072290971587
+partly disagree,median,our three models,1245,0.740724906627511,1.2120754804624
+partly disagree,submitted,our three models,1245,0.714859049448825,1.16975022450446
+partly disagree,Hub baseline,our three models,1245,1,1.63633687704782
+partly disagree,Hub ensemble,our three models,1245,0.611121104722725,1
+partly disagree,"Default, no review",our three models,1245,0.719589355890704,1.17749059937505
+agree,Case convolution,our three models,498,0.721929717274629,1.26632209313912
+agree,Rt,our three models,498,0.903428150659529,1.58468476829411
+agree,Timeseries,our three models,498,0.868020960283637,1.52257774269854
+agree,mean,our three models,498,0.69392833579492,1.21720544485924
+agree,median,our three models,498,0.678940899533496,1.19091629066151
+agree,submitted,our three models,498,0.62241977636261,1.09177374909869
+agree,Hub baseline,our three models,498,1,1.75407946623895
+agree,Hub ensemble,our three models,498,0.570099598819302,1
+agree,"Default, no review",our three models,498,0.630103175694565,1.10525104209779
+February to June 2021,Case convolution,period,1022,0.627999854630477,1.17692336682776
+February to June 2021,Rt,period,1022,0.932711158086028,1.74797740534247
+February to June 2021,Timeseries,period,1022,1.06823630395297,2.00196267267568
+February to June 2021,mean,period,1022,0.796723620654504,1.49312557819563
+February to June 2021,median,period,1022,0.675689343936563,1.26629739120463
+February to June 2021,submitted,period,1022,0.640052564346284,1.1995111359069
+February to June 2021,Hub baseline,period,1022,1,1.87408222812452
+February to June 2021,Hub ensemble,period,1022,0.533594516287978,1
+February to June 2021,"Default, no review",period,1022,0.665349959403742,1.24692053440192
+July to October 2021,Case convolution,period,791,0.878349130253246,1.33682215937978
+July to October 2021,Rt,period,791,1.16949052953995,1.77993101060286
+July to October 2021,Timeseries,period,791,0.990273773760633,1.50716825351005
+July to October 2021,mean,period,791,0.831123340930011,1.26494586385331
+July to October 2021,median,period,791,0.810220215466917,1.23313190701441
+July to October 2021,submitted,period,791,0.754985459194007,1.14906619372307
+July to October 2021,Hub baseline,period,791,1,1.52197129061237
+July to October 2021,Hub ensemble,period,791,0.657042617142699,1
+July to October 2021,"Default, no review",period,791,0.788993989059798,1.20082619981474
+November 2021 to March 2022,Case convolution,period,706,1.0096349163891,1.48722495936772
+November 2021 to March 2022,Rt,period,706,1.16199808970141,1.71166085254082
+November 2021 to March 2022,Timeseries,period,706,1.20733925725787,1.77844986209489
+November 2021 to March 2022,mean,period,706,0.937674402142172,1.38122478926691
+November 2021 to March 2022,median,period,706,0.838211567151303,1.2347128092168
+November 2021 to March 2022,submitted,period,706,0.836940300608943,1.23284019239153
+November 2021 to March 2022,Hub baseline,period,706,1,1.47303241520875
+November 2021 to March 2022,Hub ensemble,period,706,0.678871686512265,1
+November 2021 to March 2022,"Default, no review",period,706,0.850540560382982,1.25287381589395

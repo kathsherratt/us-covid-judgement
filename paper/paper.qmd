@@ -1,6 +1,6 @@
 ---
-title: "Certain is not the same as confident: what a team valued when choosing between epidemic forecasts"
-subtitle: "First draft, in bullet points. Authors to be agreed."
+title: "What did we know that the models didn't? Human judgement in choosing between epidemic forecasts"
+subtitle: "Second draft, in bullet points. Authors to be agreed."
 output:
   html_document:
     self_contained: true
@@ -21,38 +21,40 @@ library(data.table)
 rd <- function(f) fread(f, colClasses = c(location = "character"))
 sup <- function(f) fread(sprintf("data/supplement/%s.csv", f))
 rel <- rd("data/relative-wis.csv")
-main <- rel[truth == "latest" & scale == "natural" & group == "state choice"]
-near <- rel[truth == "latest" & scale == "natural" & group == "near miss"]
-us <- rel[truth == "latest" & scale == "natural" & group == "US choice"]
-july <- rel[truth == "latest" & scale == "natural" & group == "median everywhere" & !is.na(relative_wis)]
-chg <- rd("data/changes.csv")[group == "state choice"]
-chk <- sup("checks-state-choice"); cov <- sup("coverage-choices")
-dir <- sup("direction-right"); dis <- sup("direction-disagreement")
-mod <- sup("models"); ml <- sup("multilevel"); med <- sup("always-median")
-agree <- fread("data/coding-agreement-round2.csv")
+nat <- rel[truth == "latest" & scale == "natural"]
+main <- nat[group == "state choice"]; near <- nat[group == "near miss"]; us <- nat[group == "US choice"]
+lg <- rel[scale == "log(x + 1)" & group == "state choice"]
+perf <- sup("performance"); pw <- sup("performance-when"); pc_ <- sup("performance-by-choice")
+pchk <- sup("performance-checks"); pm <- sup("performance-multilevel")
+ml <- sup("multilevel-fuller"); mc <- sup("multilevel-counts"); dir <- sup("direction-right")
+rv <- sup("revisions"); ro <- sup("revisions-odds")
 w <- fread("data/qra-weights.csv")
+chg <- rd("data/changes.csv")[group == "state choice"]
 
-of <- function(x) sprintf("%d of %d", sum(x), length(x))
+n1 <- function(x) sprintf("%.1f", x); n2 <- function(x) sprintf("%.2f", x)
 pc <- function(x) sprintf("%.0f%%", 100 * x)
-n2 <- function(x) sprintf("%.2f", x)
+of <- function(x) sprintf("%d of %d", sum(x), length(x))
 better <- function(x) of(x$relative_wis < 1)
 md <- function(x) n2(median(x$relative_wis))
-B_ <- function(x, k) x[B == k]
-cvr <- function(g, k, m, w = "cover95") pc(cov[group == g & code == k & model == m][[w]])
+P <- function(m, v, a = "states", s = "all weeks") perf[area == a & set == s & model == m][[v]]
+W <- function(k, m, v = "vs_baseline") pw[level == k & model == m][[v]]
+C <- function(k, v) pc_[choice == k][[v]]
+int <- function(r, d = 1) sprintf(paste0("%.", d, "f (95%% interval %.", d, "f to %.", d, "f)"), r[[1]], r[[2]], r[[3]])
+odds <- function(t) int(ml[term == t, .(odds_ratio, low, high)])
+rev_odds <- function(d, s, r) int(ro[what == d & signal == s & reasons == r, .(odds_ratio, low, high)])
+pmr <- function(m) int(pm[fit == "all" & term == m, .(ratio, low, high)], 2)
 drt <- function(s, m) { r <- dir[set == s]; sprintf("%.0f of %d", r[[m]] * r$n, r$n) }
-drp <- function(s, m) pc(dir[set == s][[m]])
-odds <- function(t) { r <- ml[term == t]; sprintf("%.1f (95%% interval %.1f to %.1f)", r$odds_ratio, r$low, r$high) }
-big <- main[wis_default > 1000]
-rig <- B_(main, "rigour"); early <- rig[week < as.IDate("2021-07-01")]; later <- rig[week >= as.IDate("2021-07-01")]
-rest <- main[wis_default <= 1000]
-wide <- main[A == "wide"]
-kap <- function(p) n2(agree[one == "first" & two == "second" & part == p, kappa])
-mat <- function(p) agree[one == "first" & two == "second" & part == p, sprintf("%d of %d", matches, statements)]
-joint <- merge(main, chg[, .(week, location, level, width95)], by = c("week", "location"))
-fl <- as.IDate("2021-07-05")
-fc <- rd("data/forecasts.csv.gz")[week == fl & location == "12" & horizon == 4]
-seen <- rd("data/deaths.csv")[location == "12" & week_end == fl - 2L + 28L, latest]
-above <- function(m) { x <- fc[model == m][order(value)]; 1 - approx(x$value, x$quantile, seen, rule = 2)$y }
+quarter <- function(k, l) { r <- mc[measure == k & level == l]; pc(r$replaced / r$forecasts) }
+big <- main[wis_default > 1000]; rest <- main[wis_default <= 1000]
+R <- function(d, ch, re, v) rv[what == d & choice == ch & reason == re][[v]]
+
+fcs <- rd("data/forecasts.csv.gz"); dth <- rd("data/deaths.csv")
+omi <- fcs[week == as.IDate("2021-12-27") & location == "US" & horizon == 4 & abs(quantile - .5) < 1e-6]
+O <- function(m) format(round(omi[model == m, value], -2), big.mark = ",")
+omi_seen <- format(round(dth[location == "US" & week_end == as.IDate("2022-01-22"), latest], -2), big.mark = ",")
+fl <- as.IDate("2021-07-05"); fc <- fcs[week == fl & location == "12" & horizon == 4]
+fl_seen <- dth[location == "12" & week_end == fl - 2L + 28L, latest]
+q50 <- function(m) round(fc[model == m & abs(quantile - .5) < 1e-6, value])
 sc <- rd("data/scores-choices.csv.gz")[truth == "latest" & scale == "natural" & week == fl & location == "12" & horizon == 4]
 flw <- function(m, v = "wis") round(sc[model == m][[v]])
 ```
@@ -62,303 +64,286 @@ notes mark gaps.*
 
 ## Summary
 
-- Forecasting teams often check model output by eye before release. They rarely
-  record why they change it, or whether the change helped.
-- We looked back at a year of weekly COVID-19 death forecasts for US states. A
-  small team could replace an automated default in any state. We coded why they
-  doubted each forecast, and scored what they chose.
-- The team replaced `r nrow(main)` state forecasts, and `r better(main)` scored better than
-  the default. The median relative weighted interval score (WIS) was `r md(main)`, where
-  below 1 is better.
-- **The reason for doubt mattered.** When reviewers pointed to faulty data,
-  `r better(B_(main, "information"))` choices improved the forecast. When they doubted a
-  model, `r better(rig)` did: `r better(early)` before July 2021 and `r better(later)` after.
-- ◆ Reviewers were good at spotting forecasts with broken foundations. They were poor at
-  out-guessing a working model they distrusted.
-- ◆ A forecast says how likely an outcome is. It has no place to say how far to trust
-  that. Recording confidence beside the forecast would keep this judgement without
-  overwriting the forecast.
+- Models disagree because they assume different things about an epidemic. Choosing
+  between their forecasts means choosing which assumption to believe.
+- For a year, a small team reviewed automated forecasts of weekly COVID-19 deaths in US
+  states, and could swap any of them for another model's. We ask how well the forecasts
+  did, what prompted a swap, and whether it helped.
+- A typical submitted forecast scored `r pc(1 - P("submitted", "vs_baseline"))` better than
+  the US Forecast Hub's baseline, and `r pc(P("submitted", "vs_ensemble") - 1)` worse than its
+  ensemble of many teams.
+- Swaps were most likely when our models pointed in opposite directions, and when a forecast
+  rose or fell steeply. `r better(main)` improved the forecast.
+- ◆ Review mostly paid off by catching a few disastrous forecasts. It added little to typical
+  ones, and always using the median of our models would have done nearly as well.
+- ◆ Judgement should add most when a person knows something the model does not. We suggest
+  teams record what that is, next to the unchanged forecast, so it can be tested.
 
 ## Introduction
 
-- Human judgement enters most operational forecasting, usually as a last check before
-  release. In business forecasting, large adjustments tend to help and small ones
-  often do harm (Fildes et al. 2009), and people choosing between models can do about
-  as well as an algorithm (Petropoulos et al. 2018).
-- In epidemics, human forecasts have been compared with models (Farrow et al. 2017;
-  Bosse et al. 2022; McAndrew et al. 2022). We know less about people *choosing
-  between* model forecasts. [Systematic search needed before claiming a gap.]
-- We use a distinction from UK intelligence assessment (PHIA 2025). **Likelihood** is
-  how probable something is. **Confidence** is the "soundness and stability of the
-  foundations" behind that statement: the information base, analytical rigour, and
-  complexity and volatility.
-- A probabilistic forecast states likelihood only. A narrow interval says the model is
-  certain. It does not say the model deserves trust.
-- ◆ Reviewers judged confidence, but had only one way to act on it: swap one
-  likelihood for another. Shaky foundations ought to mean *more* uncertainty. If
-  reviewers replaced doubtful forecasts with narrower ones, they would have expressed
-  low confidence as high certainty.
-- We ask what the team's choices show it valued in a forecast, and whether they
-  mattered.
+- Human judgement enters most operational forecasting, usually as a last check. In business
+  forecasting, large adjustments tend to help and small ones often do harm (Fildes et al.
+  2009). People choosing between models can do about as well as an algorithm (Petropoulos et
+  al. 2018).
+- In epidemics, people's own forecasts have been compared with models (Farrow et al. 2017;
+  Bosse et al. 2022; McAndrew et al. 2022). We know less about people *choosing between*
+  models. [Systematic search needed before claiming a gap.]
+- An old problem in psychology helps here. A formula predicts well whether someone will go to
+  the cinema. If you know they have just broken their leg, you should ignore it (Meehl 1954;
+  Dawes et al. 1989).
+- The "broken leg" justifies overruling a model because the model cannot see it. The risk is
+  that people see broken legs everywhere. In the few studies available to Dawes and colleagues,
+  people did better by never overruling the formula.
+- If the cue is already in the model, correcting for it counts it twice (Feddersen 2024).
+- ◆ So for each swap we would like to know: what did reviewers know that the models didn't?
 
 ## Methods
 
-**Setting**
+### Three models, three assumptions
 
-- From 22 February 2021 to 7 March 2022, the team submitted weekly forecasts of deaths
-  one to four weeks ahead to the US COVID-19 Forecast Hub (Fig 1).
-- Three models fed three ensembles. The models were a renewal equation model (Rt), a
-  time series model, and one predicting deaths from cases (case convolution).
-- The default was a quantile regression average (QRA). It weighted the models by recent
-  performance, with one set of weights for every state.
-- Each Monday reviewers looked at plots, discussed them, and could replace the default.
-  Their written rule was to keep it unless it looked clearly wrong.
+- From 22 February 2021 to 7 March 2022, the team submitted weekly forecasts of deaths one to
+  four weeks ahead to the US COVID-19 Forecast Hub (Fig 1a).
+- We used three models that assume different things about what drives deaths (Table 1). [KS to
+  add: how and why the team developed each one.]
 
-**Decisions**
+| Model | What it assumes | Data | When it should fail |
+|---|---|---|---|
+| **Rt** (renewal equation) | Deaths keep growing or shrinking at their latest rate | Deaths | At turning points |
+| **Case convolution** | Deaths follow cases, with the delay and fatality ratio of recent weeks | Cases and deaths | When testing, vaccination or a variant changes that link |
+| **Timeseries** (ARIMA and exponential smoothing) | Recent statistical patterns continue, with cases as a predictor | Deaths and cases | When data are noisy or patterns shift |
 
-- We rebuilt the default and the choice for every state and week. All 54 weekly files
-  match the Hub's copies.
-- We analyse `r nrow(main)` state choices and `r nrow(near)` near misses, where someone
-  suggested a specific change but the default was kept.
-- We show US national choices and two weeks when the median went to every state separately.
-  We don't count cases where the default had failed as judgement.
+: **Table 1.** What each model assumed. Case convolution also needs a forecast of cases, which assumes cases keep growing at their latest rate.
 
-**Coding reasons**
+- These assumptions conflict most when cases and deaths are moving differently. If cases turn
+  first, case convolution turns with them. Rt carries on with the old trend.
+- On 27 December 2021, as Omicron spread, the median forecast of US deaths four weeks ahead
+  was `r O("Case convolution")` from case convolution and `r O("Rt")` from Rt (Fig 1b).
+  `r omi_seen` were reported. ◆ Omicron had changed the link between cases and deaths, and
+  also ended the old trend.
+- [Check: the timeseries code was written to use cases from one and two weeks earlier, but only
+  passes same-week cases to the model.]
 
-- We coded 80 statements from the team's private messages for what looked wrong, why it
-  was doubted (using PHIA's three factors), whether the doubt was marginal, and which
-  model was doubted.
-- An AI assistant coded every statement first. One author (KS) coded 32 without seeing
-  those codes: 20 with a first codebook, then 12 with a revised one. A separate
-  language model coded all of them twice, blind to our questions. [Name the models.]
-- On the final codebook the assistant and KS agreed on `r mat("A")` for what looked wrong
-  (kappa `r kap("A")`), `r mat("B")` for the reason (kappa `r kap("B")`) and
-  `r mat("marginal")` for marginal (kappa `r kap("marginal")`).
-- Agreement on reasons fell just short of the 0.6 we had set for another round. We
-  stopped, because some messages gave two causes. KS settled the remaining differences.
-- Codes were locked, and the analysis plan written, before any forecast was scored.
+### The weekly review
 
-**Scoring**
+- The default was a quantile regression average (QRA), which weighted the models by their
+  recent performance. One set of weights covered every state.
+- Each Monday reviewers discussed plots and could swap the default in any state. Their written
+  rule was to keep it unless it looked clearly wrong.
+- We rebuilt the default and the choice for every state and week. We analyse `r nrow(main)`
+  state swaps, and `r nrow(near)` near misses where a change was suggested but not made.
 
-- Relative WIS is the mean WIS of the chosen forecast over four horizons, divided by that
-  of the default. **Below 1 means changing the forecast was better.**
-- WIS adds dispersion (a charge for width) to penalties for over- and underprediction
-  (Bracher et al. 2021).
-- We score against the final Johns Hopkins data, on the natural scale. Checks use deaths as
-  first reported, the log scale, and other codings.
-- We give no confidence intervals for these comparisons. They are all the decisions the
-  team made, not a sample.
+### Performance
 
-![**Fig 1.** The weekly review, US deaths, and state and national forecasts replaced each week.](../figures/fig1.png)
+- We use the weighted interval score (WIS; Bracher et al. 2021), averaged over the four
+  horizons. Lower is better.
+- We compare every model with the Hub's baseline, which carries the last count forward, and
+  with the Hub's ensemble of all teams (Cramer et al. 2022). Neither was available when we
+  made our choices.
+- "Typical" performance is the geometric mean of WIS relative to the baseline, so each state
+  and week counts equally. Mean WIS is dominated by the largest errors.
+- To see how certain the differences were, we fitted a multilevel model of log WIS by model.
+  It had varying intercepts for forecast, state and week, and let differences between models
+  vary by state and week.
+
+### What prompted a swap
+
+- We fitted a multilevel logistic model of whether each default was swapped. It covers
+  `r format(ml$forecasts[1], big.mark = ",")` state forecasts in the `r ml$weeks[1]` weeks when
+  the QRA was the default and choices were made state by state.
+- The predictors describe what reviewers could see:
+  - whether the three models *agreed* on direction, *partly disagreed*, or were *opposed* (one
+    rising, one falling)
+  - how *steep* the forecast was, from week 1 to week 4
+  - how far week 1 *jumped* from the latest count, and week 4 from the *recent trend*
+  - *relative width* of the 95% interval, and the *number of recent deaths*
+- Varying intercepts for week and state allow for reviewers being more active in some weeks
+  and states. The supplement has definitions, and the simpler model we planned first.
+- We also coded the reasons in the team's messages, using the three parts of *confidence* in
+  the UK framework for intelligence assessment (PHIA 2025): the information, the rigour of the
+  method, and how volatile the situation is. The supplement describes the coding.
+
+![**Fig 1.** The weekly review, each model's US forecasts, and state and national forecasts swapped. One case convolution forecast in early 2022 goes off the scale.](../figures/fig1.png)
 
 ## Results
 
-### What made reviewers doubt a forecast
+### How well did the forecasts do?
 
-```{r table1}
-r <- merge(rel[truth == "latest" & scale == "natural"], fread("data/reviewed.csv")[, .(week, state, role)], by = c("week", "state"), all.x = TRUE)
-r <- r[group %in% c("state choice", "US choice", "near miss", "near miss, no alternative")]
-r[, looked := factor(A, c("level", "wide", "level+wide", "narrow", "none"), c("Level or direction", "Too wide", "Both", "Too narrow", "Not stated"))]
-r[, why := factor(B, c("information", "rigour", "volatility", "none"), c("Faulty data", "Doubt about a model", "Volatile epidemic", "Not stated"))]
-r[, miss := group %like% "near miss"]
-cell <- r[, .(v = sprintf("%d (%d)", sum(!miss), sum(miss))), by = .(looked, why)]
-t1 <- dcast(cell, looked ~ why, value.var = "v", fill = "0 (0)")
-tot <- r[, .(v = sprintf("%d (%d)", sum(!miss), sum(miss))), by = looked]
-t1 <- merge(t1, setnames(tot, "v", "Total"), by = "looked")
-bottom <- dcast(r[, .(v = sprintf("%d (%d)", sum(!miss), sum(miss))), by = why], . ~ why, value.var = "v")[, `:=`(. = NULL, looked = "Total", Total = r[, sprintf("%d (%d)", sum(!miss), sum(miss))])]
-knitr::kable(rbind(t1, bottom, use.names = TRUE), col.names = c("What looked wrong", names(t1)[-1]),
-  caption = "**Table 1.** What looked wrong (rows) by the main reason for doubt (columns). Forecasts replaced, with near misses in brackets. Includes the US.")
+```{r perf}
+ord <- c("Hub ensemble", "submitted", "Default, no review", "median", "Case convolution", "mean", "Hub baseline", "Rt", "Timeseries")
+lab <- c("Hub ensemble", "**Our submission**", "Our default, no review", "Our median", "Case convolution", "Our mean", "Hub baseline", "Rt", "Timeseries")
+t2 <- perf[area == "states" & set == "all weeks"][match(ord, model)]
+usv <- perf[area == "US" & set == "all weeks"][match(ord, model)]
+big_n <- function(x) ifelse(x >= 100, format(round(x), big.mark = ",", trim = TRUE), n1(x))
+knitr::kable(data.table(lab, big_n(t2$mean_wis), n1(t2$median_wis), n2(t2$vs_baseline), n2(t2$vs_ensemble),
+  pc(t2$beat_baseline), pc(t2$cover95), n2(usv$vs_baseline)),
+  col.names = c("", "Mean WIS", "Median WIS", "Typical, vs baseline", "Typical, vs ensemble", "Beat baseline", "95% coverage", "US, vs baseline"),
+  align = "lrrrrrrr", caption = sprintf("**Table 2.** Performance over %s state forecasts, one to four weeks ahead, and in the last column %d national ones. Leaves out 12 July 2021, when the QRA failed.", format(t2$forecasts[1], big.mark = ","), usv$forecasts[1]))
 ```
 
-- Reviewers often gave no reason (Table 1). Seven choices, all from winter 2021–22, have
-  no message at all.
-- Where a single model was blamed it was usually case convolution
-  (`r sum(main$single_models %like% "convolution")` of
-  `r main[!single_models %in% c("none", ""), .N]` state choices). The QRA leaned on it:
-  its weight was above 90% in `r w[model == "Case convolution", sum(weight > 0.9)]` of
-  `r uniqueN(w$week)` weeks with saved weights.
-- **Reviewers acted most when models pointed in opposite directions.** They replaced
-  `r dis[models == "opposed", pc(replaced / n)]` of defaults when one model rose and
-  another fell, and `r dis[models == "agree", pc(replaced / n)]` when all three agreed.
-- In a multilevel model, a steeper forecast raised the odds of replacement: odds ratio
-  `r odds("change")` for one standard deviation. So did opposed models:
-  `r odds("modelsopposed")` compared with agreement. **Relative width did not:** `r odds("width")`.
-- [Quote 1: a wide forecast, once its author agrees.]
+- **We beat the baseline but not the Hub ensemble** (Table 2). Our submission beat the baseline
+  for `r pc(P("submitted", "beat_baseline"))` of state forecasts, and the ensemble for
+  `r pc(P("submitted", "beat_ensemble"))`.
+- **Rt and the timeseries were much weaker alone.** Rt's typical WIS was `r pmr("Rt")` times that of our
+  submission, and the timeseries `r pmr("Timeseries")`. Case convolution was closer, at
+  `r pmr("Case convolution")`.
+- **Typical and mean performance tell different stories.** Without review, the default's mean
+  WIS would have been `r big_n(P("Default, no review", "mean_wis"))`, against
+  `r n1(P("submitted", "mean_wis"))` for what we submitted. The typical forecast barely changed.
+- **Performance varied over time** (Fig 2a). It was best in June 2021, and worse than the
+  baseline for three weeks of January 2022, during the Omicron wave.
+- **Conflict between our models was a warning.** Relative to the baseline, our submission scored
+  `r n2(W("agree", "submitted"))` when they agreed and `r n2(W("opposed", "submitted"))` when they
+  were opposed (Fig 2b). The Hub ensemble hardly changed
+  (`r n2(W("agree", "Hub ensemble"))` and `r n2(W("opposed", "Hub ensemble"))`).
+- ◆ Three models could not cover the range of plausible assumptions. A larger ensemble could.
 
-### What reviewers chose instead
+![**Fig 2.** Typical WIS relative to the Hub baseline for state forecasts. Below 1 is better.](../figures/fig2.png)
 
-- Overall `r of(chg$width95 < 1)` replacements were narrower, measured in deaths. Relative to
-  their level, `r of(chg$rel95 < 0)` were. Width mostly followed level (Fig 2).
-- The answer to our main question depends on the reason:
-  - with **faulty data**, `r of(B_(chg, "information")$width95 < 1)` choices were
-    narrower, and `r of(B_(chg, "information")$level < 1)` were lower
-  - with **doubt about a model**, only `r of(B_(chg, "rigour")$width95 < 1)` were narrower;
-    the typical choice was `r n2(median(B_(chg, "rigour")$width95))` times as wide
-  - with a **volatile epidemic**, `r of(B_(chg, "volatility")$width95 < 1)` were narrower
-- ◆ So low confidence did not simply become high certainty. Reviewers mostly moved a
-  forecast's level to somewhere they believed, and accepted the width that came with it.
+### What prompted a swap?
 
-![**Fig 2.** Change in level and in width of the 95% interval for each replaced state forecast, averaged over four weeks. On the dashed line, width changed in step with level.](../figures/fig2.png)
+- **Models in conflict.** The odds of a swap were `r odds("modelsopposed")` times higher when
+  models were opposed than when they agreed (Fig 3a). In plain counts we swapped
+  `r quarter("models", "opposed")` of these forecasts, and `r quarter("models", "agree")` when
+  models agreed.
+- **Steep forecasts.** The odds were `r odds("change")` times higher for each standard deviation.
+  We swapped `r quarter("steepness", "4")` of the steepest quarter, and
+  `r quarter("steepness", "1")` of the flattest. A jump from the latest count also mattered.
+- **Where it mattered most.** States with more recent deaths were swapped more often:
+  `r odds("size")` for each standard deviation.
+- **Width made no clear difference** once we allowed for the number of deaths, even for the
+  widest forecasts: `r odds("width_groupwidest quarter")`.
+- **Week mattered more than state.** Much of the remaining variation was between weeks (standard
+  deviation `r n1(ml$sd_week[1])` on the log-odds scale, against `r n1(ml$sd_state[1])` between
+  states). ◆ Some of this is the epidemic, and some is how much attention we gave it.
+- **What reviewers said fits this.** Where they blamed a single model, it was usually case
+  convolution (`r sum(main$single_models %like% "convolution")` of
+  `r main[!single_models %in% c("none", ""), .N]`). The QRA gave it over 90% of the weight in
+  `r w[model == "Case convolution", sum(weight > 0.9)]` of `r uniqueN(w$week)` weeks. They gave no
+  reason for `r main[B == "none", .N]` of `r nrow(main)` swaps.
+- **Poor data played a part even when no one said so.** Swaps were more likely where recent death
+  counts were later heavily revised, `r rev_odds("deaths", "large", "swaps where data were not mentioned")`
+  times, even leaving out swaps where reviewers mentioned the data. But when reviewers did
+  blame the data, recent counts were later revised in only
+  `r R("either", "swapped", "information", "revised")` of
+  `r R("either", "swapped", "information", "forecasts")` cases.
+- [Quote 1, once its author agrees.]
 
-### Did it matter?
+![**Fig 3.** What prompted a swap, and whether it helped. Values below 0.01 are drawn at 0.01.](../figures/fig3.png)
 
-```{r table2}
-lg <- rel[scale == "log(x + 1)" & group == "state choice"]
-line <- function(k, name) {
-  x <- if (k == "all") main else B_(main, k); l <- if (k == "all") lg else B_(lg, k)
-  data.table(name, nrow(x), sprintf("%d (%d)", uniqueN(x$statement[x$statement != ""]), uniqueN(x$week)),
-             sum(x$relative_wis < 1), md(x), n2(exp(mean(log(x$relative_wis)))), sum(l$relative_wis < 1))
-}
-knitr::kable(rbindlist(Map(line, c("information", "rigour", "volatility", "none", "all"),
-  c("Faulty data", "Doubt about a model", "Volatile epidemic", "Not stated", "All"))),
-  col.names = c("Reason", "Choices", "Statements (weeks)", "Better", "Median relative WIS", "Geometric mean", "Better, log scale"),
-  align = "lrrrrrr", caption = "**Table 2.** State forecasts replaced, by reason for doubt. Below 1 means the change was better. The geometric mean is pulled down by a few extreme defaults. The log scale is log(deaths + 1).")
-```
+### Did it help?
 
-- **Faulty data** was the clearest gain (Table 2, Fig 3), mostly from removing
-  overprediction.
-- **Doubt about a model** split by time. Before July 2021, when most of the doubt was
-  about case convolution, `r better(early)` choices were better. After, when
-  models had visibly failed or one had taken all the weight, `r better(later)` were.
-  [Split not planned.]
-- **Volatile epidemic** gave no clear gain, and coverage of the 95% interval fell from
-  `r cvr("state choice", "volatility", "default")` to
-  `r cvr("state choice", "volatility", "alternative")`. These choices come from only
-  `r uniqueN(B_(main, "volatility")$statement)` statements.
-- **Too wide:** `r better(wide)` better. As expected the gain came from dispersion, partly
-  offset by more underprediction.
-- **Clear or marginal:** clear doubts had a median of `r md(main[strength == "clear"])` and
-  marginal ones `r md(main[strength == "marginal"])`.
-- **Near misses:** the suggested change would have been better in `r better(near)`, and in
-  `r better(B_(near, "rigour"))` where the doubt was about a model.
-- **US national:** `r better(us)` choices were better.
-- **19 and 26 July 2021:** the median went everywhere because forecasts were so wide. This
-  improved `r july[week == as.IDate("2021-07-19"), better(.SD)]` forecasts in the first week
-  and `r july[week == as.IDate("2021-07-26"), better(.SD)]` in the second. Coverage fell from
-  `r cvr("median everywhere", "all", "default")` to
-  `r cvr("median everywhere", "all", "alternative")`.
-
-![**Fig 3.** Whether each change was better. Values below 0.01 are drawn at 0.01.](../figures/fig3.png)
-
-**A few extreme forecasts matter a lot**
-
-- Of the `r nrow(main)` defaults, `r nrow(big)` had a mean WIS over 1,000. Together they hold
-  `r sprintf("%.1f%%", 100 * sum(big$wis_default) / sum(main$wis_default))` of the total WIS.
-  Without them the gain shrinks: `r better(rest)` better, median `r md(rest)`. [Not planned.]
-- On the log scale, which shrinks extremes, there is no overall gain: `r better(lg)` better,
-  median `r md(lg)`.
-- Always submitting the median would have improved
-  `r med[set == "state choices" & strategy == "median", pc(better)]` of these forecasts. The
-  team improved `r med[set == "state choices" & strategy == "submitted", pc(better)]`.
-
-**The most doubted model was often right about direction**
-
-```{r table3}
-keep <- c("all" = "All forecasts", "models opposed" = "Models opposed", "replaced" = "Replaced", "replaced: case convolution doubted" = "Replaced, case convolution doubted")
-t3 <- dir[match(names(keep), set), .(keep[set], n, pc(QRA), pc(submitted), pc(`Case convolution`), pc(Rt))]
-knitr::kable(t3, col.names = c("", "Forecasts", "QRA", "Submitted", "Case convolution", "Rt"), align = "lrrrrr",
-  caption = "**Table 3.** How often each forecast had the right direction (rise, fall or flat) from week 1 to week 4. Weeks when the QRA was the default and all three models ran.")
-```
-
-- Where reviewers doubted case convolution, it had the right direction in
-  `r drt("replaced: case convolution doubted", "Case convolution")` cases. Rt, the usual
-  replacement, did in `r drt("replaced: case convolution doubted", "Rt")` (Table 3).
-  [Not planned.]
-- Across all states and weeks, Rt scored `r pc(mod[model == "Rt", relative_to_qra] - 1)`
-  worse than the QRA. Case convolution scored about the same.
-- ◆ Reviewers read case convolution as too optimistic when cases and deaths diverged. Deaths
-  mostly went on to fall, so the model may have been seeing something they were not.
-
-**Do these results hold?**
-
-- The order of reasons was the same with deaths as first reported, without 19 April 2021 (the
-  week with most changes), and without rebuilt defaults.
-- With the blind language model's codes, faulty data gave the same result. Doubt about a
-  model became close to neutral (median
-  `r chk[check == "blind model's codes" & B == "rigour", n2(median)]`) and a volatile
-  epidemic worse (`r chk[check == "blind model's codes" & B == "volatility", n2(median)]`).
-- ◆ So the result for faulty data is firm. The split between the other two reasons depends on
-  who did the coding.
+- **Overall:** `r better(main)` swaps improved the forecast, with a median relative WIS of
+  `r md(main)` (Fig 3b).
+- **We swapped the hardest forecasts, and they stayed hard.** The default scored
+  `r n1(C("swapped", "default_vs_ensemble"))` times the Hub ensemble's WIS where we swapped, and
+  our choice `r n1(C("swapped", "submitted_vs_ensemble"))` times. Where we kept the default, it was
+  `r n1(C("kept", "submitted_vs_ensemble"))` times.
+- **A few disasters account for most of the gain.** `r nrow(big)` defaults had a mean WIS over
+  1,000. Without them `r better(rest)` swaps helped, with a median of `r md(rest)`. On the log
+  scale there was no overall gain (`r better(lg)`).
+- **Holding back was often right.** Changes that were suggested but not made would have helped in
+  `r better(near)` cases.
+- **A simple rule would have done nearly as well.** Always submitting our median would have given a
+  mean WIS of `r n1(P("median", "mean_wis"))`, against `r n1(P("submitted", "mean_wis"))`. Its typical
+  WIS was `r pmr("median")` times that of our submission.
+- **For the US as a whole,** `r better(us)` swaps helped.
+- **The doubted model was often right about direction.** Where reviewers doubted case
+  convolution, it was right in `r drt("replaced: case convolution doubted", "Case convolution")`
+  cases. Rt, the usual replacement, was right in
+  `r drt("replaced: case convolution doubted", "Rt")`.
 
 ## Discussion
 
-**What did the team value?**
+**Choosing a model is choosing an assumption**
 
-- ◆ A believable *path*. Steep changes and models in conflict prompted action. Width alone
-  rarely did, outside a few extreme weeks.
-- ◆ Continuity with recent deaths. The usual replacement extended the recent trend. The most
-  doubted model was the one that used other information (cases).
+- ◆ When models conflict, the question is which assumption has stopped holding. The QRA
+  cannot answer that. It weights models by past performance, and used one set of weights for
+  every state.
+- ◆ Reviewers might be able to. Our swaps suggest they looked in the right place, since
+  conflict between models was both the strongest prompt and a sign of poor forecasts.
+- ◆ But they often settled conflicts by believing the recent trend in deaths, choosing Rt in
+  `r main[alternative == "Rt", .N]` of `r nrow(main)` swaps. That trend was already in Rt, and the case data were already in case convolution. Preferring one over the
+  other added no new information.
 
-**Safety check or fine-tuner?**
+**When does a reviewer know something the model doesn't?**
 
-- ◆ As a safety check, review worked. It caught forecasts that no one should have published,
-  whether bad data or a failed model had caused them.
-- ◆ As fine-tuning, it did not. In spring 2021, swapping out a working model because its
-  direction looked wrong usually made the forecast worse. We had expected clear doubt of any
-  kind to help.
-- ◆ Leaving things alone was often right. Suggested swaps away from a doubted model that were
-  not taken up would mostly have done harm.
+- ◆ The three parts of confidence suggest three places to look (Table 3).
 
-**Which reasons deserve action?**
+| Doubt about | What a reviewer might know | Is it already in the model? | From our reviews |
+|---|---|---|---|
+| **Information** | A spike is a backlog, not an outbreak | No: the model takes every count at face value | Odd data blamed for `r main[B == "information", .N]` swaps |
+| **Rigour** | The method has failed, or relies on one part | Partly: weights reflect past errors, not today's | QRA resting on case convolution alone |
+| **Volatility** | Vaccination or a variant has changed how cases lead to deaths | No, but knowing *that* it changed does not say *by how much* | Cases and deaths moving apart |
 
-- ◆ The three PHIA factors are not equal. Reviewers can *see* a faulty information base. They
-  can see when a model has failed. Judging whether a working model has the epidemic right is
-  itself a forecast, and a hard one.
-- ◆ A simple rule follows: replace a forecast when something is visibly broken. When its
-  foundations are only doubted, keep it, and say so.
-- ◆ Saying so needs somewhere to say it. Hubs could collect a confidence rating with a
-  reason, using PHIA's factors. It could be scored later: do low-confidence forecasts do
-  worse?
+: **Table 3.** ◆ Where outside knowledge could enter.
 
-**What the score does and doesn't see**
+- ◆ This gives predictions to test elsewhere:
+  - overruling helps when the reviewer can name information the model lacks
+  - it does harm when the cue is already in the model
+  - knowing that an assumption has broken justifies less confidence, but not a particular
+    replacement
+- Our swaps are too few, and too clustered in a few weeks, to test these. For example, all
+  `r main[B == "volatility", .N]` swaps blamed on a volatile epidemic come from
+  `r main[B == "volatility", uniqueN(statement)]` messages.
 
-- WIS scores likelihood. It cannot reward a reviewer for knowing that the foundations were
-  weak.
-- It also charges the same for width wherever that width falls. Take Florida on 5 July 2021,
-  four weeks ahead. The QRA's median was
-  `r round(fc[model == "QRA" & abs(quantile - .5) < 1e-6, value])` deaths, with about a 25%
-  chance of more than 790. The team chose Rt, whose median was
-  `r round(fc[model == "Rt" & abs(quantile - .5) < 1e-6, value])` deaths.
-- In the end `r seen` deaths were reported. The QRA had given a `r pc(above("QRA"))` chance of at
-  least that many, and Rt `r pc(above("Rt"))`. WIS still preferred Rt (`r flw("alternative")`
-  against `r flw("default")`), because it charged the QRA `r flw("default", "dispersion")` for its
-  spread and Rt `r flw("alternative", "dispersion")`.
-- ◆ The implausible forecast was the better warning, and lost. Whether that is right depends
-  on which part of the spread should cost most.
-- The log scale (Bosse et al. 2023) and threshold-weighted scores (Allen et al. 2023) both change that charge.
-  The first discounts spread at high values. The second lets the user say which values
-  matter. ◆ Threshold weighting could be set from what decision-makers need to know. That
-  is future work.
+**Low confidence had nowhere to go**
+
+- A forecast says how likely each outcome is. It cannot say how far to trust its assumptions.
+- ◆ So a reviewer with doubts could only swap one set of assumptions for another, sometimes for
+  a more certain forecast. In `r of(chg$width95 < 1)` swaps the interval got narrower.
+- Take Florida on 5 July 2021, four weeks ahead. The QRA's median was `r q50("QRA")` deaths, with
+  about a 25% chance of more than 790. We thought that too wide and chose Rt, with a
+  median of `r q50("Rt")` deaths. In the end `r fl_seen` were reported.
+- WIS still preferred our choice (`r flw("alternative")` against `r flw("default")`), because it
+  charged the QRA `r flw("default", "dispersion")` for its spread. ◆ Scores that let users say
+  which outcomes matter most (Allen et al. 2023) might judge it differently.
+
+**What we suggest**
+
+- ◆ Keep the model's forecast unchanged, and record beside it which assumption is in doubt, what
+  the reviewer knows that the model does not, and how confident they are.
+- ◆ Submit both versions. Then the judgement can be scored, which ours could only be by
+  rebuilding it years later.
+- ◆ Treat conflict between models as information about uncertainty, not only as a problem to
+  solve by picking one.
 
 **Limits**
 
-- One team and one target. `r main[week < as.IDate("2021-07-01"), .N]` of the `r nrow(main)` choices
-  came before July 2021, when deaths were mostly falling. That favours a model predicting falls.
-- Choices are not independent. One statement could cover up to
+- One team and one target. `r main[week < as.IDate("2021-07-01"), .N]` of the `r nrow(main)` swaps
+  came before July 2021, when deaths were mostly falling.
+- Swaps are not independent. One message could cover up to
   `r main[statement != "", .N, by = statement][, max(N)]` states.
-- We applied PHIA afterwards. The team did not use it.
-- One author made many of the choices, wrote many of the messages, and helped code and
-  analyse them. The first coder and much of the analysis code were an AI assistant.
-- The blind language model agreed more with the AI assistant than with KS, so its agreement
-  is weak support for the codes.
-- Reasons are brief, and `r B_(main, "none")[, .N]` state choices have none recorded.
-- Reported deaths were public and some forecast patterns already known, so the analysis plan
-  is not a true pre-registration.
+- The multilevel models describe patterns. They do not show the effect of a swap, because we
+  swapped the forecasts that looked worst.
+- Counts that were never revised may still have been wrong. Large revisions were mostly in Ohio
+  and Colorado, though the pattern held without them.
+- The Hub comparison, performance model, revisions and fuller model of swaps were not in our
+  analysis plan.
+- One author made many of the choices, wrote many of the messages, and helped code and analyse
+  them. Much of the coding and analysis used an AI assistant.
+- The Hub ensemble will usually have included our own submissions, as one of many teams.
 
 ## References
 
-*Known so far from abstracts and summaries. To be read in full before submission.*
+*We have read the relevant parts of Dawes et al. (1989) and Feddersen (2024). The rest are known
+from abstracts and summaries, and all need reading in full.*
 
 - Allen S, Ginsbourger D, Ziegel J (2023). Evaluating forecasts for high-impact events using
   transformed kernel scores. <https://doi.org/10.1137/22M1532184>
 - Bosse NI et al. (2022). <https://doi.org/10.1371/journal.pcbi.1010405>
-- Bosse NI et al. (2023). Scoring epidemiological forecasts on transformed scales.
-  <https://doi.org/10.1371/journal.pcbi.1011393>
 - Bracher J et al. (2021). Evaluating epidemic forecasts in an interval format.
   <https://doi.org/10.1371/journal.pcbi.1008618>
+- Cramer EY et al. (2022). Evaluation of individual and ensemble probabilistic forecasts of
+  COVID-19 mortality in the United States. <https://doi.org/10.1073/pnas.2113561119>
+- Dawes RM, Faust D, Meehl PE (1989). Clinical versus actuarial judgment.
+  <https://doi.org/10.1126/science.2648573>
 - Farrow DC et al. (2017). <https://doi.org/10.1371/journal.pcbi.1005248>
+- Feddersen L (2024). Algorithmic transparency in forecasting support systems. Preprint.
+  <https://doi.org/10.48550/arXiv.2411.00699>
 - Fildes R et al. (2009). <https://doi.org/10.1016/j.ijforecast.2008.11.010>
 - McAndrew T et al. (2022). <https://doi.org/10.1186/s12879-022-07794-5>
+- Meehl PE (1954). Clinical versus statistical prediction.
+  <https://doi.org/10.1037/11281-000>
 - Petropoulos F et al. (2018). <https://doi.org/10.1016/j.jom.2018.05.005>
 - PHIA (2025). Explaining uncertainty in UK intelligence assessment.
   <https://www.gov.uk/government/publications/explaining-uncertainty-in-uk-intelligence-assessment/explaining-uncertainty-in-uk-intelligence-assessment>

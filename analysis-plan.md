@@ -129,8 +129,8 @@ averaged over quantiles, where saved.
 
 ## Changes to this plan
 
-Nothing planned was dropped or redefined. These were added after seeing the scores,
-and the paper marks them as unplanned:
+Nothing planned was dropped or redefined. The first draft added these after seeing the
+scores:
 
 - Results without the 14 state choices whose default had a mean WIS above 1,000,
   because these dominate the geometric mean.
@@ -139,3 +139,17 @@ and the paper marks them as unplanned:
 - How often case convolution had the right direction where it was the doubted model.
 - The number of separate statements and weeks behind each reason, because one
   statement can cover up to 14 choices.
+
+The second draft changed the focus from which reasons for doubt to trust, which these
+data are too few to answer, to what the models assumed. It added:
+
+- Performance of every model against the Hub's baseline and ensemble, including a
+  multilevel model of log WIS (`R/05-performance.R`).
+- Whether recent deaths and cases were later revised where we swapped
+  (`R/05-revisions.R`).
+- A fuller model of what prompted a swap. The planned model treated relative width as a
+  straight line, but swaps were more common at both ends of it. States with more deaths
+  were also swapped more and have narrower forecasts, so it adds the number of recent
+  deaths and compares the narrowest and widest quarters with the middle half. The planned
+  model is in the supplement.
+- Results by reason for doubt moved to the supplement.

@@ -1,0 +1,22 @@
+what,choice,forecasts,revised,large,spike,reason
+deaths,kept,2682,392,109,493,all
+cases,kept,2682,509,58,584,all
+deaths,swapped,124,38,19,25,all
+cases,swapped,124,35,5,19,all
+deaths,near miss,45,6,1,4,all
+cases,near miss,45,11,1,5,all
+either,kept,2682,626,153,955,all
+either,swapped,124,48,22,37,all
+either,near miss,45,13,2,8,all
+deaths,swapped,21,9,4,2,rigour
+cases,swapped,21,9,1,1,rigour
+deaths,swapped,21,2,1,12,information
+cases,swapped,21,2,0,4,information
+deaths,swapped,56,20,11,10,none
+cases,swapped,56,16,4,12,none
+deaths,swapped,26,7,3,1,volatility
+cases,swapped,26,8,0,2,volatility
+either,swapped,21,13,5,2,rigour
+either,swapped,21,2,1,14,information
+either,swapped,56,23,13,18,none
+either,swapped,26,10,3,3,volatility

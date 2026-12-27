@@ -1,0 +1,16 @@
+level,measure,forecasts,replaced,weeks
+1,steepness,450,19,35
+2,steepness,450,19,35
+3,steepness,449,21,35
+4,steepness,450,46,35
+1,relative_width,450,37,35
+2,relative_width,450,18,35
+3,relative_width,449,17,35
+4,relative_width,450,33,35
+1,size_quarter,450,9,35
+2,size_quarter,450,23,35
+3,size_quarter,449,30,35
+4,size_quarter,450,43,35
+agree,models,405,12,35
+opposed,models,515,56,35
+partly disagree,models,879,37,35
