@@ -19,6 +19,11 @@ show <- function(f, caption, names = NULL) {
 }
 ```
 
+```{css, echo=FALSE}
+table { display: block; overflow-x: auto; font-size: 0.9em; }
+a { overflow-wrap: anywhere; }
+```
+
 Below 1 means changing the forecast was better. "Better" is the share below 1.
 
 ## Checks on the main result
