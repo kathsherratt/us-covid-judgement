@@ -59,3 +59,4 @@ data-raw/
 
 # Private evidence: never commit
 private/
+.Rbuildignore

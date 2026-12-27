@@ -1,0 +1,31 @@
+group,code,model,forecasts,cover50,cover95
+state choice,all,default,494,0.325910931174089,0.730769230769231
+state choice,all,alternative,494,0.352226720647773,0.763157894736842
+near miss,all,default,148,0.391891891891892,0.871621621621622
+near miss,all,alternative,148,0.337837837837838,0.797297297297297
+US choice,all,default,24,0.5,0.625
+US choice,all,alternative,24,0.291666666666667,0.833333333333333
+no effect,all,default,4,0,0.75
+no effect,all,alternative,4,0,0.75
+"near miss, no alternative",all,default,44,0.681818181818182,0.886363636363636
+"near miss, no alternative",all,alternative,44,0.681818181818182,0.886363636363636
+QRA failed everywhere,all,default,227,0.066079295154185,0.066079295154185
+QRA failed everywhere,all,alternative,227,0.577092511013216,0.881057268722467
+median everywhere,all,default,450,0.624444444444444,0.924444444444444
+median everywhere,all,alternative,450,0.475555555555556,0.844444444444445
+no usable default,all,default,20,0,0.1
+no usable default,all,alternative,20,0.35,0.8
+state choice,rigour,default,84,0.333333333333333,0.678571428571429
+state choice,rigour,alternative,84,0.404761904761905,0.726190476190476
+state choice,information,default,83,0.168674698795181,0.506024096385542
+state choice,information,alternative,83,0.301204819277108,0.602409638554217
+state choice,none,default,224,0.375,0.75
+state choice,none,alternative,224,0.379464285714286,0.852678571428571
+near miss,none,default,28,0.178571428571429,0.785714285714286
+near miss,none,alternative,28,0.357142857142857,0.714285714285714
+near miss,volatility,default,28,0.25,0.892857142857143
+near miss,volatility,alternative,28,0.178571428571429,0.785714285714286
+state choice,volatility,default,103,0.339805825242718,0.912621359223301
+state choice,volatility,alternative,103,0.29126213592233,0.728155339805825
+near miss,rigour,default,92,0.5,0.891304347826087
+near miss,rigour,alternative,92,0.380434782608696,0.826086956521739
