@@ -159,6 +159,20 @@ data are too few to answer, to what the models assumed. It added:
   (`R/05-rt-turning.R`). Performance by agreement between models is now also shown
   before and after this date.
 
+The fourth draft returned to this plan's main question: what reviewers did when confidence was low.
+It added, all after seeing scores (`R/05-confidence.R`):
+
+- The weights the QRA gave each model, against the forecasts reviewers chose.
+- One sign for each of PHIA's three reasons for low confidence, for every forecast, and whether
+  forecasts with that sign scored worse. Each sign uses a definition already in the paper. An
+  earlier trial with a looser definition of faulty data suggested that counting signs might work as a
+  confidence rating. With these definitions it did not.
+- The chance each forecast gave to more deaths in four weeks, in the words of PHIA's yardstick,
+  before and after a swap.
+- Averaging the default with the chosen forecast, and keeping the three models as separate
+  possibilities.
+- Performance and the model of what prompted a swap moved to the supplement.
+
 ## An earlier plan
 
 One author wrote a [plan for evaluating the same forecasts](https://github.com/epiforecasts/covid-us-forecasts/blob/evaluation/cuf-evaluation-handoff.md)

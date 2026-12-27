@@ -27,6 +27,7 @@ what was added afterwards.
 | `R/05-performance.R` | Performance of every model against the Hub's baseline and ensemble |
 | `R/05-supplement.R` | What prompted a swap, checks and other supplementary analyses |
 | `R/05-revisions.R` | Whether the data behind a swap were later revised |
+| `R/05-confidence.R` | Reasons for low confidence, weights, likelihood in words, and alternatives to swapping |
 | `R/05-rt-turning.R` | An error in the Rt model, and what it did to its forecasts |
 | `R/06-figures.R` | Figures |
 | `R/06-history.R` | Figure of how the models evolved |
@@ -42,8 +43,8 @@ what was added afterwards.
 ```r
 renv::restore()
 for (f in c("01-decisions", "03-changes", "04-score", "05-supplement",
-            "05-performance", "05-revisions", "05-rt-turning", "06-figures",
-            "06-history")) {
+            "05-performance", "05-revisions", "05-rt-turning", "05-confidence",
+            "06-figures", "06-history")) {
   system2("Rscript", sprintf("R/%s.R", f))
 }
 rmarkdown::render("paper/paper.qmd")

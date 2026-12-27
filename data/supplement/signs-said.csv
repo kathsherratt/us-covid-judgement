@@ -1,0 +1,13 @@
+B,sign,swaps,present
+information,information,18,11
+information,rigour,18,5
+information,volatility,18,12
+none,information,44,15
+none,rigour,44,25
+none,volatility,44,19
+rigour,information,18,1
+rigour,rigour,18,12
+rigour,volatility,18,9
+volatility,information,26,3
+volatility,rigour,26,16
+volatility,volatility,26,17

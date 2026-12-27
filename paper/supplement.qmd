@@ -1,5 +1,5 @@
 ---
-title: "Supplement: what did we know that the models didn't?"
+title: "Supplement: what do you do when you don't trust your model?"
 output:
   html_document:
     self_contained: true
@@ -56,6 +56,8 @@ table_of(sup("performance-by-choice"), "**S5.** Typical performance where the de
 table_of(sup("performance-checks"), "**S6.** The comparison with first-reported deaths, and on the log scale.", c("Check", "Model", "Forecasts", "Typical, vs baseline", "Typical, vs ensemble", "Beat baseline"))
 ```
 
+![**Fig S1.** Typical WIS relative to the Hub baseline for state forecasts. Below 1 is better.](../figures/figS1.png)
+
 **Multilevel model of performance.** For forecast *i* (one state in one week) by model *m*,
 log(WIS) depends on the model, with varying intercepts for forecast, state and week, and varying
 differences between models by state and by week. Fitted with `lme4` to the same forecasts for every
@@ -86,12 +88,14 @@ Fitted as a logistic model with varying intercepts for state and week, using `lm
 ```{r}
 terms <- c("(Intercept)" = "Intercept", "width_groupnarrowest quarter" = "Narrowest quarter (vs middle half)", "width_groupwidest quarter" = "Widest quarter (vs middle half)", size = "Recent deaths", jump = "Jump", change = "Steepness", off_trend = "Distance from trend", "modelspartly disagree" = "Partly disagree (vs agree)", modelsopposed = "Opposed (vs agree)", width = "Relative width")
 f <- sup("multilevel-fuller"); g <- sup("multilevel"); v <- sup("multilevel-variation")
-table_of(f[, .(terms[term], odds_ratio, low, high)], sprintf("**S8.** Fuller model, shown in the paper. Odds ratios, per standard deviation unless stated. Standard deviation between weeks %.2f and between states %.2f. AIC %.0f.", f$sd_week[1], f$sd_state[1], f$aic[1]), c("", "Odds ratio", "2.5%", "97.5%"))
+table_of(f[, .(terms[term], odds_ratio, low, high)], sprintf("**S8.** Fuller model, quoted in the paper. Odds ratios, per standard deviation unless stated. Standard deviation between weeks %.2f and between states %.2f. AIC %.0f.", f$sd_week[1], f$sd_state[1], f$aic[1]), c("", "Odds ratio", "2.5%", "97.5%"))
 table_of(g[, .(terms[term], odds_ratio, low, high)], sprintf("**S9.** Planned model, with relative width as a straight line and without recent deaths. Standard deviation between weeks %.2f and between states %.2f. AIC %.0f.", v[grp == "week", sd], v[grp == "state", sd], f$aic_planned[1]), c("", "Odds ratio", "2.5%", "97.5%"))
 k <- sup("multilevel-counts")
 k[, measure := c(steepness = "Steepness (1 = flattest quarter)", relative_width = "Relative width (1 = narrowest quarter)", size_quarter = "Recent deaths (1 = fewest)", models = "Model agreement")[measure]]
 table_of(k[, .(measure, level, forecasts, replaced, sprintf("%.0f%%", 100 * replaced / forecasts))], "**S10.** The same pattern in plain counts.", c("", "", "Forecasts", "Swapped", "Share"))
 ```
+
+![**Fig S2.** What prompted a swap, and whether it helped. Values below 0.01 are drawn at 0.01.](../figures/figS2.png)
 
 # 3. Were the data later revised?
 
@@ -145,9 +149,9 @@ b <- main[, .(swaps = .N, messages = uniqueN(statement[statement != ""]), weeks 
 table_of(b, "**S14.** WIS of the chosen forecast relative to the default, by reason. A few messages and weeks lie behind each reason, so these are descriptions, not evidence on which reason to trust.", c("Reason", "Swaps", "Messages", "Weeks", "Better", "Median relative WIS", "Better before July 2021", "Better after"))
 ```
 
-![**Fig S1.** Change in level and in width of the 95% interval for each swap, by reason. On the dashed line, width changed in step with level.](../figures/figS1.png)
+![**Fig S3.** Change in level and in width of the 95% interval for each swap, by reason. On the dashed line, width changed in step with level.](../figures/figS3.png)
 
-![**Fig S2.** Whether each change was better, by reason. Values below 0.01 are drawn at 0.01.](../figures/figS2.png)
+![**Fig S4.** Whether each change was better, by reason. Values below 0.01 are drawn at 0.01.](../figures/figS4.png)
 
 ```{r}
 table_of(s("checks-state-choice"), "**S15.** Checks on the results by reason, for swaps.", cols)
@@ -170,7 +174,7 @@ table_of(sup("earlier-submissions"), "**S20.** Submissions before and during the
 From the source repository's git history, including branches that were never merged, and its issues
 and pull requests.
 
-![**Fig S3.** Versions of each model that ran live, and the days their code changed. Bars run from the first to the last forecast made at the time, so they leave out forecasts made later for past weeks. The dashed line is 14 December 2020. Diamonds mark changes to a model's assumptions during the study period: the timeseries dropped its naive model on 28 February 2021, case convolution learned from three weeks instead of four from 26 April, and Rt limited how many people could be infected from 7 June.](../figures/figS3.png)
+![**Fig S5.** Versions of each model that ran live, and the days their code changed. Bars run from the first to the last forecast made at the time, so they leave out forecasts made later for past weeks. The dashed line is 14 December 2020. Diamonds mark changes to a model's assumptions during the study period: the timeseries dropped its naive model on 28 February 2021, case convolution learned from three weeks instead of four from 26 April, and Rt limited how many people could be infected from 7 June.](../figures/figS5.png)
 
 | Date | Change | Source |
 |:-----|:---------------|:----|
@@ -215,3 +219,63 @@ The model was written to use total cases over the last week, the week before, an
 The code passed these to R's `as.matrix()`, which keeps only the first. This was true of every version
 with lagged cases, from July 2020. Only the ARIMA half of the model uses cases
 ([#98](https://github.com/epiforecasts/covid-us-forecasts/issues/98)).
+
+# 7. Confidence and likelihood
+
+These analyses are exploratory. We designed them after seeing scores.
+
+**How the QRA and people weighted the models.** Weeks when the QRA was the default and choices were
+made state by state.
+
+```{r}
+x <- sup("weights-chosen")
+table_of(x[, .(alternative, swaps, weeks, sprintf("%s", ifelse(is.na(median_weight), "", sprintf("%.1f%%", 100 * median_weight))), ifelse(is.na(under_10), "", under_10))], "**S24.** Forecasts chosen instead of the QRA, and the weight the QRA had given them.", c("Swapped to", "Swaps", "Weeks", "Median weight in the QRA", "Swaps where weight was under 10%"))
+```
+
+**Signs of low confidence.** *Information:* the highest of the last five weeks of deaths or cases was
+more than twice the median week, as in section 3. *Rigour:* the QRA gave one model over 90% of the
+weight. *Volatility:* our models were opposed, as in section 2. The model of performance is
+log(WIS relative to the Hub baseline) on all three signs, with varying intercepts for week and state.
+
+```{r}
+who <- c(QRA = "QRA (default)", submitted = "Our submission", "Hub ensemble" = "Hub ensemble")
+what <- c(information = "Spike in recent data", rigour = "Over 90% weight on one model", volatility = "Models opposed", count = "Number of signs")
+x <- sup("signs-swapped")
+table_of(x[, .(what[sign], fifelse(present, "Yes", "No"), forecasts, swapped, sprintf("%.1f%%", 100 * swapped / forecasts))], "**S25.** How often forecasts with each sign were swapped.", c("Sign", "Present", "Forecasts", "Swapped", "Share"))
+x <- sup("signs-performance")[model %in% names(who)]
+x <- x[order(match(model, names(who)), match(sign, names(what)), present)]
+table_of(x[, .(who[model], what[sign], fifelse(sign == "count", as.character(present), fifelse(present == 1, "Yes", "No")), forecasts, weeks, vs_baseline, cover50, cover95)], "**S26.** Typical performance with and without each sign, and by the number of signs.", c("Forecast", "Sign", "Present", "Forecasts", "Weeks", "Typical, vs baseline", "50% coverage", "95% coverage"))
+x <- sup("signs-model")
+table_of(x[, .(who[model], what[sign], ratio, low, high)], "**S27.** WIS with each sign relative to without, from the multilevel model, with 95% intervals.", c("Forecast", "Sign", "Ratio", "2.5%", "97.5%"))
+x <- dcast(sup("signs-said"), B + swaps ~ sign, value.var = "present")
+table_of(x[, .(B, swaps, information, rigour, volatility)], "**S28.** Signs present in swaps, by the reason reviewers gave.", c("Reason given", "Swaps", "Spike in recent data", "Over 90% weight on one model", "Models opposed"))
+```
+
+**Likelihood in words.** For each forecast we interpolated between its quantiles to get the chance of
+more deaths in the fourth week ahead than in the latest week, as first reported. Chances were then
+given the yardstick's nearest term, because its ranges leave gaps: remote chance (up to 5%), highly
+unlikely (10 to 20%), unlikely (25 to 35%), realistic possibility (40 to 50%), likely (55 to 75%),
+highly likely (80 to 90%) and almost certain (95% and over). The Brier score is the mean squared
+distance between the chance and what happened. Lower is better, and always saying 50% scores 0.25.
+
+```{r}
+x <- sup("yardstick-reasons")[match(c("all", "information", "rigour", "volatility", "none"), B)]
+table_of(x[, .(B, swaps, changed, reversed, default_right, chosen_right, less_certain, brier_default, brier_chosen)], "**S29.** What swaps did to the chance of more deaths in four weeks. *Reversed* means it crossed 50%. *Less certain* means it moved closer to 50%.", c("Reason", "Swaps", "Word changed", "Reversed", "Reversed: default right", "Reversed: swap right", "Less certain", "Brier, default", "Brier, swap"))
+x <- dcast(sup("yardstick-meaning"), word ~ models, value.var = c("rose", "forecasts"))
+o <- c("Remote chance", "Highly unlikely", "Unlikely", "Realistic possibility", "Likely", "Highly likely", "Almost certain")
+f <- function(a) sprintf("%.0f%% (%d)", 100 * x[[paste0("rose_", a)]], x[[paste0("forecasts_", a)]])
+x <- x[, .(word, f("all"), f("agree"), f("partly disagree"), f("opposed"))][match(o, word)]
+table_of(x, "**S30.** How often deaths rose when our submission used each word, and by whether our models agreed. Number of forecasts in brackets.", c("Word", "All", "Models agreed", "Partly disagreed", "Opposed"))
+```
+
+**Alternatives to swapping.** *Blend* averages the quantiles of the default and the forecast we chose.
+*Three separate* treats our three models as separate, equally likely possibilities, and takes the
+quantiles of that mixture.
+
+```{r}
+x <- sup("options-swaps")[model != "default"]
+x <- x[order(scale != "natural", match(B, c("all", "information", "rigour", "volatility", "none")), model)]
+table_of(x[, .(scale, B, c(alternative = "Swap", blend = "Blend")[model], swaps, better, median, typical, cover50, cover95)], "**S31.** Swapping or blending, relative to the default, for the forecasts we swapped.", c("Scale", "Reason", "Response", "Swaps", "Better", "Median", "Typical", "50% coverage", "95% coverage"))
+x <- sup("separate")[order(match(models, c("all", "agree", "partly disagree", "opposed")))]
+table_of(x[, .(models, model, forecasts, mean_wis, vs_baseline, cover50, cover95)], "**S32.** Averaging the models' intervals (QRA), or keeping three separate possibilities.", c("Our models", "Forecast", "Forecasts", "Mean WIS", "Typical, vs baseline", "50% coverage", "95% coverage"))
+```

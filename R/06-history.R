@@ -1,4 +1,4 @@
-# Figure S3: how the models' code changed over time
+# Figure S5: how the models' code changed over time
 
 library(data.table)
 library(ggplot2)
@@ -46,4 +46,4 @@ p <- ggplot() +
         text = element_text(colour = ink), axis.text = element_text(colour = muted),
         strip.placement = "outside", panel.spacing = unit(7, "pt"),
         strip.text.y.left = element_text(angle = 0, hjust = 0, face = "bold", colour = ink))
-ggsave("figures/figS3.png", p, width = 7.6, height = 4.9, dpi = 200, bg = "white")
+ggsave("figures/figS5.png", p, width = 7.6, height = 4.9, dpi = 200, bg = "white")

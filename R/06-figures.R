@@ -98,7 +98,63 @@ count <- ggplot(made, aes(week, N)) +
 stack_plots(list(flow, us, count), c(1.15, 2.8, 1.5), "figures/fig1.png", 7, 6.6,
             align_after = 1)
 
-# --- Figure 2: performance against the Hub baseline -------------------------
+# --- Figure 2: how the QRA and people weighted the three models -------------
+weights <- fread("data/supplement/weights-weekly.csv")
+model_hue <- line_hue[single]
+qra_span <- as.IDate(c("2021-02-15", "2021-11-29"))
+long <- melt(weights, id.vars = "week", measure.vars = paste0(single, "_weight"),
+             variable.name = "model", value.name = "weight")
+long[, model := factor(sub("_weight", "", model), single)]
+by_qra <- ggplot(long, aes(week, weight, fill = model)) +
+  geom_col(width = 6.2, colour = "white", linewidth = 0.2) +
+  scale_fill_manual(values = model_hue) +
+  scale_y_continuous(labels = scales::percent, breaks = c(0, 0.5, 1)) +
+  scale_x_date(limits = qra_span, date_breaks = "1 month", date_labels = "%b %Y") +
+  labs(title = "a. The QRA: weight on each model, from past performance", x = NULL, y = NULL) +
+  annotate("text", x = as.IDate("2021-07-19"), y = 0.5, label = "QRA\nnot used", size = 2.5,
+           colour = muted, lineheight = 0.95)
+picked <- melt(weights[, .(week, Rt = Rt_chosen, `Case convolution` = `Case convolution_chosen`,
+                           Timeseries = Timeseries_chosen, `All three (mean or median)` = mean + median)],
+               id.vars = "week", variable.name = "model", value.name = "swaps")
+picked[, model := factor(model, c(single, "All three (mean or median)"))]
+by_people <- ggplot(picked[swaps > 0], aes(week, swaps, fill = model)) +
+  geom_col(width = 6.2, colour = "white", linewidth = 0.2) +
+  scale_fill_manual(values = c(model_hue, "All three (mean or median)" = "#8c8c8c"), drop = FALSE) +
+  scale_x_date(limits = qra_span, date_breaks = "1 month", date_labels = "%b %Y") +
+  labs(title = "b. People: which forecast they swapped to, number of states", x = NULL, y = NULL)
+stack_plots(list(by_qra, by_people), c(1, 1), "figures/fig2.png", 7, 5)
+
+# --- Figure 3: what a swap did to the message, by reason for doubt ----------
+words <- c("Remote chance", "Highly unlikely", "Unlikely", "Realistic possibility",
+           "Likely", "Highly likely", "Almost certain")
+cuts <- c(0, 0.075, 0.225, 0.375, 0.525, 0.775, 0.925, 1)
+said <- read("data/supplement/yardstick-swaps.csv")
+said[, `:=`(id = .I, reason = name_reason(B),
+            result = factor(fcase(same, "No real change", closer, "Closer to what happened",
+                                  default = "Further from it"),
+                            c("Closer to what happened", "Further from it", "No real change")))]
+lines <- melt(said, id.vars = c("id", "reason", "result"),
+              measure.vars = c("chance_default", "chance_chosen"), value.name = "chance")
+lines[, x := fifelse(variable == "chance_default", 0, 1)]
+bands <- data.table(low = head(cuts, -1), high = tail(cuts, -1), shade = seq_along(words) %% 2 == 1)
+count_label <- said[, .(text = sprintf("%d swaps,\n%d reversed", .N, sum(reversed))), by = reason]
+message <- ggplot(lines, aes(x, chance)) +
+  geom_rect(data = bands[shade == TRUE], aes(xmin = -Inf, xmax = Inf, ymin = low, ymax = high),
+            inherit.aes = FALSE, fill = "#f2f2f2") +
+  geom_hline(yintercept = 0.5, colour = muted, linewidth = 0.3, linetype = "22") +
+  geom_line(aes(group = id, colour = result), alpha = 0.55, linewidth = 0.5) +
+  geom_point(aes(colour = result), size = 1.2, alpha = 0.7) +
+  geom_text(data = count_label, aes(0.5, 1.1, label = text), inherit.aes = FALSE, size = 2.7,
+            colour = muted, lineheight = 0.95) +
+  scale_colour_manual(values = c("#257de0", "#f47230", "#8c8c8c")) +
+  scale_x_continuous(breaks = 0:1, labels = c("Default", "Swap"), expand = expansion(add = 0.18)) +
+  scale_y_continuous(breaks = (head(cuts, -1) + tail(cuts, -1)) / 2, labels = words,
+                     limits = c(0, 1.16), expand = expansion(add = 0.01)) +
+  facet_wrap(~reason, nrow = 1) + labs(x = NULL, y = NULL) +
+  theme(panel.grid.major = element_blank(), panel.spacing = unit(9, "pt"))
+ggsave("figures/fig3.png", message, width = 7.2, height = 4.4, dpi = 200)
+
+# --- Supplement: performance against the Hub baseline -----------------------
 grey <- "#8c8c8c"
 weekly <- fread("data/supplement/performance-weekly.csv")[model %in% c("submitted", "Hub ensemble")]
 weekly[, model := factor(model, c("submitted", "Hub ensemble"), c("Our submission", "Hub ensemble"))]
@@ -137,9 +193,9 @@ by_model <- ggplot(when, aes(vs_baseline, name, colour = kind)) +
   facet_wrap(~level, nrow = 1) +
   labs(title = "b. By model, and by whether our three models agreed on direction",
        x = "Typical WIS relative to the Hub baseline (below 1: better)", y = NULL)
-stack_plots(list(over_time, by_model), c(2.1, 3), "figures/fig2.png", 7.6, 6.2)
+stack_plots(list(over_time, by_model), c(2.1, 3), "figures/figS1.png", 7.6, 6.2)
 
-# --- Figure 3: what prompted a swap, and whether it helped ------------------
+# --- Supplement: what prompted a swap, and whether it helped ----------------
 terms <- c(modelsopposed = "Models opposed (vs agree)",
            "modelspartly disagree" = "Models partly disagree (vs agree)",
            size = "More recent deaths*", change = "Steeper forecast*",
@@ -172,7 +228,7 @@ helped <- ggplot(swaps, aes(pmax(relative_wis, 0.01), set)) +
                 limits = c(0.009, 70)) +
   labs(title = "b. Whether it helped: WIS of the alternative divided by the default",
        x = "Relative WIS (below 1: changing was better). Line shows the median", y = NULL)
-stack_plots(list(forest, helped), c(3, 2), "figures/fig3.png", 7.2, 5.6)
+stack_plots(list(forest, helped), c(3, 2), "figures/figS2.png", 7.2, 5.6)
 
 # --- Supplement: change in level and width, by reason -----------------------
 two <- changes[group == "state choice"]
@@ -191,7 +247,7 @@ fig2 <- ggplot(two, aes(pmax(level, floor2), pmax(width95, floor2), colour = rea
   scale_colour_manual(values = hue, guide = "none") + facet_wrap(~reason, nrow = 1) +
   coord_equal(xlim = c(0.01, 12), ylim = c(0.01, 14)) +
   labs(x = "Level: chosen forecast divided by default", y = "Width of 95% interval:\nchosen divided by default")
-ggsave("figures/figS1.png", fig2, width = 7.6, height = 2.45, dpi = 200)
+ggsave("figures/figS3.png", fig2, width = 7.6, height = 2.45, dpi = 200)
 
 # --- Supplement: relative WIS and its components, by reason -----------------
 three <- relative[group %in% c("state choice", "near miss")]
@@ -225,4 +281,4 @@ bottom <- ggplot(part, aes(value, reason, colour = reason)) +
   facet_wrap(~variable) +
   labs(title = "b. Mean change in each part of WIS, for replaced state forecasts",
        x = "Change as a share of the default's WIS (below 0: less penalty)", y = NULL)
-stack_plots(list(top, bottom), c(3.1, 2), "figures/figS2.png", 7.6, 5.8)
+stack_plots(list(top, bottom), c(3.1, 2), "figures/figS4.png", 7.6, 5.8)

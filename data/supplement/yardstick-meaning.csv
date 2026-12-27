@@ -1,0 +1,29 @@
+word,models,forecasts,rose
+Remote chance,all,271,0.0996309963099631
+Highly unlikely,all,405,0.158024691358025
+Unlikely,all,353,0.322946175637394
+Realistic possibility,all,320,0.375
+Likely,all,453,0.649006622516556
+Highly likely,all,268,0.783582089552239
+Almost certain,all,178,0.904494382022472
+Remote chance,agree,75,0.08
+Highly unlikely,agree,91,0.164835164835165
+Unlikely,agree,47,0.297872340425532
+Realistic possibility,agree,34,0.352941176470588
+Likely,agree,48,0.729166666666667
+Highly likely,agree,67,0.895522388059702
+Almost certain,agree,66,0.954545454545455
+Remote chance,opposed,58,0.172413793103448
+Highly unlikely,opposed,84,0.214285714285714
+Unlikely,opposed,74,0.283783783783784
+Realistic possibility,opposed,94,0.297872340425532
+Likely,opposed,192,0.59375
+Highly likely,opposed,131,0.755725190839695
+Almost certain,opposed,81,0.876543209876543
+Remote chance,partly disagree,138,0.0797101449275362
+Highly unlikely,partly disagree,230,0.134782608695652
+Unlikely,partly disagree,232,0.34051724137931
+Realistic possibility,partly disagree,192,0.416666666666667
+Likely,partly disagree,213,0.68075117370892
+Highly likely,partly disagree,70,0.728571428571429
+Almost certain,partly disagree,31,0.870967741935484

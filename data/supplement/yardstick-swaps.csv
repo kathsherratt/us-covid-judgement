@@ -1,0 +1,123 @@
+week,location,latest_seen,observed,rose,chance_chosen,chance_default,word_chosen,word_default,state,group,default,alternative,B,statement,changed,reversed,closer,same,less_certain
+2021-02-22,19,100,41,FALSE,0.232352941176471,0.005,Unlikely,Remote chance,Iowa,state choice,QRA,Rt,rigour,S01,TRUE,FALSE,FALSE,FALSE,TRUE
+2021-02-22,51,201,119,FALSE,0.12027027027027,0.194736842105263,Highly unlikely,Highly unlikely,Virginia,state choice,QRA,Rt,information,S02,FALSE,FALSE,TRUE,FALSE,FALSE
+2021-03-01,05,69,57,FALSE,0.005,0.465384615384615,Remote chance,Realistic possibility,Arkansas,state choice,QRA,Rt,information,S07,TRUE,FALSE,TRUE,FALSE,FALSE
+2021-03-01,08,58,22,FALSE,0.0611111111111111,0.625,Remote chance,Likely,Colorado,state choice,QRA,Rt,none,S03,TRUE,TRUE,TRUE,FALSE,FALSE
+2021-03-01,10,52,18,FALSE,0.122972972972973,0.845833333333333,Highly unlikely,Highly likely,Delaware,state choice,QRA,Case convolution,information,S04,TRUE,TRUE,TRUE,FALSE,FALSE
+2021-03-01,15,9,9,FALSE,0.35,0.475,Unlikely,Realistic possibility,Hawaii,state choice,QRA,Case convolution,none,S03,TRUE,FALSE,TRUE,FALSE,FALSE
+2021-03-01,23,44,8,FALSE,0.384251968503937,0.623076923076923,Realistic possibility,Likely,Maine,state choice,QRA,Case convolution,none,S03,TRUE,TRUE,TRUE,FALSE,TRUE
+2021-03-01,39,488,102,FALSE,0.005,0.005,Remote chance,Remote chance,Ohio,state choice,QRA,Case convolution,none,S05,FALSE,FALSE,FALSE,TRUE,FALSE
+2021-03-01,44,17,13,FALSE,0.75,0.6,Likely,Likely,Rhode Island,state choice,QRA,Case convolution,none,S05,FALSE,FALSE,FALSE,FALSE,FALSE
+2021-03-01,49,87,41,FALSE,0.0158016147635525,0.309375,Remote chance,Unlikely,Utah,state choice,QRA,Case convolution,none,S03,TRUE,FALSE,TRUE,FALSE,FALSE
+2021-03-01,51,1185,74,FALSE,0.005,0.567857142857143,Remote chance,Likely,Virginia,state choice,QRA,Case convolution,none,S03,TRUE,TRUE,TRUE,FALSE,FALSE
+2021-03-08,06,2181,810,FALSE,0.0989235440242893,0.0307101727447218,Highly unlikely,Remote chance,California,state choice,QRA,median,none,S08,TRUE,FALSE,FALSE,FALSE,TRUE
+2021-03-08,08,41,51,TRUE,0.35,0.8,Unlikely,Highly likely,Colorado,state choice,QRA,median,none,S10,TRUE,TRUE,FALSE,FALSE,TRUE
+2021-03-08,29,225,70,FALSE,0.18125,0.045,Highly unlikely,Remote chance,Missouri,state choice,QRA,median,none,S08,TRUE,FALSE,FALSE,FALSE,TRUE
+2021-03-08,48,1730,634,FALSE,0.406504065040651,0.0108653846153847,Realistic possibility,Remote chance,Texas,state choice,QRA,median,none,S08,TRUE,FALSE,FALSE,FALSE,TRUE
+2021-03-15,16,31,27,FALSE,0.192857142857143,0.533333333333333,Highly unlikely,Likely,Idaho,state choice,median,Rt,none,S11,TRUE,TRUE,TRUE,FALSE,FALSE
+2021-03-15,26,111,304,TRUE,0.178,0.926315789473684,Highly unlikely,Almost certain,Michigan,state choice,median,Rt,none,S12,TRUE,TRUE,FALSE,FALSE,TRUE
+2021-03-15,27,195,69,FALSE,0.340476190476191,0.934615384615385,Unlikely,Almost certain,Minnesota,state choice,median,Case convolution,information,S13,TRUE,TRUE,TRUE,FALSE,TRUE
+2021-03-15,40,167,1716,TRUE,0.59375,0.049468085106383,Likely,Remote chance,Oklahoma,state choice,median,Timeseries,none,S11,TRUE,TRUE,TRUE,FALSE,TRUE
+2021-03-15,51,466,171,FALSE,0.005,0.215625,Remote chance,Highly unlikely,Virginia,state choice,median,Rt,information,S14,TRUE,FALSE,TRUE,FALSE,FALSE
+2021-03-22,26,137,371,TRUE,0.533333333333333,0.982857142857143,Likely,Almost certain,Michigan,state choice,QRA,median,none,S15,TRUE,FALSE,FALSE,FALSE,TRUE
+2021-03-22,27,36,61,TRUE,0.987494780793319,0.995,Almost certain,Almost certain,Minnesota,state choice,QRA,median,none,S15,FALSE,FALSE,FALSE,TRUE,TRUE
+2021-03-22,34,246,275,TRUE,0.956226533166458,0.995,Almost certain,Almost certain,New Jersey,state choice,QRA,median,none,S15,FALSE,FALSE,FALSE,FALSE,TRUE
+2021-03-22,51,119,106,FALSE,0.929883138564274,0.995,Almost certain,Almost certain,Virginia,state choice,QRA,mean,none,S15,FALSE,FALSE,TRUE,FALSE,TRUE
+2021-03-29,08,21,83,TRUE,0.0833333333333334,0.9,Highly unlikely,Highly likely,Colorado,state choice,QRA,Rt,volatility,S16,TRUE,TRUE,FALSE,FALSE,FALSE
+2021-03-29,09,33,52,TRUE,0.005,0.995,Remote chance,Almost certain,Connecticut,state choice,QRA,Rt,volatility,S16,TRUE,TRUE,FALSE,FALSE,FALSE
+2021-03-29,10,18,13,FALSE,0.186363636363636,0.85,Highly unlikely,Highly likely,Delaware,state choice,QRA,Rt,volatility,S16,TRUE,TRUE,TRUE,FALSE,TRUE
+2021-03-29,11,7,4,FALSE,0.15,0.8,Highly unlikely,Highly likely,District of Columbia,state choice,QRA,Rt,volatility,S16,TRUE,TRUE,TRUE,FALSE,FALSE
+2021-03-29,12,429,408,FALSE,0.276119402985075,0.68,Unlikely,Likely,Florida,state choice,QRA,Rt,volatility,S16,TRUE,TRUE,TRUE,FALSE,FALSE
+2021-03-29,13,396,216,FALSE,0.241457858769932,0.0196521739130435,Unlikely,Remote chance,Georgia,state choice,QRA,median,volatility,S16,TRUE,FALSE,FALSE,FALSE,TRUE
+2021-03-29,26,141,475,TRUE,0.65,0.995,Likely,Almost certain,Michigan,state choice,QRA,Rt,volatility,S16,TRUE,FALSE,FALSE,FALSE,TRUE
+2021-03-29,27,58,67,TRUE,0.016,0.98375,Remote chance,Almost certain,Minnesota,state choice,QRA,Rt,information,S18,TRUE,TRUE,FALSE,FALSE,FALSE
+2021-03-29,34,248,233,FALSE,0.6,0.966,Likely,Almost certain,New Jersey,state choice,QRA,median,volatility,S17,TRUE,FALSE,TRUE,FALSE,TRUE
+2021-03-29,36,527,411,FALSE,0.517361111111111,0.872727272727273,Realistic possibility,Highly likely,New York,state choice,QRA,mean,volatility,S16,TRUE,FALSE,TRUE,FALSE,TRUE
+2021-03-29,42,177,316,TRUE,0.0862068965517241,0.977222222222222,Highly unlikely,Almost certain,Pennsylvania,state choice,QRA,Rt,volatility,S16,TRUE,TRUE,FALSE,FALSE,TRUE
+2021-04-05,17,137,216,TRUE,0.005,0.995,Remote chance,Almost certain,Illinois,state choice,QRA,Rt,volatility,S20,TRUE,TRUE,FALSE,FALSE,FALSE
+2021-04-05,18,63,67,TRUE,0.0416666666666667,0.963636363636364,Remote chance,Almost certain,Indiana,state choice,QRA,Rt,volatility,S20,TRUE,TRUE,FALSE,FALSE,TRUE
+2021-04-05,24,96,116,TRUE,0.6,0.987857142857143,Likely,Almost certain,Maryland,state choice,QRA,Rt,volatility,S20,TRUE,FALSE,FALSE,FALSE,TRUE
+2021-04-05,25,195,71,FALSE,0.235714285714286,0.995,Unlikely,Almost certain,Massachusetts,state choice,QRA,Rt,volatility,S20,TRUE,TRUE,TRUE,FALSE,TRUE
+2021-04-05,26,212,484,TRUE,0.69375,0.995,Likely,Almost certain,Michigan,state choice,QRA,Timeseries,volatility,S20,TRUE,FALSE,FALSE,FALSE,TRUE
+2021-04-05,27,50,97,TRUE,0.330769230769231,0.995,Unlikely,Almost certain,Minnesota,state choice,QRA,Rt,volatility,S20,TRUE,TRUE,FALSE,FALSE,TRUE
+2021-04-05,33,12,22,TRUE,0.3,0.9,Unlikely,Highly likely,New Hampshire,state choice,QRA,Rt,volatility,S20,TRUE,TRUE,FALSE,FALSE,TRUE
+2021-04-05,34,250,221,FALSE,0.429239766081871,0.906666666666667,Realistic possibility,Highly likely,New Jersey,state choice,QRA,Timeseries,volatility,S20,TRUE,TRUE,TRUE,FALSE,TRUE
+2021-04-05,42,206,257,TRUE,0.223484848484848,0.952173913043478,Highly unlikely,Almost certain,Pennsylvania,state choice,QRA,Timeseries,volatility,S20,TRUE,TRUE,FALSE,FALSE,TRUE
+2021-04-12,25,98,58,FALSE,0.416666666666667,0.99,Realistic possibility,Almost certain,Massachusetts,state choice,QRA,median,none,S23,TRUE,TRUE,TRUE,FALSE,TRUE
+2021-04-12,32,58,34,FALSE,0.925,0.925,Highly likely,Highly likely,Nevada,state choice,QRA,median,information,S24,FALSE,FALSE,FALSE,TRUE,FALSE
+2021-04-12,34,227,203,FALSE,0.225,0.49375,Highly unlikely,Realistic possibility,New Jersey,state choice,QRA,median,rigour,S25,TRUE,FALSE,TRUE,FALSE,FALSE
+2021-04-12,72,28,59,TRUE,0.61,0.995,Likely,Almost certain,Puerto Rico,state choice,QRA,median,none,S23,TRUE,FALSE,FALSE,FALSE,TRUE
+2021-04-19,01,78,60,FALSE,0.544,0.385,Likely,Realistic possibility,Alabama,state choice,QRA,mean,none,S26,TRUE,TRUE,FALSE,FALSE,TRUE
+2021-04-19,08,33,65,TRUE,0.641666666666668,0.8875,Likely,Highly likely,Colorado,state choice,QRA,mean,none,S26,TRUE,FALSE,FALSE,FALSE,TRUE
+2021-04-19,11,14,8,FALSE,0.516666666666665,0.35,Realistic possibility,Unlikely,District of Columbia,state choice,QRA,mean,none,S26,TRUE,TRUE,FALSE,FALSE,TRUE
+2021-04-19,12,390,356,FALSE,0.770609318996416,0.932978723404255,Likely,Almost certain,Florida,state choice,QRA,median,none,S26,TRUE,FALSE,TRUE,FALSE,TRUE
+2021-04-19,13,269,137,FALSE,0.533745781777277,0.667857142857143,Likely,Likely,Georgia,state choice,QRA,mean,none,S26,FALSE,FALSE,TRUE,FALSE,TRUE
+2021-04-19,17,168,224,TRUE,0.712345679012348,0.979615384615385,Likely,Almost certain,Illinois,state choice,QRA,mean,none,S26,TRUE,FALSE,FALSE,FALSE,TRUE
+2021-04-19,24,101,82,FALSE,0.607142857142857,0.871428571428572,Likely,Highly likely,Maryland,state choice,QRA,median,none,S27,TRUE,FALSE,TRUE,FALSE,TRUE
+2021-04-19,25,76,61,FALSE,0.188888888888889,0.943478260869565,Highly unlikely,Almost certain,Massachusetts,state choice,QRA,median,none,S27,TRUE,TRUE,TRUE,FALSE,TRUE
+2021-04-19,27,61,62,TRUE,0.785294117647059,0.953333333333333,Highly likely,Almost certain,Minnesota,state choice,QRA,mean,none,S26,TRUE,FALSE,FALSE,FALSE,TRUE
+2021-04-19,28,58,26,FALSE,0.431818181818182,0.29,Realistic possibility,Unlikely,Mississippi,state choice,QRA,median,none,S26,TRUE,FALSE,FALSE,FALSE,TRUE
+2021-04-19,33,10,17,TRUE,0.55,0.675,Likely,Likely,New Hampshire,state choice,QRA,mean,none,S27,FALSE,FALSE,FALSE,FALSE,TRUE
+2021-04-19,34,275,161,FALSE,0.559756097560977,0.204545454545455,Likely,Highly unlikely,New Jersey,state choice,QRA,mean,none,S26,TRUE,TRUE,FALSE,FALSE,TRUE
+2021-04-19,36,501,259,FALSE,0.353316953316953,0.3525,Unlikely,Unlikely,New York,state choice,QRA,median,none,S27,FALSE,FALSE,FALSE,TRUE,TRUE
+2021-04-19,42,254,226,FALSE,0.682051282051281,0.928333333333333,Likely,Almost certain,Pennsylvania,state choice,QRA,mean,none,S26,TRUE,FALSE,TRUE,FALSE,TRUE
+2021-04-19,48,374,309,FALSE,0.157835116425425,0.526315789473684,Highly unlikely,Likely,Texas,state choice,QRA,mean,none,S26,TRUE,TRUE,TRUE,FALSE,FALSE
+2021-04-19,50,11,3,FALSE,0.4,0.0833333333333334,Realistic possibility,Highly unlikely,Vermont,state choice,QRA,mean,none,S26,TRUE,FALSE,FALSE,FALSE,TRUE
+2021-04-19,55,43,60,TRUE,0.666666666666666,0.857142857142857,Likely,Highly likely,Wisconsin,state choice,QRA,mean,none,S26,TRUE,FALSE,FALSE,FALSE,TRUE
+2021-04-26,24,103,65,FALSE,0.407142857142857,0.075,Realistic possibility,Remote chance,Maryland,state choice,QRA,Rt,rigour,S30,TRUE,FALSE,FALSE,FALSE,TRUE
+2021-04-26,26,475,350,FALSE,0.714583333333333,0.0463636363636364,Likely,Remote chance,Michigan,state choice,QRA,Rt,information,S31,TRUE,TRUE,FALSE,FALSE,TRUE
+2021-04-26,39,8,106,TRUE,0.005,0.916666666666667,Remote chance,Highly likely,Ohio,state choice,QRA,Rt,rigour,S33,TRUE,TRUE,FALSE,FALSE,FALSE
+2021-04-26,40,19,40,TRUE,0.005,0.986470588235294,Remote chance,Almost certain,Oklahoma,state choice,QRA,Rt,information,S32,TRUE,TRUE,FALSE,FALSE,FALSE
+2021-05-03,40,72,373,TRUE,0.005,0.9783,Remote chance,Almost certain,Oklahoma,state choice,QRA,Rt,information,S35,TRUE,TRUE,FALSE,FALSE,FALSE
+2021-05-10,05,19,16,FALSE,0.191666666666667,0.8,Highly unlikely,Highly likely,Arkansas,state choice,QRA,Rt,rigour,S40,TRUE,TRUE,TRUE,FALSE,FALSE
+2021-05-10,12,461,211,FALSE,0.68030303030303,0.005,Likely,Remote chance,Florida,state choice,QRA,Rt,rigour,S41,TRUE,TRUE,FALSE,FALSE,TRUE
+2021-05-10,26,484,212,FALSE,0.234146341463415,0.005,Unlikely,Remote chance,Michigan,state choice,QRA,Rt,rigour,S39,TRUE,FALSE,FALSE,FALSE,TRUE
+2021-05-10,34,203,72,FALSE,0.28,0.005,Unlikely,Remote chance,New Jersey,state choice,QRA,Rt,information,S42,TRUE,FALSE,FALSE,FALSE,TRUE
+2021-05-10,42,265,140,FALSE,0.501851851851852,0.005,Realistic possibility,Remote chance,Pennsylvania,state choice,QRA,Rt,rigour,S39,TRUE,TRUE,FALSE,FALSE,TRUE
+2021-05-10,48,352,216,FALSE,0.448148148148148,0.0527027027027027,Realistic possibility,Remote chance,Texas,state choice,QRA,Rt,rigour,S39,TRUE,FALSE,FALSE,FALSE,TRUE
+2021-05-17,01,60,68,TRUE,0.35,0.995,Unlikely,Almost certain,Alabama,state choice,QRA,Rt,information,S44,TRUE,TRUE,FALSE,FALSE,TRUE
+2021-05-17,17,224,155,FALSE,0.647826086956522,0.005,Likely,Remote chance,Illinois,state choice,QRA,Rt,rigour,S45,TRUE,TRUE,FALSE,FALSE,TRUE
+2021-05-24,01,74,40,FALSE,0.4,0.585,Realistic possibility,Likely,Alabama,state choice,QRA,Rt,information,S48,TRUE,TRUE,TRUE,FALSE,FALSE
+2021-05-24,08,61,41,FALSE,0.625,0.0277777777777778,Likely,Remote chance,Colorado,state choice,QRA,Rt,volatility,S47,TRUE,TRUE,FALSE,FALSE,TRUE
+2021-05-24,09,39,9,FALSE,0.2,0.005,Highly unlikely,Remote chance,Connecticut,state choice,QRA,Rt,volatility,S47,TRUE,FALSE,FALSE,FALSE,TRUE
+2021-05-24,17,206,97,FALSE,0.566666666666667,0.005,Likely,Remote chance,Illinois,state choice,QRA,Rt,volatility,S47,TRUE,TRUE,FALSE,FALSE,TRUE
+2021-05-24,27,77,33,FALSE,0.450000000000001,0.0120689655172413,Realistic possibility,Remote chance,Minnesota,state choice,QRA,Rt,volatility,S47,TRUE,FALSE,FALSE,FALSE,TRUE
+2021-05-24,42,266,94,FALSE,0.625,0.005,Likely,Remote chance,Pennsylvania,state choice,QRA,Rt,volatility,S47,TRUE,TRUE,FALSE,FALSE,TRUE
+2021-05-24,53,80,5,FALSE,0.59,0.0279411764705882,Likely,Remote chance,Washington,state choice,QRA,Rt,volatility,S47,TRUE,TRUE,FALSE,FALSE,TRUE
+2021-05-31,13,176,74,FALSE,0.328947368421053,0.0226315789473684,Unlikely,Remote chance,Georgia,state choice,QRA,Rt,none,S51,TRUE,FALSE,FALSE,FALSE,TRUE
+2021-05-31,17,190,72,FALSE,0.396666666666667,0.005,Realistic possibility,Remote chance,Illinois,state choice,QRA,Rt,rigour,S50,TRUE,FALSE,FALSE,FALSE,TRUE
+2021-05-31,24,609,27,FALSE,0.995,0.995,Almost certain,Almost certain,Maryland,state choice,QRA,Rt,information,S52,FALSE,FALSE,FALSE,TRUE,FALSE
+2021-05-31,42,212,83,FALSE,0.453571428571429,0.005,Realistic possibility,Remote chance,Pennsylvania,state choice,QRA,Rt,rigour,S50,TRUE,FALSE,FALSE,FALSE,TRUE
+2021-06-07,55,124,36,FALSE,0.681818181818182,0.005,Likely,Remote chance,Wisconsin,state choice,QRA,Rt,rigour,S53,TRUE,TRUE,FALSE,FALSE,TRUE
+2021-06-14,24,44,13,FALSE,0.0576923076923078,0.995,Remote chance,Almost certain,Maryland,state choice,QRA,Rt,information,S56,TRUE,TRUE,TRUE,FALSE,TRUE
+2021-06-21,06,121,220,TRUE,0.0970588235294118,0.984186046511628,Highly unlikely,Almost certain,California,state choice,QRA,Rt,information,S57,TRUE,TRUE,FALSE,FALSE,TRUE
+2021-06-21,24,24,18,FALSE,0.005,0.995,Remote chance,Almost certain,Maryland,state choice,QRA,Rt,information,S57,TRUE,TRUE,TRUE,FALSE,FALSE
+2021-07-05,12,213,409,TRUE,0.197014925373134,0.364942528735632,Highly unlikely,Unlikely,Florida,state choice,QRA,Rt,none,S58,TRUE,FALSE,FALSE,FALSE,FALSE
+2021-08-02,13,62,354,TRUE,0.566666666666667,0.9882,Likely,Almost certain,Georgia,state choice,QRA,median,none,S63,TRUE,FALSE,FALSE,FALSE,TRUE
+2021-08-02,25,36,47,TRUE,0.83,0.905,Highly likely,Highly likely,Massachusetts,state choice,QRA,median,none,S63,FALSE,FALSE,FALSE,FALSE,TRUE
+2021-08-02,26,42,127,TRUE,0.81,0.814285714285714,Highly likely,Highly likely,Michigan,state choice,QRA,median,none,S63,FALSE,FALSE,FALSE,TRUE,TRUE
+2021-08-02,37,65,260,TRUE,0.744444444444445,0.995,Likely,Almost certain,North Carolina,state choice,QRA,median,none,S63,TRUE,FALSE,FALSE,FALSE,TRUE
+2021-08-02,47,60,235,TRUE,0.833333333333333,0.92962962962963,Highly likely,Almost certain,Tennessee,state choice,QRA,median,none,S63,TRUE,FALSE,FALSE,FALSE,TRUE
+2021-08-02,55,50,70,TRUE,0.923233908948195,0.995,Highly likely,Almost certain,Wisconsin,state choice,QRA,median,none,S63,TRUE,FALSE,FALSE,FALSE,TRUE
+2021-10-04,39,29,502,TRUE,0.995,0.995,Almost certain,Almost certain,Ohio,state choice,QRA,Timeseries,rigour,S65,FALSE,FALSE,FALSE,TRUE,FALSE
+2021-10-11,08,139,272,TRUE,0.577777777777778,0.04,Likely,Remote chance,Colorado,state choice,QRA,median,rigour,S66,TRUE,TRUE,TRUE,FALSE,TRUE
+2021-10-11,39,329,406,TRUE,0.286842105263158,0.995,Unlikely,Almost certain,Ohio,state choice,QRA,Timeseries,rigour,S68,TRUE,TRUE,FALSE,FALSE,TRUE
+2021-10-18,05,364,79,FALSE,0.005,0.989173228346457,Remote chance,Almost certain,Arkansas,state choice,QRA,median,information,S69,TRUE,TRUE,TRUE,FALSE,FALSE
+2021-10-25,05,72,50,FALSE,0.416666666666667,0.995,Realistic possibility,Almost certain,Arkansas,state choice,QRA,median,information,S70,TRUE,TRUE,TRUE,FALSE,TRUE
+2021-10-25,39,21,459,TRUE,0.995,0.995,Almost certain,Almost certain,Ohio,state choice,QRA,median,none,S71,FALSE,FALSE,FALSE,TRUE,FALSE
+2021-11-08,05,113,68,FALSE,0.109090909090909,0.995,Highly unlikely,Almost certain,Arkansas,state choice,QRA,median,information,S72,TRUE,TRUE,TRUE,FALSE,TRUE
+2021-11-08,19,104,91,FALSE,0.556666666666667,0.005,Likely,Remote chance,Iowa,state choice,QRA,median,none,S73,TRUE,TRUE,FALSE,FALSE,TRUE
+2021-11-15,04,243,460,TRUE,0.746350364963504,0.776923076923077,Likely,Highly likely,Arizona,state choice,QRA,median,rigour,S75,TRUE,FALSE,FALSE,FALSE,TRUE
+2021-11-15,06,594,454,FALSE,0.686930693069307,0.728813559322034,Likely,Likely,California,state choice,QRA,median,rigour,S75,FALSE,FALSE,TRUE,FALSE,TRUE
+2021-11-15,19,97,105,TRUE,0.589285714285714,0.005,Likely,Remote chance,Iowa,state choice,QRA,median,rigour,S75,TRUE,TRUE,TRUE,FALSE,TRUE
+2021-11-15,39,21,800,TRUE,0.47,0.995,Realistic possibility,Almost certain,Ohio,state choice,QRA,median,rigour,S75,TRUE,TRUE,FALSE,FALSE,TRUE
+2021-11-15,42,458,712,TRUE,0.869230769230769,0.995,Highly likely,Almost certain,Pennsylvania,state choice,QRA,median,rigour,S75,TRUE,FALSE,FALSE,FALSE,TRUE
+2021-12-06,20,58,52,FALSE,0.9,0.96875,Highly likely,Almost certain,Kansas,state choice,median,Timeseries,none,S79,TRUE,FALSE,TRUE,FALSE,TRUE
+2021-12-13,19,105,161,TRUE,0.727777777777778,0.883928571428571,Likely,Highly likely,Iowa,state choice,median,Timeseries,none,,TRUE,FALSE,FALSE,FALSE,TRUE
+2021-12-27,47,2400,456,FALSE,0.170290714921388,0.144510385756677,Highly unlikely,Highly unlikely,Tennessee,state choice,median,Case convolution,information,S80,FALSE,FALSE,FALSE,FALSE,TRUE
+2022-01-10,30,11,38,TRUE,0.0700000000000001,0.942857142857143,Remote chance,Almost certain,Montana,state choice,median,Rt,none,,TRUE,TRUE,FALSE,FALSE,TRUE
+2022-01-10,47,99,451,TRUE,0.1859375,0.987804878048781,Highly unlikely,Almost certain,Tennessee,state choice,median,Rt,none,,TRUE,TRUE,FALSE,FALSE,TRUE
+2022-01-17,39,487,520,TRUE,0.0407488986784141,0.995,Remote chance,Almost certain,Ohio,state choice,median,Timeseries,none,,TRUE,TRUE,FALSE,FALSE,TRUE
+2022-02-07,47,852,233,FALSE,0.391054313099041,0.995,Realistic possibility,Almost certain,Tennessee,state choice,median,Timeseries,none,,TRUE,TRUE,TRUE,FALSE,TRUE
+2022-02-14,47,332,545,TRUE,0.840816326530612,0.824576271186441,Highly likely,Highly likely,Tennessee,state choice,median,Timeseries,none,,FALSE,FALSE,TRUE,FALSE,FALSE
+2022-02-28,12,888,323,FALSE,0.995,0.955857142857143,Almost certain,Almost certain,Florida,state choice,median,Rt,none,,FALSE,FALSE,FALSE,FALSE,FALSE
