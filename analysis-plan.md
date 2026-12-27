@@ -153,3 +153,15 @@ data are too few to answer, to what the models assumed. It added:
   deaths and compares the narrowest and widest quarters with the middle half. The planned
   model is in the supplement.
 - Results by reason for doubt moved to the supplement.
+- How the models evolved, from the source repository's git history (`R/00-get-history.R`,
+  `R/06-history.R`).
+- An error in the Rt model from 7 June 2021, and what it did to its forecasts
+  (`R/05-rt-turning.R`). Performance by agreement between models is now also shown
+  before and after this date.
+
+## An earlier plan
+
+One author wrote a [plan for evaluating the same forecasts](https://github.com/epiforecasts/covid-us-forecasts/blob/evaluation/cuf-evaluation-handoff.md)
+in June 2026. It differs from this one in making the log scale
+(x + 1) primary, with the natural scale as a check. This plan set the natural scale as primary
+before any forecast was scored. Both are reported.

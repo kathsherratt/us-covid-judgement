@@ -80,3 +80,57 @@ November 2021 to March 2022,submitted,period,706,0.836940300608943,1.23284019239
 November 2021 to March 2022,Hub baseline,period,706,1,1.47303241520875
 November 2021 to March 2022,Hub ensemble,period,706,0.678871686512265,1
 November 2021 to March 2022,"Default, no review",period,706,0.850540560382982,1.25287381589395
+"opposed, before 7 June 2021",Case convolution,"our three models, by date",285,0.739885139791404,1.33040822778533
+"opposed, before 7 June 2021",Rt,"our three models, by date",285,1.23874611245616,2.22742413858102
+"opposed, before 7 June 2021",Timeseries,"our three models, by date",285,1.19201990156567,2.14340442784663
+"opposed, before 7 June 2021",mean,"our three models, by date",285,0.98891470016247,1.77819526696392
+"opposed, before 7 June 2021",median,"our three models, by date",285,0.780901881043534,1.40416158098034
+"opposed, before 7 June 2021",submitted,"our three models, by date",285,0.755127603643469,1.35781612967429
+"opposed, before 7 June 2021",Hub baseline,"our three models, by date",285,1,1.79812805560659
+"opposed, before 7 June 2021",Hub ensemble,"our three models, by date",285,0.556133917649517,1
+"opposed, before 7 June 2021","Default, no review","our three models, by date",285,0.795797858956452,1.43094645678125
+"partly disagree, before 7 June 2021",Case convolution,"our three models, by date",366,0.641743036356669,1.14455115202746
+"partly disagree, before 7 June 2021",Rt,"our three models, by date",366,0.919463062513593,1.63986587750325
+"partly disagree, before 7 June 2021",Timeseries,"our three models, by date",366,1.14261106547661,2.03785119155346
+"partly disagree, before 7 June 2021",mean,"our three models, by date",366,0.786373975924996,1.40250098416204
+"partly disagree, before 7 June 2021",median,"our three models, by date",366,0.703082158297687,1.25394970986849
+"partly disagree, before 7 June 2021",submitted,"our three models, by date",366,0.66128216851466,1.17939926872539
+"partly disagree, before 7 June 2021",Hub baseline,"our three models, by date",366,1,1.78350381256235
+"partly disagree, before 7 June 2021",Hub ensemble,"our three models, by date",366,0.560694063537384,1
+"partly disagree, before 7 June 2021","Default, no review","our three models, by date",366,0.659282458183761,1.17583277772622
+"agree, before 7 June 2021",Case convolution,"our three models, by date",156,0.611628656852107,1.10589771631629
+"agree, before 7 June 2021",Rt,"our three models, by date",156,0.838902883781153,1.51683668348629
+"agree, before 7 June 2021",Timeseries,"our three models, by date",156,0.85007330574548,1.53703414153906
+"agree, before 7 June 2021",mean,"our three models, by date",156,0.683826190402886,1.23643948636416
+"agree, before 7 June 2021",median,"our three models, by date",156,0.646360883585066,1.16869773360823
+"agree, before 7 June 2021",submitted,"our three models, by date",156,0.600781253834009,1.08628431512705
+"agree, before 7 June 2021",Hub baseline,"our three models, by date",156,1,1.80811952469339
+"agree, before 7 June 2021",Hub ensemble,"our three models, by date",156,0.553060782953258,1
+"agree, before 7 June 2021","Default, no review","our three models, by date",156,0.609887501156488,1.10274949870751
+"opposed, from 7 June 2021",Case convolution,"our three models, by date",491,1.061664626871,1.55514300925754
+"opposed, from 7 June 2021",Rt,"our three models, by date",491,1.36267131332406,1.99606232815477
+"opposed, from 7 June 2021",Timeseries,"our three models, by date",491,1.20945511878878,1.77162884152836
+"opposed, from 7 June 2021",mean,"our three models, by date",491,1.08644254585868,1.59143809390325
+"opposed, from 7 June 2021",median,"our three models, by date",491,0.894512791881003,1.31029637776018
+"opposed, from 7 June 2021",submitted,"our three models, by date",491,0.867256145003305,1.27037041359522
+"opposed, from 7 June 2021",Hub baseline,"our three models, by date",491,1,1.46481569593304
+"opposed, from 7 June 2021",Hub ensemble,"our three models, by date",491,0.682679741059868,1
+"opposed, from 7 June 2021","Default, no review","our three models, by date",491,0.97317124929372,1.42551652079621
+"partly disagree, from 7 June 2021",Case convolution,"our three models, by date",879,0.805431518634561,1.27153433249511
+"partly disagree, from 7 June 2021",Rt,"our three models, by date",879,1.03119743858162,1.62795087651948
+"partly disagree, from 7 June 2021",Timeseries,"our three models, by date",879,1.08414188125791,1.71153424148618
+"partly disagree, from 7 June 2021",mean,"our three models, by date",879,0.804139038857725,1.26949389532288
+"partly disagree, from 7 June 2021",median,"our three models, by date",879,0.756986907931773,1.19505484999685
+"partly disagree, from 7 June 2021",submitted,"our three models, by date",879,0.738427960576804,1.1657558491621
+"partly disagree, from 7 June 2021",Hub baseline,"our three models, by date",879,1,1.57869949595557
+"partly disagree, from 7 June 2021",Hub ensemble,"our three models, by date",879,0.633432773344058,1
+"partly disagree, from 7 June 2021","Default, no review","our three models, by date",879,0.746298823151934,1.17818157594219
+"agree, from 7 June 2021",Case convolution,"our three models, by date",342,0.778646364901402,1.34703402635908
+"agree, from 7 June 2021",Rt,"our three models, by date",342,0.934486639479438,1.61663286094728
+"agree, from 7 June 2021",Timeseries,"our three models, by date",342,0.876332975428763,1.51602882840468
+"agree, from 7 June 2021",mean,"our three models, by date",342,0.69858576245765,1.20853167083059
+"agree, from 7 June 2021",median,"our three models, by date",342,0.69434245045965,1.20119087287221
+"agree, from 7 June 2021",submitted,"our three models, by date",342,0.632547140280377,1.09428690563744
+"agree, from 7 June 2021",Hub baseline,"our three models, by date",342,1,1.72996893978905
+"agree, from 7 June 2021",Hub ensemble,"our three models, by date",342,0.578045060232086,1
+"agree, from 7 June 2021","Default, no review","our three models, by date",342,0.63954557525315,1.10639398076747

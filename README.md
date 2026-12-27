@@ -15,6 +15,7 @@ what was added afterwards.
 | File | What it does |
 |---|---|
 | `R/00-get-forecasts.R` | Collects candidate and submitted forecasts from [covid-us-forecasts](https://github.com/epiforecasts/covid-us-forecasts) |
+| `R/00-get-history.R` | When each model's code changed, from its git history |
 | `R/01-decisions.R` | Works out the default and the choice for every state and week |
 | `R/check-hub.R` | Checks submitted forecasts against the Hub's copy |
 | `R/02-truth.R` | Weekly deaths from JHU, first reported and latest, and cases as seen each week |
@@ -26,7 +27,9 @@ what was added afterwards.
 | `R/05-performance.R` | Performance of every model against the Hub's baseline and ensemble |
 | `R/05-supplement.R` | What prompted a swap, checks and other supplementary analyses |
 | `R/05-revisions.R` | Whether the data behind a swap were later revised |
+| `R/05-rt-turning.R` | An error in the Rt model, and what it did to its forecasts |
 | `R/06-figures.R` | Figures |
+| `R/06-history.R` | Figure of how the models evolved |
 | `paper/` | Draft paper and supplement |
 | `codebook.md` | How reviewers' reasons were coded |
 | `analysis-plan.md` | Definitions and comparisons |
@@ -39,7 +42,8 @@ what was added afterwards.
 ```r
 renv::restore()
 for (f in c("01-decisions", "03-changes", "04-score", "05-supplement",
-            "05-performance", "05-revisions", "06-figures")) {
+            "05-performance", "05-revisions", "05-rt-turning", "06-figures",
+            "06-history")) {
   system2("Rscript", sprintf("R/%s.R", f))
 }
 rmarkdown::render("paper/paper.qmd")
@@ -52,7 +56,7 @@ needed to recreate the deaths, cases and Hub forecasts in `data/`. Set `COVID_US
 ensemble weights and the scores of earlier submissions.
 
 `R/00-get-forecasts.R` is only needed to recreate `data/forecasts.csv.gz`, and
-downloads about 1 GB.
+downloads about 1 GB. `R/00-get-history.R` is only needed to recreate `data/history-*.csv`.
 
 ## Types of decision
 

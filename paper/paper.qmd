@@ -28,6 +28,12 @@ perf <- sup("performance"); pw <- sup("performance-when"); pc_ <- sup("performan
 pchk <- sup("performance-checks"); pm <- sup("performance-multilevel")
 ml <- sup("multilevel-fuller"); mc <- sup("multilevel-counts"); dir <- sup("direction-right")
 rv <- sup("revisions"); ro <- sup("revisions-odds")
+tu <- sup("rt-turning")[model == "Rt"]; cf <- sup("rt-conflict")
+# Versions still making forecasts on 6 December 2020, just before the cut to three
+late <- fread("data/history-forecasts.csv")[!family %in% c("Ensembles", "Our own forecasts") &
+  first <= as.IDate("2020-12-07") & last >= as.IDate("2020-12-06")]
+in_words <- c("one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
+turned <- function(p) tu[group == "all" & period %like% p, sprintf("%d of %d", turned, rising)]
 w <- fread("data/qra-weights.csv")
 chg <- rd("data/changes.csv")[group == "state choice"]
 
@@ -103,32 +109,46 @@ notes mark gaps.*
 
 - From 22 February 2021 to 7 March 2022, the team submitted weekly forecasts of deaths one to
   four weeks ahead to the US COVID-19 Forecast Hub (Fig 1a).
-- We used three models that assume different things about what drives deaths (Table 1). [KS to
-  add: how and why the team developed each one.]
+- The aim was to try out simple models, each built on one idea about the epidemic, and combine
+  them, instead of building one complex model ([#44](https://github.com/epiforecasts/covid-us-forecasts/issues/44), [#87](https://github.com/epiforecasts/covid-us-forecasts/issues/87)).
+- Rt came first, in June 2020, because it was quickest to build ([#1](https://github.com/epiforecasts/covid-us-forecasts/issues/1)). The timeseries
+  followed within two weeks. Case convolution came last, in December 2020, after we saw that
+  forecasts based on deaths alone mostly followed the recent trend.
+- By then we were running `r in_words[nrow(late)]` models, `r in_words[late[family == "Rt", .N]]` of them versions of Rt. On 14 December we cut these to
+  one for each idea (Table 1; [#82](https://github.com/epiforecasts/covid-us-forecasts/pull/82); Fig S3). [KS to check this history.]
 
 | Model | What it assumes | Data | When it should fail |
 |---|---|---|---|
-| **Rt** (renewal equation) | Deaths keep growing or shrinking at their latest rate | Deaths | At turning points |
+| **Rt** (renewal equation) | Deaths keep growing or shrinking at their latest rate, until few people are left to infect | Deaths | At turning points |
 | **Case convolution** | Deaths follow cases, with the delay and fatality ratio of recent weeks | Cases and deaths | When testing, vaccination or a variant changes that link |
 | **Timeseries** (ARIMA and exponential smoothing) | Recent statistical patterns continue, with cases as a predictor | Deaths and cases | When data are noisy or patterns shift |
 
 : **Table 1.** What each model assumed. Case convolution also needs a forecast of cases, which assumes cases keep growing at their latest rate.
 
 - These assumptions conflict most when cases and deaths are moving differently. If cases turn
-  first, case convolution turns with them. Rt carries on with the old trend.
+  first, case convolution turns with them. Rt cannot see this in deaths yet.
 - On 27 December 2021, as Omicron spread, the median forecast of US deaths four weeks ahead
   was `r O("Case convolution")` from case convolution and `r O("Rt")` from Rt (Fig 1b).
   `r omi_seen` were reported. ◆ Omicron had changed the link between cases and deaths, and
   also ended the old trend.
-- [Check: the timeseries code was written to use cases from one and two weeks earlier, but only
-  passes same-week cases to the model.]
+- **Two models did not do quite what we intended.** We analyse them as they ran, because these are
+  the forecasts reviewers saw.
+  - *Timeseries:* it was meant to use cases from one and two weeks earlier, but only received cases
+    from the same week.
+  - *Rt:* from 7 June 2021 we meant to assume that 20% of people were protected from infection
+    ([#112](https://github.com/epiforecasts/covid-us-forecasts/pull/112)). The code assumed 80%. After that `r turned("from")` rising forecasts turned
+    down within four weeks, against `r turned("before")` earlier (supplement). This probably lowered
+    the Omicron forecast above.
 
 ### The weekly review
 
 - The default was a quantile regression average (QRA), which weighted the models by their
   recent performance. One set of weights covered every state.
-- Each Monday reviewers discussed plots and could swap the default in any state. Their written
+- Forecasts ran automatically from January 2021, leaving people to check the plots
+  ([#87](https://github.com/epiforecasts/covid-us-forecasts/issues/87)). Each Monday reviewers could swap the default in any state. Their written
   rule was to keep it unless it looked clearly wrong.
+- In summer 2020 we had also collected our own forecasts, to use as another model, but never added
+  them to the ensemble ([#28](https://github.com/epiforecasts/covid-us-forecasts/issues/28)).
 - We rebuilt the default and the choice for every state and week. We analyse `r nrow(main)`
   state swaps, and `r nrow(near)` near misses where a change was suggested but not made.
 
@@ -194,7 +214,9 @@ knitr::kable(data.table(lab, big_n(t2$mean_wis), n1(t2$median_wis), n2(t2$vs_bas
 - **Conflict between our models was a warning.** Relative to the baseline, our submission scored
   `r n2(W("agree", "submitted"))` when they agreed and `r n2(W("opposed", "submitted"))` when they
   were opposed (Fig 2b). The Hub ensemble hardly changed
-  (`r n2(W("agree", "Hub ensemble"))` and `r n2(W("opposed", "Hub ensemble"))`).
+  (`r n2(W("agree", "Hub ensemble"))` and `r n2(W("opposed", "Hub ensemble"))`). The same was true
+  before the error in Rt (`r n2(W("agree, before 7 June 2021", "submitted"))` and
+  `r n2(W("opposed, before 7 June 2021", "submitted"))`).
 - ◆ Three models could not cover the range of plausible assumptions. A larger ensemble could.
 
 ![**Fig 2.** Typical WIS relative to the Hub baseline for state forecasts. Below 1 is better.](../figures/fig2.png)
@@ -207,7 +229,7 @@ knitr::kable(data.table(lab, big_n(t2$mean_wis), n1(t2$median_wis), n2(t2$vs_bas
   models agreed.
 - **Steep forecasts.** The odds were `r odds("change")` times higher for each standard deviation.
   We swapped `r quarter("steepness", "4")` of the steepest quarter, and
-  `r quarter("steepness", "1")` of the flattest. A jump from the latest count also mattered.
+  `r quarter("steepness", "1")` of the flattest.
 - **Where it mattered most.** States with more recent deaths were swapped more often:
   `r odds("size")` for each standard deviation.
 - **Width made no clear difference** once we allowed for the number of deaths, even for the
@@ -262,8 +284,14 @@ knitr::kable(data.table(lab, big_n(t2$mean_wis), n1(t2$median_wis), n2(t2$vs_bas
 - ◆ Reviewers might be able to. Our swaps suggest they looked in the right place, since
   conflict between models was both the strongest prompt and a sign of poor forecasts.
 - ◆ But they often settled conflicts by believing the recent trend in deaths, choosing Rt in
-  `r main[alternative == "Rt", .N]` of `r nrow(main)` swaps. That trend was already in Rt, and the case data were already in case convolution. Preferring one over the
-  other added no new information.
+  `r main[alternative == "Rt", .N]` of `r nrow(main)` swaps. That trend was already in Rt, and the
+  case data were already in case convolution. Preferring one over the other added no new information.
+- ◆ Reviewers can only doubt the assumptions they know about. From 7 June 2021,
+  `r cf[period %like% "from", pc(1 - opposed_both / opposed)]` of conflicts between our models arose
+  because Rt's forecast turned down, against `r cf[period %like% "before", pc(1 - opposed_both / opposed)]`
+  before. The error made this far more common, and was never corrected. It had little effect on our
+  swaps to Rt, because `r main[alternative == "Rt" & as.IDate(week) < as.IDate("2021-06-07"), .N]` of
+  them came earlier.
 
 **When does a reviewer know something the model doesn't?**
 
@@ -317,8 +345,11 @@ knitr::kable(data.table(lab, big_n(t2$mean_wis), n1(t2$median_wis), n2(t2$vs_bas
   swapped the forecasts that looked worst.
 - Counts that were never revised may still have been wrong. Large revisions were mostly in Ohio
   and Colorado, though the pattern held without them.
-- The Hub comparison, performance model, revisions and fuller model of swaps were not in our
-  analysis plan.
+- The Hub comparison, performance model, revisions, fuller model of swaps and check of Rt's code
+  were not in our analysis plan.
+- An [earlier plan](https://github.com/epiforecasts/covid-us-forecasts/blob/evaluation/cuf-evaluation-handoff.md) by one author, from June 2026,
+  made the log scale the main one. We chose the natural scale before scoring. On the log scale, swaps
+  showed no overall gain.
 - One author made many of the choices, wrote many of the messages, and helped code and analyse
   them. Much of the coding and analysis used an AI assistant.
 - The Hub ensemble will usually have included our own submissions, as one of many teams.

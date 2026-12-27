@@ -80,11 +80,14 @@ states <- merge(states, observed[, .(week, location, observed)],
 states[, period := fcase(week < as.IDate("2021-07-01"), "February to June 2021",
                          week < as.IDate("2021-11-01"), "July to October 2021",
                          default = "November 2021 to March 2022")]
+# An error changed the Rt model from 7 June 2021: see R/05-rt-turning.R
+states[!is.na(models), era := paste0(models, fifelse(week < as.IDate("2021-06-07"),
+                                                     ", before 7 June 2021", ", from 7 June 2021"))]
 when <- function(column, split) states[!is.na(get(column)), .(
   split = split, forecasts = .N, vs_baseline = gm(wis / baseline),
   vs_ensemble = gm(wis / ensemble)), by = c(level = column, "model")]
 save(rbind(when("observed", "what deaths did"), when("models", "our three models"),
-           when("period", "period")), "performance-when")
+           when("period", "period"), when("era", "our three models, by date")), "performance-when")
 save(states[, .(vs_baseline = gm(wis / baseline), vs_ensemble = gm(wis / ensemble),
                 forecasts = .N), by = .(week, model)], "performance-weekly")
 

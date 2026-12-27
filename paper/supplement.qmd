@@ -164,3 +164,54 @@ cv <- sup("coverage-choices"); cv[, code := reason[code]]
 table_of(cv, "**S19.** Coverage of the 50% and 95% intervals for the default and the alternative. Counts are over four horizons.", c("Group", "Reason", "Forecast", "Forecasts", "50%", "95%"))
 table_of(sup("earlier-submissions"), "**S20.** Submissions before and during the study period. The last three columns are shares of total WIS.", c("Area", "Period", "Weeks", "Forecasts", "Mean WIS", "50% coverage", "95% coverage", "Overprediction", "Underprediction", "Dispersion"))
 ```
+
+# 6. How the models evolved
+
+From the source repository's git history, including branches that were never merged, and its issues
+and pull requests.
+
+![**Fig S3.** Versions of each model that ran live, and the days their code changed. Bars run from the first to the last forecast made at the time, so they leave out forecasts made later for past weeks. The dashed line is 14 December 2020. Diamonds mark changes to a model's assumptions during the study period: the timeseries dropped its naive model on 28 February 2021, case convolution learned from three weeks instead of four from 26 April, and Rt limited how many people could be infected from 7 June.](../figures/figS3.png)
+
+| Date | Change | Source |
+|:-----|:---------------|:----|
+| 11 June 2020 | First Rt model of deaths. Other models planned for the next week | [#1](https://github.com/epiforecasts/covid-us-forecasts/issues/1) |
+| 20 June 2020 | Weekly timeseries, using deaths alone or with cases. An app to collect our own forecasts | [#12](https://github.com/epiforecasts/covid-us-forecasts/pull/12), [#19](https://github.com/epiforecasts/covid-us-forecasts/pull/19) |
+| July 2020 | QRA added. Timeseries of log deaths tried on a branch, but not adopted | [#32](https://github.com/epiforecasts/covid-us-forecasts/pull/32), [branch](https://github.com/epiforecasts/covid-us-forecasts/tree/log-timeseries) |
+| 30 July 2020 | Rt rebuilt with a new version of the software (EpiNow2) | [#40](https://github.com/epiforecasts/covid-us-forecasts/pull/40) |
+| August 2020 | More versions of Rt, to test what they assumed about delays and the future. QRA weights by state | [#44](https://github.com/epiforecasts/covid-us-forecasts/issues/44), [#48](https://github.com/epiforecasts/covid-us-forecasts/pull/48), [#60](https://github.com/epiforecasts/covid-us-forecasts/pull/60) |
+| September 2020 | Plan to use our own forecasts dropped. Rt without delays tried, and looked worse | [#28](https://github.com/epiforecasts/covid-us-forecasts/issues/28), [#65](https://github.com/epiforecasts/covid-us-forecasts/pull/65) |
+| November 2020 | Rt given each state's population. Weekly timeseries judged too cautious | [#78](https://github.com/epiforecasts/covid-us-forecasts/pull/78), [#72](https://github.com/epiforecasts/covid-us-forecasts/issues/72) |
+| 7 December 2020 | Case convolution added | [#79](https://github.com/epiforecasts/covid-us-forecasts/pull/79) |
+| 14 December 2020 | Cut to one Rt, one timeseries (now daily) and case convolution | [#82](https://github.com/epiforecasts/covid-us-forecasts/pull/82) |
+| January 2021 | Forecasts run automatically, with people checking the plots. A baseline model was written, but left out of the ensembles | [#87](https://github.com/epiforecasts/covid-us-forecasts/issues/87), [#88](https://github.com/epiforecasts/covid-us-forecasts/pull/88) |
+| 28 February 2021 | Naive model dropped from the timeseries, after it behaved unexpectedly | [#98](https://github.com/epiforecasts/covid-us-forecasts/issues/98), [#99](https://github.com/epiforecasts/covid-us-forecasts/pull/99) |
+| 26 April 2021 | Case convolution learns from three weeks, not four, because vaccination was changing the fatality ratio | [#104](https://github.com/epiforecasts/covid-us-forecasts/pull/104) |
+| 7 June 2021 | Rt limits how many people can still be infected | [#112](https://github.com/epiforecasts/covid-us-forecasts/pull/112) |
+
+: Main changes to the models.
+
+## An error in the Rt model
+
+The change on 7 June 2021 was described as assuming that 20% of people were protected. The code
+multiplied the population by 0.2, which left only 20% who could be infected. The model turns deaths into
+infections with a fatality ratio of 0.5%, so forecasts could use up a large share of this limit.
+
+We worked out the share of this limit used up by the 12 weeks of deaths each forecast learned from. The
+larger it was, the more often a rising forecast turned down. We cannot say what the forecasts would have
+been without the error, which would mean running the model again.
+
+```{r}
+u <- sup("rt-turning")
+table_of(u[, .(model, period, group = sub("all", "All", group), rising, turned, sprintf("%.0f%%", 100 * turned / rising), sprintf("%.0f%%", 100 * median_used), sprintf("%.0f%%", 100 * median_used_as_intended))], "**S21.** State forecasts that rose from week 1 to 2, and how many had turned down by weeks 3 to 4. Medians over the rising forecasts.", c("Model", "Period", "Share of limit used", "Rising", "Turned down", "Share", "Median used", "Median used, as intended"))
+u <- sup("rt-conflict")
+table_of(u, "**S22.** Forecasts where our models were opposed, and how many would be if Rt had kept the growth it had from week 1 to 2.", c("Period", "Forecasts", "Opposed", "Opposed if Rt kept going", "Opposed either way"))
+u <- sup("rt-swaps")
+table_of(u, "**S23.** Swaps before and after the error, in weeks when the QRA was the default.", c("Period", "Our three models", "Forecasts", "Swapped", "Swapped to Rt"))
+```
+
+## An error in the timeseries
+
+The model was written to use total cases over the last week, the week before, and the week before that.
+The code passed these to R's `as.matrix()`, which keeps only the first. This was true of every version
+with lagged cases, from July 2020. Only the ARIMA half of the model uses cases
+([#98](https://github.com/epiforecasts/covid-us-forecasts/issues/98)).
