@@ -7,8 +7,8 @@ Each week they could replace the default forecast in any state. This repository
 looks at what those choices show the team valued in a forecast, and whether they
 mattered.
 
-**Status: in progress.** Decisions are rebuilt. Reasons are being coded. No
-forecast has been scored yet.
+**Status: in progress.** Decisions are rebuilt and reasons are coded. The
+[analysis plan](analysis-plan.md) was written before any forecast was scored.
 
 ## Contents
 
@@ -17,7 +17,13 @@ forecast has been scored yet.
 | `R/00-get-forecasts.R` | Collects candidate and submitted forecasts from [covid-us-forecasts](https://github.com/epiforecasts/covid-us-forecasts) |
 | `R/01-decisions.R` | Works out the default and the choice for every state and week |
 | `R/check-hub.R` | Checks submitted forecasts against the Hub's copy |
+| `R/02-truth.R` | Weekly deaths from JHU, first reported and latest |
+| `R/coding-agreement.R` | Agreement between the coders |
+| `codebook.md` | How reviewers' reasons were coded |
+| `analysis-plan.md` | Definitions and comparisons |
 | `data/decisions.csv` | One row per state and week |
+| `data/codes.csv` | Final codes for each statement |
+| `data/reviewed.csv` | Which decisions each statement covers |
 
 ## Rebuild
 

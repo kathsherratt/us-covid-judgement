@@ -1,0 +1,132 @@
+# Analysis plan
+
+Written after coding was locked and before any forecast was scored. Changes made
+later are listed at the end.
+
+This is not a true pre-registration. Reported deaths are public, and we had
+already seen some patterns in the forecasts: replacements usually lowered the
+median, and narrowed the 90% interval in a little over half of cases. We had not
+looked at these by reason.
+
+## Question
+
+Forecasts state likelihood: how probable each outcome is. Reviewers judged
+confidence: how far to trust the foundations of a forecast. What did they do when
+confidence was low, and did it matter?
+
+**Main question:** when reviewers doubted the foundations of a forecast, did they
+choose a more certain (narrower) one?
+
+**Expectations**
+
+1. Replacing a forecast under clear doubt improved its score.
+2. Marginal choices made little difference, or did harm.
+3. Choices made because of width improved scores mainly through dispersion.
+   Choices made because of level did so mainly through over- or underprediction.
+
+## Which decisions
+
+All submissions from 22 February 2021 to 7 March 2022, in states, territories and
+the US.
+
+| Group | Decisions | Use |
+|---|---|---|
+| State choices | 124 | Main analysis |
+| US national choices | 6 | Shown separately |
+| No usable default (code `no_default`) | 5 | Reported, not analysed as judgement |
+| Choice that changed nothing (under 1 death) | 1 | Reported only |
+| Near misses with a named alternative | 37 (35 state, 2 US) | Alternative against the default that was kept |
+| Near misses without one | 11 | Counted only |
+| Median submitted everywhere, 19 and 26 July 2021 | 2 weeks | Shown separately |
+| Median submitted everywhere, 12 July 2021 | 1 week | QRA failed; reported only |
+
+- State choices include five hidden by the March 2021 slip (see `README.md`).
+- Seven of the 124 have no recorded reason. They count as "not stated" for parts
+  A and B, and as neither marginal nor clear.
+- "Clear" means not coded as marginal.
+
+## The comparison
+
+Each choice is compared with the **default reviewers were judging against**, using
+the values that were or would have been submitted (`finalise()` in
+`R/functions.R`). For near misses, the suggested forecast is compared with the
+default. All results read the same way: **below 1 means changing the forecast
+helped, or would have helped.**
+
+## 1. What changed (no scores)
+
+Averaged over the four weekly horizons, for each decision:
+
+- **Level:** mean of the medians, chosen divided by default.
+- **Width in deaths:** mean width of the 50% and 95% intervals, chosen divided by
+  default.
+- **Width relative to level:** mean of log((upper + 1) / (lower + 1)) for the same
+  intervals, chosen minus default.
+
+Ratios add 1 to each side so that zeros can be included. Shown by reason for doubt
+(part B) and by what looked wrong (part A).
+
+**Model disagreement.** For each single model, the median *rises* or *falls* if it
+changes by at least 10% and at least one death from week 1 to week 4, and is
+otherwise *flat*. Where all three are available, they *agree* (all the same),
+*partly disagree*, or are *opposed* (one rises and one falls). We report:
+
+- how often reviewers replaced the default in each group
+- which direction the QRA, mean, median and submitted forecasts took
+- how often each matched the direction of reported deaths, by the same rule
+
+**Ensemble weights.** The weight the default QRA gave case convolution each week,
+averaged over quantiles, where saved.
+
+## 2. Scores
+
+- **Score:** weighted interval score (WIS) from 23 quantiles, with
+  `scoringutils`, on the natural scale. WIS is the sum of dispersion,
+  overprediction and underprediction.
+- **Relative WIS:** mean WIS over horizons 1 to 4 for the chosen forecast, divided
+  by the same for the default. Shown for every decision, with the geometric mean,
+  median and share below 1 for each group.
+- **Components:** the difference in each component divided by the default's WIS.
+  These sum to relative WIS minus 1.
+- **Coverage** of the 50% and 95% intervals, for chosen and default forecasts.
+- **No intervals or tests.** These are all the decisions made, not a sample.
+- **One simple comparison:** always submitting the median, against the default and
+  against what was submitted.
+
+## Reported deaths
+
+- **Main:** the final JHU file. **Beside it:** each week as first reported the
+  following Monday.
+- Weeks where the reported count is negative are left out for all forecasts.
+- Large catch-up reports stay in, because removing them would need a judgement of
+  our own.
+- If the default scores exactly 0, relative WIS is undefined. These are counted.
+
+## Checks on the results
+
+1. Only statements where the first coder, both blind model runs and, where they
+   coded it, the second coder gave the same main reason.
+2. The blind model's codes alone (first run).
+3. Without 19 April 2021, when other team members chose 19 replacements.
+4. Without weeks where the default had to be rebuilt (8 March and 22 November
+   2021).
+
+## Supplement
+
+- **Multilevel model** of whether a state's default was replaced: logistic, with
+  intercepts for state and week. Predictors, standardised: relative width at week
+  4; size of the jump from the last reported week to week 1; size of the change
+  from week 1 to week 4; distance of week 4 from a straight-line trend through the
+  last four weeks as then reported (log scale, on log(x + 1)); and model
+  disagreement. Only weeks when the QRA was the default and choices were made state
+  by state.
+- **Log scale:** WIS of log(x + 0.01), and log(x + 1) as a check.
+- **First-reported deaths:** all main results.
+- **All reviewed forecasts,** counting untouched ones as 1.
+- **Each model's** WIS relative to the QRA, and coverage.
+- **Earlier submissions,** June 2020 to 15 February 2021: WIS and coverage of what
+  was submitted, with no comparison to a default.
+
+## Changes to this plan
+
+None yet.
