@@ -1,7 +1,8 @@
 # Codebook: why reviewers doubted a forecast
 
 **Status: version 2, frozen** after one round of coding, and before any scoring.
-See [practice round](#practice-round) and [round one](#round-one).
+See the [practice round](#practice-round), [round one](#round-one) and
+[round two](#round-two-and-final-codes).
 
 ## Framework
 
@@ -127,3 +128,28 @@ Version 2 changes the meaning of `rigour`, records the model doubted, codes
 models pulling apart as `volatility`, tightens `level`, and reduces part C to
 marginal or not. Everything is then recoded, and the second coder codes new
 statements. All pairs of coders are in `data/coding-agreement-round1.csv`.
+
+## Round two and final codes
+
+The second coder coded 12 new statements with version 2, drawn at random across
+the first coder's reasons and marginal codes.
+
+| Part, first and second coder | Exact matches | Kappa |
+|---|---|---|
+| A. What looked unbelievable | 12 of 12 | 1.00 |
+| B. Main reason for doubt | 8 of 12 | 0.56 |
+| C. Marginal | 11 of 12 | 0.83 |
+| Model doubted | 6 of 12 | 0.27 |
+
+- **Departure from the plan.** We had planned another round for any part below
+  0.6. We stopped here, because two of the four disagreements on part B were
+  messages with two causes, ranked differently.
+- **Model doubted** is reduced to the single models named (Rt, timeseries, case
+  convolution). Several mismatches were only about whether to record the default
+  as well, and the default is doubted by definition. This gives 9 of 12.
+- **Settling.** The second coder settled 18 remaining disagreements across 14
+  statements, knowing how each coder had answered. These are in
+  `data/codes-settled.csv`. Differences already decided by a rule in version 2
+  followed that rule.
+- **Final codes** are in `data/codes.csv`. All original codes are kept.
+- `data/reviewed.csv` links each statement to the decisions it covers.

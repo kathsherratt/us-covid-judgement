@@ -1,0 +1,181 @@
+week,state,role,suggested,statement
+2021-02-22,Iowa,replaced,Rt,S01
+2021-02-22,Virginia,replaced,Rt,S02
+2021-03-01,Colorado,replaced,Rt,S03
+2021-03-01,District of Columbia,near miss,Rt,S03
+2021-03-01,Hawaii,replaced,Case convolution,S03
+2021-03-01,Iowa,near miss,median,S03
+2021-03-01,Maine,replaced,Case convolution,S03
+2021-03-01,Texas,near miss,median,S03
+2021-03-01,Utah,replaced,Case convolution,S03
+2021-03-01,Virginia,replaced,Case convolution,S03
+2021-03-01,Delaware,replaced,Case convolution,S04
+2021-03-01,Ohio,replaced,Case convolution,S05
+2021-03-01,Rhode Island,replaced,Case convolution,S05
+2021-03-01,New Hampshire,near miss,Rt,S06
+2021-03-01,Arkansas,replaced,Rt,S07
+2021-03-08,California,replaced,median,S08
+2021-03-08,Missouri,replaced,median,S08
+2021-03-08,Texas,replaced,median,S08
+2021-03-08,US,replaced,median,S09
+2021-03-08,Colorado,replaced,median,S10
+2021-03-15,Idaho,replaced,Rt,S11
+2021-03-15,Oklahoma,replaced,Timeseries,S11
+2021-03-15,Michigan,replaced,Rt,S12
+2021-03-15,Minnesota,replaced,Case convolution,S13
+2021-03-15,Virginia,replaced,Rt,S14
+2021-03-22,Michigan,replaced,median,S15
+2021-03-22,Minnesota,replaced,median,S15
+2021-03-22,New Jersey,replaced,median,S15
+2021-03-22,Virginia,replaced,mean,S15
+2021-03-29,Colorado,replaced,Rt,S16
+2021-03-29,Connecticut,replaced,Rt,S16
+2021-03-29,Delaware,replaced,Rt,S16
+2021-03-29,District of Columbia,replaced,Rt,S16
+2021-03-29,Florida,replaced,Rt,S16
+2021-03-29,Georgia,replaced,median,S16
+2021-03-29,Michigan,replaced,Rt,S16
+2021-03-29,New York,replaced,mean,S16
+2021-03-29,Pennsylvania,replaced,Rt,S16
+2021-03-29,New Jersey,replaced,median,S17
+2021-03-29,Minnesota,replaced,Rt,S18
+2021-03-29,Illinois,near miss,Rt,S19
+2021-03-29,Maryland,near miss,Rt,S19
+2021-03-29,Massachusetts,near miss,median,S19
+2021-03-29,West Virginia,near miss,Rt,S19
+2021-04-05,Illinois,replaced,Rt,S20
+2021-04-05,Indiana,replaced,Rt,S20
+2021-04-05,Maryland,replaced,Rt,S20
+2021-04-05,Massachusetts,replaced,Rt,S20
+2021-04-05,Michigan,replaced,Timeseries,S20
+2021-04-05,Minnesota,replaced,Rt,S20
+2021-04-05,New Hampshire,replaced,Rt,S20
+2021-04-05,New Jersey,replaced,Timeseries,S20
+2021-04-05,North Dakota,replaced,Timeseries,S20
+2021-04-05,Pennsylvania,replaced,Timeseries,S20
+2021-04-05,US,replaced,Timeseries,S20
+2021-04-12,California,replaced,Case convolution,S21
+2021-04-12,Arizona,near miss,Rt,S22
+2021-04-12,Florida,near miss,Rt,S22
+2021-04-12,Illinois,near miss,Rt,S22
+2021-04-12,Washington,near miss,Rt,S22
+2021-04-12,Massachusetts,replaced,median,S23
+2021-04-12,Puerto Rico,replaced,median,S23
+2021-04-12,Nevada,replaced,median,S24
+2021-04-12,New Jersey,replaced,median,S25
+2021-04-19,Alabama,replaced,mean,S26
+2021-04-19,Colorado,replaced,mean,S26
+2021-04-19,District of Columbia,replaced,mean,S26
+2021-04-19,Florida,replaced,median,S26
+2021-04-19,Georgia,replaced,mean,S26
+2021-04-19,Hawaii,replaced,mean,S26
+2021-04-19,Illinois,replaced,mean,S26
+2021-04-19,Michigan,near miss,,S26
+2021-04-19,Minnesota,replaced,mean,S26
+2021-04-19,Mississippi,replaced,median,S26
+2021-04-19,Missouri,near miss,,S26
+2021-04-19,New Jersey,replaced,mean,S26
+2021-04-19,Pennsylvania,replaced,mean,S26
+2021-04-19,Texas,replaced,mean,S26
+2021-04-19,Vermont,replaced,mean,S26
+2021-04-19,Wisconsin,replaced,mean,S26
+2021-04-19,Maryland,replaced,median,S27
+2021-04-19,Massachusetts,replaced,median,S27
+2021-04-19,New Hampshire,replaced,mean,S27
+2021-04-19,New York,replaced,median,S27
+2021-04-19,US,replaced,mean,S28
+2021-04-19,Iowa,near miss,,S29
+2021-04-19,Utah,near miss,,S29
+2021-04-26,Maryland,replaced,Rt,S30
+2021-04-26,Michigan,replaced,Rt,S31
+2021-04-26,Oklahoma,replaced,Rt,S32
+2021-04-26,Ohio,replaced,Rt,S33
+2021-04-26,US,replaced,Rt,S34
+2021-05-03,Oklahoma,replaced,Rt,S35
+2021-05-03,Maryland,near miss,median,S36
+2021-05-03,Michigan,near miss,,S37
+2021-05-03,US,near miss,,S38
+2021-05-10,Michigan,replaced,Rt,S39
+2021-05-10,Pennsylvania,replaced,Rt,S39
+2021-05-10,Texas,replaced,Rt,S39
+2021-05-10,US,replaced,Rt,S39
+2021-05-10,Arkansas,replaced,Rt,S40
+2021-05-10,Florida,replaced,Rt,S41
+2021-05-10,New Jersey,replaced,Rt,S42
+2021-05-10,Idaho,near miss,Rt,S43
+2021-05-10,Illinois,near miss,Rt,S43
+2021-05-10,Maryland,near miss,Rt,S43
+2021-05-10,Minnesota,near miss,Rt,S43
+2021-05-10,New York,near miss,Rt,S43
+2021-05-17,Alabama,replaced,Rt,S44
+2021-05-17,Illinois,replaced,Rt,S45
+2021-05-17,Maryland,near miss,Rt,S46
+2021-05-17,New Hampshire,near miss,Rt,S46
+2021-05-17,New Jersey,near miss,Rt,S46
+2021-05-17,Pennsylvania,near miss,Rt,S46
+2021-05-17,Puerto Rico,near miss,Rt,S46
+2021-05-24,Colorado,replaced,Rt,S47
+2021-05-24,Connecticut,replaced,Rt,S47
+2021-05-24,Illinois,replaced,Rt,S47
+2021-05-24,Minnesota,replaced,Rt,S47
+2021-05-24,Pennsylvania,replaced,Rt,S47
+2021-05-24,Washington,replaced,Rt,S47
+2021-05-24,Alabama,replaced,Rt,S48
+2021-05-24,Indiana,near miss,Rt,S49
+2021-05-24,Maryland,near miss,Rt,S49
+2021-05-31,Illinois,replaced,Rt,S50
+2021-05-31,Pennsylvania,replaced,Rt,S50
+2021-05-31,US,replaced,Rt,S50
+2021-05-31,Georgia,replaced,Rt,S51
+2021-05-31,Maryland,replaced,Rt,S52
+2021-06-07,Wisconsin,replaced,Rt,S53
+2021-06-07,Delaware,near miss,Rt,S54
+2021-06-07,Illinois,near miss,Rt,S54
+2021-06-07,Michigan,near miss,Rt,S54
+2021-06-07,Minnesota,near miss,Rt,S54
+2021-06-07,South Dakota,near miss,Rt,S54
+2021-06-07,US,near miss,Rt,S54
+2021-06-07,Indiana,near miss,Rt,S55
+2021-06-14,Maryland,replaced,Rt,S56
+2021-06-21,California,replaced,Rt,S57
+2021-06-21,Maryland,replaced,Rt,S57
+2021-07-05,Florida,replaced,Rt,S58
+2021-07-05,Kansas,near miss,,S59
+2021-07-05,Mississippi,near miss,,S59
+2021-07-05,South Carolina,near miss,,S59
+2021-07-12,all states,all states changed,median,S60
+2021-07-19,all states,all states changed,median,S61
+2021-07-26,all states,all states changed,median,S62
+2021-08-02,Georgia,replaced,median,S63
+2021-08-02,Massachusetts,replaced,median,S63
+2021-08-02,Michigan,replaced,median,S63
+2021-08-02,North Carolina,replaced,median,S63
+2021-08-02,Tennessee,replaced,median,S63
+2021-08-02,Wisconsin,replaced,median,S63
+2021-08-16,Texas,near miss,,S64
+2021-10-04,Ohio,replaced,Timeseries,S65
+2021-10-11,Colorado,replaced,median,S66
+2021-10-11,Idaho,near miss,,S67
+2021-10-11,Ohio,replaced,Timeseries,S68
+2021-10-18,Arkansas,replaced,median,S69
+2021-10-25,Arkansas,replaced,median,S70
+2021-10-25,Ohio,replaced,median,S71
+2021-11-08,Arkansas,replaced,median,S72
+2021-11-08,Iowa,replaced,median,S73
+2021-11-08,New Hampshire,replaced,median,S74
+2021-11-15,Arizona,replaced,median,S75
+2021-11-15,California,replaced,median,S75
+2021-11-15,Iowa,replaced,median,S75
+2021-11-15,Ohio,replaced,median,S75
+2021-11-15,Pennsylvania,replaced,median,S75
+2021-11-15,Illinois,near miss,median,S76
+2021-11-15,Indiana,near miss,median,S76
+2021-11-15,Michigan,near miss,median,S76
+2021-11-15,Nebraska,near miss,median,S76
+2021-11-15,US,near miss,median,S77
+2021-11-22,Florida,replaced,median,S78
+2021-11-22,Iowa,replaced,median,S78
+2021-11-22,Michigan,replaced,median,S78
+2021-11-22,Missouri,replaced,median,S78
+2021-12-06,Kansas,replaced,Timeseries,S79
+2021-12-27,Tennessee,replaced,Case convolution,S80

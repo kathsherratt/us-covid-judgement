@@ -1,0 +1,19 @@
+statement,week,part,first_coder,final,reason
+S02,2021-02-22,B,information,information,Faulty data set the models off
+S02,2021-02-22,model,timeseries+convolution,timeseries+convolution,Both models were affected
+S21,2021-04-12,B,volatility,information,Poor data was the cause
+S21,2021-04-12,model,none,rt,The only model said to be wrong
+S62,2021-07-26,B,rigour,volatility,The state of the epidemic was behind it
+S62,2021-07-26,model,convolution,convolution,Named as the source of the uncertainty
+S62,2021-07-26,marginal,no,no,Strong doubt; only the cut-off between states was unclear
+S77,2021-11-15,model,none,convolution,"The model out of line with the others, and it drove the default"
+S20,2021-04-05,B,volatility,volatility,The epidemic was behind how the models behaved
+S22,2021-04-12,B,volatility,volatility,Reviewers discussed cases and deaths diverging
+S28,2021-04-19,B,none,volatility,The doubt was about what was plausible at that point
+S27,2021-04-19,marginal,no,yes,First described as a small problem
+S06,2021-03-01,A,none,none,"The description was of the case data, not the forecast"
+S40,2021-05-10,A,level,level,An increase was forecast when none was expected
+S66,2021-10-11,A,none,level,The forecast started away from the latest data
+S56,2021-06-14,model,timeseries+convolution,timeseries+convolution,Both were included by implication
+S65,2021-10-04,A,none,wide,Read as uncertainty that was far too large
+S68,2021-10-11,A,none,none,Does not say in which way
