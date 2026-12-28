@@ -98,7 +98,31 @@ count <- ggplot(made, aes(week, N)) +
 stack_plots(list(flow, us, count), c(1.15, 2.8, 1.5), "figures/fig1.png", 7, 6.6,
             align_after = 1)
 
-# --- Figure 2: what prompted a swap -----------------------------------------
+# --- Figure 2: how each option tended to miss -------------------------------
+side <- c("Too high" = "#f47230", "Too low" = "#257de0")
+option_name <- c(Rt = "Rt", "Case convolution" = "Case convolution", Timeseries = "Timeseries",
+                 mean = "Mean", median = "Median", QRA = "QRA (default)")
+misses <- fread("data/supplement/options-misses.csv")[scale == "log(x + 1)" & model %in% names(option_name) &
+                                                        phase %in% c("fell", "rose")]
+count_phase <- unique(misses[, .(phase, forecasts)])
+phase_name <- setNames(sprintf("%s (%d forecasts)", c("Deaths then fell", "Deaths then rose"),
+                               count_phase[match(c("fell", "rose"), phase), forecasts]), c("fell", "rose"))
+misses <- melt(misses, id.vars = c("phase", "model"), measure.vars = c("overprediction", "underprediction"))
+misses[, `:=`(name = factor(option_name[model], rev(option_name)), phase = factor(phase_name[phase], phase_name),
+              kind = factor(fifelse(variable == "overprediction", "Too high", "Too low"), names(side)),
+              x = fifelse(variable == "overprediction", value, -value))]
+options_plot <- ggplot(misses, aes(x, name, fill = kind)) +
+  geom_col(width = 0.68) + geom_vline(xintercept = 0, colour = muted, linewidth = 0.3) +
+  geom_hline(yintercept = 3.5, colour = grid, linewidth = 0.4) +
+  scale_fill_manual(values = side, breaks = c("Too low", "Too high")) +
+  scale_x_continuous(breaks = c(-0.3, -0.15, 0, 0.15, 0.3), labels = c("0.3", "0.15", "0", "0.15", "0.3")) +
+  facet_wrap(~phase, nrow = 1) +
+  labs(x = "Average penalty for being too low (left) or too high (right)", y = NULL) +
+  theme(panel.grid.major.y = element_blank(), panel.spacing = unit(14, "pt"),
+        legend.box.spacing = unit(2, "pt"), legend.margin = margin(0, 0, 0, 0))
+ggsave("figures/fig2.png", options_plot, width = 7.2, height = 2.9, dpi = 200)
+
+# --- Figure 3: what prompted a swap -----------------------------------------
 terms <- c(modelsopposed = "Models opposed (vs agree)",
            "modelspartly disagree" = "Models partly disagree (vs agree)",
            size = "More recent deaths*", change = "Steeper forecast*",
@@ -114,25 +138,53 @@ forest <- ggplot(odds, aes(odds_ratio, name)) +
   geom_point(size = 2.8, colour = "#257de0") +
   scale_x_log10(breaks = c(0.5, 1, 2, 5, 10)) +
   labs(x = "Odds ratio for a swap, with 95% interval (above 1: more likely). *Per standard deviation", y = NULL)
-ggsave("figures/fig2.png", forest, width = 7.2, height = 3, dpi = 200)
+ggsave("figures/fig3.png", forest, width = 7.2, height = 3, dpi = 200)
 
-# --- Figure 3: spotting poor forecasts, and choosing replacements -----------
-tenths <- fread("data/supplement/spotting-tenths.csv")
-tenths[, share := swapped / forecasts]
-spotting <- ggplot(tenths, aes(tenth, share)) +
-  geom_col(width = 0.8, fill = "#257de0") +
-  geom_hline(yintercept = tenths[, sum(swapped) / sum(forecasts)], colour = muted,
+# --- Figure 4: detection and correction -------------------------------------
+tenths <- fread("data/supplement/detection-tenths.csv")
+all_tenths <- tenths[, .(swapped = sum(swapped), forecasts = sum(forecasts)), by = tenth]
+tenths <- merge(tenths[, .(tenth, kind = factor(kind, c("too high", "neither", "too low"), c("Too high", "Neither", "Too low")), swapped)],
+                all_tenths[, .(tenth, forecasts)], by = "tenth")
+detection <- ggplot(tenths, aes(tenth, swapped / forecasts)) +
+  geom_col(aes(fill = kind), width = 0.8, colour = "white", linewidth = 0.3) +
+  geom_hline(yintercept = all_tenths[, sum(swapped) / sum(forecasts)], colour = muted,
              linewidth = 0.3, linetype = "22") +
-  annotate("text", x = 5.5, y = tenths[, sum(swapped) / sum(forecasts)] + 0.006, vjust = 0,
+  annotate("text", x = 5.5, y = all_tenths[, sum(swapped) / sum(forecasts)] + 0.006, vjust = 0,
            label = "All forecasts", size = 2.8, colour = muted) +
-  geom_text(data = tenths[tenth %in% c(1, 10)], aes(label = sprintf("%d of %d", swapped, forecasts)),
+  geom_text(data = all_tenths[tenth %in% c(1, 10)], aes(label = sprintf("%d of %d", swapped, forecasts)),
             vjust = -0.5, size = 2.9, colour = ink) +
+  scale_fill_manual(values = c(side, Neither = "#8c8c8c"), breaks = c("Too low", "Too high", "Neither")) +
   scale_x_continuous(breaks = c(1, 10), labels = c("Best tenth", "Worst tenth")) +
   scale_y_continuous(labels = scales::percent, limits = c(0, 0.31), expand = expansion(add = 0)) +
-  labs(title = "a. Spotting: share of defaults swapped, by how they scored against the Hub ensemble",
+  labs(title = "a. Detection: share of defaults swapped, from best to worst against the Hub ensemble",
        x = NULL, y = NULL) + theme(panel.grid.major.x = element_blank())
 
-picks <- read("data/supplement/choosing-swaps.csv")[alternative != "median"]
+# Each swap: where the default was, and where its replacement ended up
+moved <- read("data/supplement/correction-each.csv")[phase != "flat"]
+edge <- 16
+clamp <- function(miss) pmin(pmax(exp(miss), 1 / edge), edge)
+moved[, `:=`(from = clamp(miss_default), to = clamp(miss_chosen),
+             ended = factor(fifelse(miss_chosen > 0, "Too high", "Too low"), names(side)))]
+moved[order(miss_default), place := seq_len(.N), by = phase]
+count_moved <- moved[, .N, by = phase]
+moved_name <- setNames(sprintf("%s (%d swaps)", c("Deaths then fell", "Deaths then rose"),
+                               count_moved[match(c("fell", "rose"), phase), N]), c("fell", "rose"))
+moved[, phase := factor(moved_name[phase], moved_name)]
+correction <- ggplot(moved, aes(y = place)) +
+  geom_vline(xintercept = 1, colour = muted, linewidth = 0.4) +
+  geom_segment(aes(x = from, xend = to, yend = place), colour = "#bdbdbd", linewidth = 0.4) +
+  geom_point(aes(from), shape = 21, fill = "white", colour = "#8c8c8c", size = 1.3, stroke = 0.5) +
+  geom_point(aes(to, colour = ended), size = 1.7) +
+  scale_colour_manual(values = side, guide = "none") +
+  scale_x_log10(breaks = c(1 / 16, 1 / 4, 1, 4, 16), labels = c("1/16", "1/4", "Right", "4x", "16x"),
+                limits = c(1 / edge, edge)) +
+  scale_y_continuous(breaks = NULL) + facet_wrap(~phase, nrow = 1, scales = "free_y") +
+  labs(title = "b. Correction: from the default (open circle) to our replacement (filled)",
+       x = "Forecast, relative to reported deaths", y = NULL) + theme(panel.spacing = unit(14, "pt"))
+stack_plots(list(detection, correction), c(2.5, 3.7), "figures/fig4.png", 7.2, 6.4)
+
+# --- Supplement: our replacement against our median -------------------------
+picks <- read("data/supplement/correction-swaps.csv")[alternative != "median"]
 picks[, ratio := chosen / median]
 n_pick <- picks[, .(text = sprintf("%d of %d", sum(ratio < 1), .N), n = .N), by = alternative]
 in_order <- n_pick[order(n), alternative]
@@ -140,7 +192,7 @@ picks[, alternative := factor(alternative, in_order)]
 n_pick[, alternative := factor(alternative, in_order)]
 name_pick <- c(Rt = "Rt", mean = "Mean of the three", "Case convolution" = "Case convolution",
                Timeseries = "Timeseries")
-choosing <- ggplot(picks, aes(ratio, alternative)) +
+against_median <- ggplot(picks, aes(ratio, alternative)) +
   geom_vline(xintercept = 1, colour = muted, linewidth = 0.3) +
   geom_point(size = 2, alpha = 0.6, colour = "#257de0",
              position = position_jitter(height = 0.18, width = 0, seed = 1)) +
@@ -149,10 +201,9 @@ choosing <- ggplot(picks, aes(ratio, alternative)) +
   scale_x_log10(breaks = c(0.1, 0.25, 0.5, 1, 2, 4), labels = c("0.1", "0.25", "0.5", "1", "2", "4"),
                 limits = c(min(picks$ratio) * 0.95, 16)) +
   scale_y_discrete(labels = name_pick, expand = expansion(add = c(0.5, 0.95))) +
-  labs(title = "b. Choosing: score of the forecast we chose, relative to our median",
-       x = "Relative WIS (below 1: our choice was better)", y = NULL) +
+  labs(x = "WIS relative to our median (below 1: our replacement was better)", y = NULL) +
   theme(panel.grid.major.y = element_blank())
-stack_plots(list(spotting, choosing), c(2.5, 2.9), "figures/fig3.png", 7.2, 5.4)
+ggsave("figures/figS8.png", against_median, width = 7.2, height = 2.7, dpi = 200)
 
 # --- Supplement: how the QRA and people weighted the three models -----------
 weights <- fread("data/supplement/weights-weekly.csv")

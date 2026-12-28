@@ -1,0 +1,21 @@
+kind,set,forecasts,swapped
+neither,all,20,1
+too high,all,903,78
+too low,all,983,31
+neither,worst tenth,2,1
+too high,worst tenth,149,45
+too low,worst tenth,40,5
+too high,missed by more than half,294,42
+too low,missed by more than half,345,11
+neither,deaths fell,1,0
+too high,deaths fell,563,43
+too low,deaths fell,341,22
+neither,deaths flat,19,1
+too high,deaths flat,98,6
+too low,deaths flat,118,2
+too high,deaths rose,242,29
+too low,deaths rose,524,7
+too high,"deaths rose, before 7 June 2021",95,23
+too high,"deaths rose, from 7 June 2021",147,6
+too low,"deaths rose, before 7 June 2021",65,1
+too low,"deaths rose, from 7 June 2021",459,6

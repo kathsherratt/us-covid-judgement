@@ -1,5 +1,5 @@
 ---
-title: "Supplement: when did we overrule our model, and did it help?"
+title: "Supplement: review or selection?"
 output:
   html_document:
     self_contained: true
@@ -101,12 +101,12 @@ Except for Fig S2 and S13, these are exploratory. We designed them after seeing 
 
 ![**Fig S2.** Whether each swap helped, and whether near misses would have. Values below 0.01 are drawn at 0.01.](../figures/figS2.png)
 
-**Spotting.** Were the defaults we swapped worse than the ones we kept? Each default's WIS is divided by the
+**Detection.** Were the defaults we swapped worse than the ones we kept? Each default's WIS is divided by the
 Hub ensemble's. *Swapped was worse* is the chance that a swapped default scored worse than one we kept,
 picked at random from any week or from the same week.
 
 ```{r}
-x <- sup("spotting")
+x <- sup("detection")
 x <- merge(x[swapped == FALSE, .(check, forecasts, median, typical, worse_than_baseline)], x[swapped == TRUE], by = "check", suffixes = c("_kept", ""), sort = FALSE)
 p0 <- function(v) sprintf("%.0f%%", 100 * v)
 table_of(x[, .(check, sprintf("%d of %s", forecasts, format(forecasts + forecasts_kept, big.mark = ",", trim = TRUE)), median, median_kept, p0(worse_than_baseline), p0(worse_than_baseline_kept), p0(overall), p0(same_week), sprintf("%d of %d", weeks_worse, weeks))],
@@ -127,15 +127,15 @@ table_of(x[, .(check, rule, flags, mean_wis, vs_baseline, vs_ensemble, p0(beat_b
 table_of(sup("always-median")[, .(set, strategy, n, geometric_mean, middle, better, worse)], "**S13.** Submitting the median everywhere, or what we chose, relative to the default. Untouched forecasts count as 1.", c("Set", "Submitting", "Forecasts", "Typical", "Median", "Better", "Worse"))
 ```
 
-**Choosing.** What each of our models would have done for the forecasts we swapped away from the QRA. *One at
+**Correction.** What each of our models would have done for the forecasts we swapped away from the QRA. *One at
 random* is the average over the models we could have picked. Case convolution was missing for four.
 
 ```{r}
 who <- c(chosen = "What we chose", mean = "Mean", median = "Median", "one at random" = "One at random")
-x <- sup("choosing")[order(typical)]
+x <- sup("correction-options")[order(typical)]
 x[option %in% names(who), option := who[option]]
 table_of(x[, .(option, swaps, p0(better), fifelse(is.na(median), "", sprintf("%.2f", median)), typical)], "**S14.** WIS relative to the QRA for every option.", c("Option", "Swaps", "Better than the QRA", "Median", "Typical"))
-table_of(sup("choosing-checks"), "**S15.** Our choice against our median, where we chose something else. Counts by message treat states covered by one message, or without a message in the same week, as one choice.", c("Check", "Swaps", "Our choice better", "Median better", "Our choice, vs median", "Messages", "Median better, by message"))
+table_of(sup("correction-checks"), "**S15.** Our choice against our median, where we chose something else. Counts by message treat states covered by one message, or without a message in the same week, as one choice.", c("Check", "Swaps", "Our choice better", "Median better", "Our choice, vs median", "Messages", "Median better, by message"))
 x <- sup("swaps-from-median")
 table_of(x[, .(as.character(week), state, alternative, median, chosen, `Hub ensemble`, fifelse(models_missing > 0, "Yes", ""))], "**S16.** Swaps when the median was the default: one week in March 2021 when the QRA failed, and from late November 2021. WIS of each forecast.", c("Week", "State", "Swapped to", "Median (default)", "What we chose", "Hub ensemble", "Case convolution missing"))
 ```
@@ -325,3 +325,64 @@ table_of(x[, .(scale, B, c(alternative = "Swap", blend = "Blend")[model], swaps,
 x <- sup("separate")[order(match(models, c("all", "agree", "partly disagree", "opposed")))]
 table_of(x[, .(models, model, forecasts, mean_wis, vs_baseline, cover50, cover95)], "**S37.** Averaging the models' intervals (QRA), or keeping three separate possibilities.", c("Our models", "Forecast", "Forecasts", "Mean WIS", "Typical, vs baseline", "50% coverage", "95% coverage"))
 ```
+
+# 9. The options, and which mistakes we caught
+
+These analyses are exploratory. We designed them after seeing scores. A forecast is *too high* or *too low* by the
+distance from its median to reported deaths, as the log of (forecast + 1) / (deaths + 1), averaged over
+four weeks. *Fell* and *rose* mean that deaths changed by more than 10% between the latest week and four weeks later.
+
+**How each option missed.** Forecasts where all three models ran, in weeks when the QRA was the default. The table on
+the natural scale leaves out forecasts where any option had a WIS over 1,000.
+
+```{r}
+o <- sup("options-misses")
+opt <- c("Rt", "Case convolution", "Timeseries", "mean", "median", "QRA", "submitted")
+ph <- c("all", "fell", "flat", "rose")
+o <- o[order(match(phase, ph), match(model, opt))]
+o[, model := fcase(model == "QRA", "QRA (default)", model %in% c("mean", "median"), paste("Our", model), model == "submitted", "Our submission", default = model)]
+miss_table <- function(s, caption) table_of(o[scale == s, .(phase = c(all = "All", fell = "Fell", flat = "Flat", rose = "Rose")[phase], model, format(forecasts, big.mark = ","), p0(too_high), wis, underprediction, overprediction, dispersion, p0(cover50), p0(cover95))],
+  caption, c("Deaths then", "Forecast", "Forecasts", "Too high", "Mean WIS", "Too low (underprediction)", "Too high (overprediction)", "Width (dispersion)", "50% coverage", "95% coverage"))
+miss_table("log(x + 1)", "**S38.** How each option missed, on the log scale, as in Fig 2.")
+miss_table("natural", "**S39.** How each option missed, on the natural scale.")
+x <- sup("options-misses-period")
+x <- x[model %in% c("Rt", "QRA", "median") & phase != "flat"][order(period, phase, match(model, opt))]
+table_of(x[, .(period, c(fell = "Fell", rose = "Rose")[phase], c(Rt = "Rt", QRA = "QRA (default)", median = "Our median")[model], forecasts, p0(too_high), underprediction, overprediction)],
+  "**S40.** The same, before and after Rt gained an error (section 7). Rt was too low when deaths rose in both periods.", c("Period", "Deaths then", "Forecast", "Forecasts", "Too high", "Too low (underprediction)", "Too high (overprediction)"))
+```
+
+**Detection.** Whether we swapped defaults that were too high or too low. A few were neither, because their
+errors over the four weeks were zero or cancelled out.
+
+```{r}
+x <- dcast(sup("detection-kind"), factor(set, unique(set)) ~ kind, value.var = c("forecasts", "swapped"))
+x[, set := sub("^all$", "All", sub("^worst", "Worst", sub("^missed.*", "Forecast over 1.5 times deaths, or the reverse", sub("^deaths", "Deaths", as.character(set)))))]
+share_of <- function(a, b) sprintf("%d of %d (%.0f%%)", a, b, 100 * a / b)
+table_of(x[, .(set, share_of(`swapped_too high`, `forecasts_too high`), share_of(`swapped_too low`, `forecasts_too low`))],
+  "**S41.** Defaults swapped, by whether they were too high or too low.", c("Forecasts", "Too high: swapped", "Too low: swapped"))
+```
+
+**Correction.** Where our replacements ended up. *Right way* means the replacement moved towards reported deaths,
+*crossed over* that it went from too high to too low or the reverse, and *closer* that its median ended nearer to
+reported deaths.
+
+```{r}
+x <- sup("correction-direction")
+x[, phase := sub("^swapped", "Swapped", sub("^moved", "Moved", sub("^before", "Before", sub("^from", "From", fcase(phase == "all", "All", phase %in% c("fell", "flat", "rose"), paste("Deaths", phase), default = phase)))))]
+table_of(x[, .(phase, swaps, default_too_high, chosen_too_high, right_way, overshot, closer, better, better_log, median_better, median_better_log)],
+  "**S42.** What each swap did.", c("Swaps", "Number", "Default too high", "Replacement too high", "Right way", "Crossed over", "Closer", "Better WIS", "Better WIS, log scale", "Median better than default", "Same, log scale"))
+x <- sup("correction-parts")[what %in% c("default", "chosen", "median") & set == "without failures" & phase != "flat"]
+x <- x[order(scale != "natural", match(phase, ph), match(what, c("default", "chosen", "median")))]
+table_of(x[, .(scale, c(all = "All", fell = "Fell", rose = "Rose")[phase], c(default = "Default", chosen = "Our replacement", median = "Our median")[what], swaps, wis, underprediction, overprediction, dispersion)],
+  "**S43.** Parts of WIS for swapped forecasts, leaving out defaults with a WIS over 1,000.", c("Scale", "Deaths then", "Forecast", "Swaps", "Mean WIS", "Too low (underprediction)", "Too high (overprediction)", "Width (dispersion)"))
+ce <- sup("correction-ceiling"); dm <- sup("doubted-model")
+```
+
+![**Fig S8.** Score of our replacement relative to our median, where we selected something else. Points left of the line were better.](../figures/figS8.png)
+
+- **With hindsight.** In `r ce$swaps - ce$some_option_better` of `r ce$swaps` swaps, none of our other forecasts would have beaten the
+  default. We picked the best of them in `r ce$chose_best`. The best option in each case would have had a typical WIS of
+  `r sprintf("%.2f", ce$typical_best)` relative to the default, against `r sprintf("%.2f", ce$typical_chosen)` for ours.
+- **The model we doubted most.** We doubted case convolution in `r dm$swaps` swaps, from `r dm$messages` messages
+  over `r dm$weeks` weeks. It would have beaten our replacement in `r dm$beat_chosen` of the `r dm$available` where it had run.
+  Our replacement beat the default in `r dm$chosen_beat_default` of the `r dm$swaps`.

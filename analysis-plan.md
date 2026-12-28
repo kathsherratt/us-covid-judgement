@@ -175,7 +175,7 @@ It added, all after seeing scores (`R/05-confidence.R`):
 
 The fifth draft asks when we overruled the default and whether it helped. The fourth draft's additions
 moved to the supplement, and the model of what prompted a swap moved back to the paper. It added, all
-after seeing scores (`R/05-spotting.R`):
+after seeing scores (`R/05-detection-correction.R`, then called `R/05-spotting.R`):
 
 - Whether the defaults we swapped scored worse than the ones we kept, relative to the Hub ensemble
   (*spotting*).
@@ -188,6 +188,18 @@ after seeing scores (`R/05-spotting.R`):
   11 swaps where case convolution was missing. Five of these had defaults with a WIS over 1,000 after the QRA
   stopped, including Florida on 28 February 2022, where the swap doubled the error. The paper now gives our
   overall performance over all state forecasts, which is slightly worse than on the smaller set.
+
+The sixth draft uses three steps from human factors: detecting a problem, explaining it and correcting it. They
+replace *spotting* and *choosing*. It added, all after seeing scores (`R/05-options.R`):
+
+- How each option tended to miss: too high or too low, by whether deaths then rose or fell by more than 10%.
+- Whether the defaults we swapped were too high or too low.
+- Whether replacements moved the right way, crossed to the other side, and ended closer to reported deaths.
+- With hindsight, how often any option would have beaten the default.
+- How the model we doubted most scored against our replacements.
+- We also looked at whether replacements were closer than the default to a continuation of the last four weeks'
+  trend. They were in 93 of 110 swaps, but so was our median, so this says nothing about how we chose. It is not in
+  the paper.
 
 ## An earlier plan
 

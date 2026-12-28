@@ -1,0 +1,26 @@
+tenth,kind,forecasts,swapped
+1,neither,14,0
+1,too high,71,7
+1,too low,105,7
+2,too high,78,3
+2,too low,113,4
+3,too high,73,2
+3,too low,117,2
+4,too high,69,1
+4,too low,122,2
+5,neither,1,0
+5,too high,76,5
+5,too low,114,1
+6,neither,2,0
+6,too high,68,0
+6,too low,120,2
+7,too high,94,3
+7,too low,97,3
+8,too high,104,2
+8,too low,86,3
+9,neither,1,0
+9,too high,121,10
+9,too low,69,2
+10,neither,2,1
+10,too high,149,45
+10,too low,40,5

@@ -1,4 +1,4 @@
-# Spotting and choosing: did reviewers swap the right forecasts, and did they pick
+# Detection and correction: did reviewers swap the right forecasts, and did they pick
 # good replacements? Exploratory, designed after seeing scores. See analysis-plan.md.
 # Writes to data/supplement/.
 
@@ -51,9 +51,9 @@ qra_weeks <- lapply(all_weeks, function(x) merge(x[default == "QRA"], seen, by =
 main <- qra_weeks[[1]]
 stopifnot(nrow(main) == all_weeks[[1]][default == "QRA", .N], main[, sum(swapped)] == 110)
 
-# --- Spotting: were swapped defaults worse than the ones kept? ---------------
+# --- Detection: were swapped defaults worse than the ones kept? ---------------
 # Relative to the Hub ensemble, which allows for how hard each state and week was
-spotting <- function(x, label) x[, .(check = label, forecasts = .N,
+detection <- function(x, label) x[, .(check = label, forecasts = .N,
   median = median(default_wis / `Hub ensemble`), typical = gm(default_wis / `Hub ensemble`),
   worse_than_baseline = mean(default_wis > `Hub baseline`)), keyby = swapped]
 # Chance that a swapped default was worse than one kept, overall and in the same week
@@ -69,14 +69,14 @@ chance <- function(x) {
 sets <- c(setNames(qra_weeks, names(checks)),
           list("Without defaults with a WIS over 1,000" = main[default_wis <= 1000],
                "All weeks, whichever default" = all_weeks[[1]]))
-save(rbindlist(Map(function(x, n) cbind(spotting(x, n), as.data.table(chance(x))), sets, names(sets))),
-     "spotting")
+save(rbindlist(Map(function(x, n) cbind(detection(x, n), as.data.table(chance(x))), sets, names(sets))),
+     "detection")
 main[, tenth := ceiling(10 * frank(default_wis / `Hub ensemble`) / .N)]
-save(main[, .(forecasts = .N, swapped = sum(swapped)), keyby = tenth], "spotting-tenths")
+save(main[, .(week, location, tenth, baseline = signif(`Hub baseline`, 7))], "detection-each")
 
-# --- Choosing: was our choice better than the median? ------------------------
+# --- Correction: was our choice better than the median? ------------------------
 # Swaps away from the QRA to something other than the median
-choosing <- function(x, label) {
+correction <- function(x, label) {
   y <- x[swapped & alternative != "median"]
   y[, message := fifelse(is.na(statement) | statement == "", paste("week", week), statement)]
   by_message <- y[, .(r = gm(chosen / median)), by = message]
@@ -84,14 +84,14 @@ choosing <- function(x, label) {
              median_better = y[, sum(chosen > median)], chosen_vs_median = y[, gm(chosen / median)],
              messages = nrow(by_message), messages_median_better = by_message[, sum(r > 1)])
 }
-save(rbind(rbindlist(Map(choosing, qra_weeks, names(checks))),
-           choosing(main[default_wis <= 1000], "Without defaults with a WIS over 1,000"),
-           choosing(main[week < as.IDate("2021-06-07")], "Before the error in Rt, 7 June 2021"),
-           choosing(main[week != as.IDate("2021-04-19")], "Without 19 April 2021")), "choosing-checks")
-save(main[swapped == TRUE, .(week, location, alternative, default_wis, chosen, median)], "choosing-swaps")
+save(rbind(rbindlist(Map(correction, qra_weeks, names(checks))),
+           correction(main[default_wis <= 1000], "Without defaults with a WIS over 1,000"),
+           correction(main[week < as.IDate("2021-06-07")], "Before the error in Rt, 7 June 2021"),
+           correction(main[week != as.IDate("2021-04-19")], "Without 19 April 2021")), "correction-checks")
+save(main[swapped == TRUE, .(week, location, alternative, default_wis, chosen, median)], "correction-swaps")
 save(main[swapped & alternative != "median",
           .(swaps = .N, better = sum(chosen < median), typical = gm(chosen / median)),
-          keyby = alternative], "choosing-models")
+          keyby = alternative], "correction-models")
 
 # Every option for the same swaps, relative to the QRA
 long <- melt(main[swapped == TRUE], id.vars = c(id, "default_wis"),
@@ -101,7 +101,7 @@ at_random <- long[option != "chosen", .(better = mean(ratio < 1), typical = gm(r
 save(rbind(long[, .(swaps = .N, better = mean(ratio < 1), median = median(ratio), typical = gm(ratio)),
                 by = option],
            at_random[, .(option = "one at random", swaps = .N, better = mean(better), median = NA,
-                         typical = gm(typical))]), "choosing")
+                         typical = gm(typical))]), "correction-options")
 
 # --- Rules: keep the QRA unless flagged, then use our median ----------------
 rank_flag <- function(v, n) if (!is.null(v)) frank(-v, ties.method = "first") <= n

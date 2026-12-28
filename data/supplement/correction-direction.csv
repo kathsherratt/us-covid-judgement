@@ -1,0 +1,14 @@
+phase,swaps,default_too_high,chosen_too_high,moved_down,right_way,overshot,closer,better,better_log,median_too_high,median_better,median_better_log
+all,110,78,61,77,87,55,53,65,51,71,68,63
+fell,65,43,48,35,51,31,33,34,31,51,35,33
+flat,9,6,5,8,7,3,5,7,6,6,7,6
+rose,36,29,8,34,29,21,15,24,14,14,26,24
+swapped to Case convolution,7,5,4,6,6,3,5,7,5,6,4,2
+swapped to Rt,47,29,23,28,36,30,13,21,11,32,26,23
+swapped to Timeseries,6,6,1,6,6,5,4,5,3,1,5,5
+swapped to mean,15,13,10,11,11,5,8,8,8,9,9,9
+swapped to median,35,25,23,26,28,12,23,24,24,23,24,24
+before 7 June 2021,86,63,51,58,69,44,38,47,35,60,50,46
+from 7 June 2021,24,15,10,19,18,11,15,18,16,11,18,17
+moved down,77,66,30,77,66,36,46,59,44,42,61,55
+moved up,33,12,31,0,21,19,7,6,7,29,7,8
