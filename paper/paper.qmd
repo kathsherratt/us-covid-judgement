@@ -56,6 +56,10 @@ florida <- function(h) format(fc[location == "12" & week == as.IDate("2022-02-28
 big <- main[wis_default > 1000]; rest <- main[wis_default <= 1000]
 K <- function(s, k) kd[set == s & kind == k, sprintf("%d of %d", swapped, forecasts)]
 D <- function(v, p = "all") di[phase == p][[v]]
+sa <- sup("said"); W <- function(k, v) sa[swapped == TRUE & said == k][[v]]
+off_by <- function(x) sprintf("%.0f%% too %s", 100 * abs(x - 1), ifelse(x > 1, "high", "low"))
+stopifnot(!sup("said-missed-rise")$said %in% "too low")
+top_high <- main[statement %in% fread("data/codes-direction.csv")[first == "too high", statement], .N, by = statement][, max(N)]
 K2 <- function(s, k) kd[set == s & kind == k, forecasts]
 stopifnot(nrow(failed) == 5, failed[state == "Florida", chosen > median])
 ```
@@ -71,9 +75,11 @@ notes mark gaps.*
   forecast for a state, or swap it for one from another of our models. We swapped
   `r nrow(main)` of `r format(sp[check %like% "whichever", sum(forecasts)], big.mark = ",")`.
 - **Review worked better than selection.** We were better than chance at noticing a poor forecast, though we
-  missed most of them. But the median of our models would have done as well as the replacements we selected.
-- **We mostly caught one kind of mistake.** We swapped forecasts that were too high far more often than
-  those that were too low, and almost never caught one that missed a rise.
+  missed most of them. When we said a forecast was too high, or too low, it usually was.
+- **But we over-corrected.** Our replacements often missed on the other side. The median of our models would have
+  done as well, with no judgement.
+- **We didn't guard against missing a rise.** When deaths went on to rise, we almost never caught a forecast that was
+  too low.
 - **We often gave no reason.** For `r main[B == "none", .N]` swaps we never wrote down why.
 - ◆ All of this depends on the models we had to choose from. We suggest teams learn how each of their
   options tends to miss, and record what they doubted and why.
@@ -94,7 +100,8 @@ notes mark gaps.*
   of them (Ben-Nun et al. 2019).
 - Those studies start with a free choice, so they can't separate noticing a poor forecast from picking a good
   one. We started from a default, so we can. [Systematic search needed before claiming a gap.]
-- We ask when we stepped in (detection), why (explanation), and whether our replacements helped (correction).
+- We ask what we thought was wrong and whether we were right (detection), why we doubted the forecast (explanation),
+  and whether our replacements helped (correction).
 
 ## Methods
 
@@ -125,14 +132,14 @@ notes mark gaps.*
 
 ### Detection, explanation and correction
 
-- **Detection.** We rebuilt the default and the choice for every state and week. A multilevel
-  logistic model describes what made a swap more likely, with varying intercepts for week and state. We then ask
-  whether the defaults we swapped were worse than those we kept, relative to the Hub's ensemble of many teams.
-  This allows for some states and weeks being harder to forecast.
-- **Explanation.** We coded the reasons in the team's messages, using guidance for UK intelligence analysts
-  (PHIA 2025). It separates how *likely* something is from how *confident* the analyst is in that judgement.
-  Confidence can be low because of the information, the rigour of the analysis, or a complex and
-  volatile situation.
+- **Detection.** We rebuilt the default and the choice for every state and week. A multilevel logistic model
+  describes what made a swap more likely, with varying intercepts for week and state. We then ask whether the defaults we
+  swapped were worse than those we kept, relative to the Hub's ensemble of many teams, as some forecasts are harder.
+- We coded the team's messages for *what looked wrong*, such as the level of the forecast or its width. After
+  seeing the scores, one coder split level into too high and too low. [KS to second-code.]
+- **Explanation.** We also coded *why* the forecast was doubted, using guidance for UK intelligence analysts (PHIA
+  2025). It separates how likely something is from how confident the analyst is in that judgement. Confidence can be
+  low because of the information, the rigour of the analysis, or a complex and volatile situation.
 - **Correction.** We compare each replacement with the default, and with the median of our models, which needs no
   judgement.
 - Scores are the weighted interval score (WIS; Bracher et al. 2021), averaged over four weeks. Lower
@@ -164,9 +171,9 @@ notes mark gaps.*
 
 ![**Fig 2.** How far each option was too low or too high, by whether deaths fell or rose by more than 10% over the next four weeks. These are the under- and overprediction parts of WIS, on the log scale. Forecasts where all three models ran. Reviewers could not know which panel they were in.](../figures/fig2.png)
 
-### Detection: when did we step in?
+### Detection: what did we think was wrong, and were we right?
 
-- **When our models disagreed.** The odds of a swap were `r odds("modelsopposed")` times higher when
+- **We stepped in when our models disagreed.** The odds of a swap were `r odds("modelsopposed")` times higher when
   one model rose and another fell than when all agreed (Fig 3). Steep forecasts, and states with more deaths,
   were also swapped more.
 
@@ -174,13 +181,30 @@ notes mark gaps.*
 
 - **We were better than chance at finding poor forecasts.** Of `r S(TRUE, "forecasts")` defaults we
   swapped, `r worst$swapped` were among the worst tenth (Fig 4a), where chance
-  would give `r round(S(TRUE, "forecasts") / 10)`. But we left the other `r worst$forecasts - worst$swapped`
-  of the worst tenth alone.
-- **We mostly caught forecasts that were too high.** We swapped `r K("all", "too high")` that were too high,
-  and `r K("all", "too low")` that were too low. In the worst tenth, we swapped `r K("worst tenth", "too high")`
-  and `r K("worst tenth", "too low")`. Larger misses show the same pattern (Table S41).
-- **We rarely caught a forecast that missed a rise.** When deaths went on to rise, `r kd[set == "deaths rose" & kind == "too low", forecasts]`
-  defaults were too low. We swapped `r kd[set == "deaths rose" & kind == "too low", swapped]` of them.
+  would give `r round(S(TRUE, "forecasts") / 10)`. But we left the other `r worst$forecasts - worst$swapped` alone.
+- **When we said which way a default was wrong, we were usually right** (Table 2). Those we called too high were too
+  high in `r W("too high", "default_too_high")` of `r W("too high", "changes")` swaps. Those we called too low were too
+  low in `r W("too low", "default_too_low")` of `r W("too low", "changes")`. There are few messages behind this, and one covers
+  `r top_high` of the swaps we called too high.
+
+```{r said}
+k <- c("too high", "too low", "too wide", "no direction", "not said")
+x <- sa[swapped == TRUE][match(k, said)]
+knitr::kable(data.table(
+  c("**Too high**", "**Too low**", "**Too wide**", "**Far from the data**, no direction given", "**Not said**"),
+  sprintf("%d (%d)", x$changes, x$messages),
+  c(sprintf("Lowered %d", x$lowered[1]), sprintf("Raised %d", x$raised[2]), sprintf("Narrowed %d", x$narrowed[3]),
+    sprintf("Raised %d", x$raised[4]), sprintf("Lowered %d, raised %d", x$lowered[5], x$raised[5])),
+  off_by(x$default_typical), off_by(x$new_typical), sprintf("%d of %d", x$better, x$changes)),
+  col.names = c("What looked wrong", "Swaps (messages)", "What we did", "Typical default", "Typical replacement", "Replacement scored better"),
+  align = "lrlrrr", caption = "**Table 2.** What we said was wrong with a default, what we did about it, and what happened. Typical is the median, relative to reported deaths.")
+```
+
+- **But we worried about low forecasts at the wrong time.** After all `r W("too low", "changes")` swaps we made because a
+  default looked too low, deaths fell. When deaths went on to rise, `r kd[set == "deaths rose" & kind == "too low", forecasts]`
+  defaults were too low. We swapped `r kd[set == "deaths rose" & kind == "too low", swapped]`, and no message said they looked too low.
+- **Overall we mostly caught forecasts that were too high:** `r K("all", "too high")`, against `r K("all", "too low")` that
+  were too low (Fig 4a, Table S41).
 
 ### Explanation: what reasons did we give?
 
@@ -193,10 +217,10 @@ knitr::kable(data.table(
   sapply(k, function(s) main[B == s, .N]),
   sapply(k, function(s) main[B == s & statement != "", uniqueN(statement)])),
   col.names = c("Reason for low confidence", "What we doubted", "Swaps", "Messages"),
-  align = "llrr", caption = sprintf("**Table 2.** The main reason we gave for each of our %d swaps in the whole year, sorted by PHIA's three reasons for low confidence. One message could cover several states.", nrow(main)))
+  align = "llrr", caption = sprintf("**Table 3.** The main reason we gave for each of our %d swaps in the whole year, sorted by PHIA's three reasons for low confidence. One message could cover several states.", nrow(main)))
 ```
 
-- **All three of PHIA's reasons came up, but often we gave none** (Table 2). We had not used the framework at the
+- **All three of PHIA's reasons came up, but often we gave none** (Table 3). We had not used the framework at the
   time. In the final check, two coders agreed on the reason for `r agreed$matches` of `r agreed$statements` messages.
 - **The model we blamed most was often better than what we picked.** We doubted case convolution in
   `r dm$swaps` swaps. It would have beaten our replacement in `r dm$beat_chosen` of the `r dm$available` where it
@@ -210,20 +234,20 @@ knitr::kable(data.table(
   `r D("swaps")` swaps, and the median would have done so in `r D("median_better")`. In `r C("swaps")` swaps we
   selected something else, and the median was better in `r C("median_better")` (Fig S8). Rt was our usual choice,
   and beat the median `r Mo("Rt")` times.
-- **We moved the right way, but often too far.** We moved `r D("right_way")` of `r D("swaps")` forecasts in
-  the right direction, but `r D("overshot")` crossed to the other side.
+- **We moved the right way, but too far.** We moved `r D("right_way")` of `r D("swaps")` forecasts in the right
+  direction, but `r D("overshot")` crossed to the other side. Where we had named a mistake, the
+  typical forecast went from one side to the other (Table 2).
 - **Lowering a forecast usually helped. Raising one rarely did.** Scores improved for
   `r D("better", "moved down")` of the `r D("swaps", "moved down")` we lowered, and `r D("better", "moved up")`
   of the `r D("swaps", "moved up")` we raised.
-- **When deaths went on to rise, we swapped too high for too low** (Fig 4b). Of these `r D("swaps", "rose")` defaults,
-  `r D("default_too_high", "rose")` were too high. Of our replacements,
-  `r D("swaps", "rose") - D("chosen_too_high", "rose")` were too low. Whether this helped depends on the scale:
-  `r D("better", "rose")` scored better on the natural scale, but `r D("better_log", "rose")` on the log scale.
+- **When deaths went on to rise, we swapped too high for too low** (Fig 4b). `r D("default_too_high", "rose")` of these
+  `r D("swaps", "rose")` defaults were too high, and `r D("swaps", "rose") - D("chosen_too_high", "rose")` replacements
+  were too low. This helped `r D("better", "rose")` times on the natural scale, but `r D("better_log", "rose")` on the log scale.
 
 ![**Fig 4.** Detection and correction. **a.** Colours show whether the swapped default was too low or too high. **b.** Each line is one swap, with colours showing where the replacement ended up. The nine swaps where deaths changed by less than 10% are left out. Values beyond 16 times too high or low are drawn at the edge.](../figures/fig4.png)
 
 - **So most of the benefit came from review.** Keeping our flags but always replacing with the median would
-  have scored the same as what we submitted (Table 3). The median everywhere, or simple flags based on
+  have scored the same as what we submitted (Table 4). The median everywhere, or simple flags based on
   the forecast, would have been slightly worse.
 
 ```{r rules}
@@ -234,11 +258,11 @@ t2 <- ru[check == nat_check][match(rows, rule)]
 knitr::kable(data.table(name, n2(t2$vs_baseline), big_n(t2$mean_wis), pc(t2$beat_baseline),
   ifelse(t2$flagged %in% c(0, t2$forecasts[1]), "", sprintf("%d of %d", t2$worst_flagged, t2$flagged))),
   col.names = c("", "Typical WIS, vs baseline", "Mean WIS", "Beat baseline", "Flags in the worst tenth"),
-  align = "lrrrr", caption = sprintf("**Table 3.** What we did, against simple rules, over %s state forecasts.", format(t2$forecasts[1], big.mark = ",")))
+  align = "lrrrr", caption = sprintf("**Table 4.** What we did, against simple rules, over %s state forecasts.", format(t2$forecasts[1], big.mark = ",")))
 ```
 
-- **Much of the gain came from a few failures.** `r nrow(big)` of all `r nrow(main)` defaults we swapped had a
-  mean WIS over 1,000. On the log scale, where these count for less, review made almost no difference
+- **Much of the gain came from a few failures.** On the log scale, where extreme forecasts count for less, review made
+  almost no difference
   (`r n2(R(submitted, k = "Log scale"))` against `r n2(R(none, k = "Log scale"))` without it).
 - **The median could fail too.** Once it was the default, it broke in `r nrow(failed)` forecasts where case
   convolution was missing. We caught them all, and improved `r failed[, sum(chosen < median)]`. For Florida
@@ -249,24 +273,21 @@ knitr::kable(data.table(name, n2(t2$vs_baseline), big_n(t2$mean_wis), pc(t2$beat
 **Review and selection are different judgements**
 
 - ◆ We were better at saying a forecast couldn't stand than at saying what should replace it. Planners in
-  supply chains also move forecasts in the right direction, but misjudge how far to raise them (van der Staak
-  et al. 2025).
+  supply chains also move forecasts in the right direction, but are poor at raising them (Fildes et al. 2009;
+  van der Staak et al. 2025).
 - ◆ One approach to test is to let people flag forecasts, and decide in advance what replaces them. That rule
   needs its own check, as our median could fail.
 
-**Which mistakes did we catch?**
+**Did we worry about the right mistakes?**
 
-- ◆ Mostly forecasts that were too high, though that wasn't a stated aim. The messages asked whether the uncertainty
-  looked too wide, and whether a forecast fitted recent data and its trend. Some worried that a forecast was too low.
-- ◆ This partly worked: `r K2("worst tenth", "too high")` of the worst `r worst$forecasts` were too high, and lowering
-  forecasts usually helped. In supply chains too, lowering a forecast is more likely to help than raising one
-  (Fildes et al. 2009).
-- ◆ But judging a forecast by the recent trend won't flag one that misses a turning point. A forecast that climbs away
-  from the data is easy to see. One that misses a rise looks like more of the same.
-- ◆ No message we coded weighed whether being too low was worse than being too high. Missing a rise may matter more to
-  people using forecasts, but WIS treats errors of the same size alike. Teams could agree this before they start.
+- ◆ When we named a mistake, it was usually there. The trouble was the size of our correction, not our diagnosis.
+- ◆ But we may have doubted the default most when it expected a change. We called it too high in April 2021, before
+  deaths rose in most of those states, and too low in May, as they kept falling. Judging a forecast by the recent trend
+  won't flag one that misses a turning point.
+- ◆ No message weighed whether being too low was worse than being too high. Missing a rise may matter more to people
+  using forecasts, but WIS treats errors of the same size alike. Teams could agree this before they start.
 - ◆ Work on overseeing AI separates how well people tell good from bad, and how readily they raise a flag (Langer
-  et al. 2024). We would add which kind of mistake they flag.
+  et al. 2024). We would add which kind of mistake they look for.
 
 **The key limit: it depends on the options**
 

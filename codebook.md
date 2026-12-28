@@ -39,6 +39,17 @@ More than one can apply.
 | `narrow` | Uncertainty is too small | "Far too sure of itself" |
 | `none` | Only general words | "This one looks strange" |
 
+### Which way was the level wrong?
+
+Added in December 2026, after the forecasts had been scored, for the statements coded `level`. The codes are in
+`data/codes-direction.csv`. So far only the first coder has done this, knowing the results.
+
+| Code | Use when the words say | Invented example |
+|---|---|---|
+| `too high` | The forecast, or the model behind it, is too high, rises too fast, or rises for no reason | "Where is all that growth coming from?" |
+| `too low` | It is too low, too hopeful, falls too fast, or misses a rise in the data | "Deaths won't vanish by June" |
+| `neither` | It is far from the data, or has the wrong trend, without saying which way | "Nowhere near the last few weeks" |
+
 ## B. Why was it doubted?
 
 One main code, and one second code if needed.

@@ -362,6 +362,17 @@ table_of(x[, .(set, share_of(`swapped_too high`, `forecasts_too high`), share_of
   "**S41.** Defaults swapped, by whether they were too high or too low.", c("Forecasts", "Too high: swapped", "Too low: swapped"))
 ```
 
+**What we said was wrong.** Part A of the codebook, with *level* split by whether the message said the forecast was
+too high or too low. One coder split these after seeing the scores. [KS to second-code.] *Kept* are near misses, where
+the last two columns show what the suggested change would have done.
+
+```{r}
+x <- sup("said")[order(-swapped, match(said, c("too high", "too low", "too wide", "no direction", "not said")))]
+table_of(x[, .(fifelse(swapped, "Swapped", "Kept"), c("too high" = "Too high", "too low" = "Too low", "too wide" = "Too wide", "no direction" = "Far from the data, no direction", "not said" = "Not said")[said],
+  changes, messages, default_too_high, default_too_low, lowered, raised, then_fell, then_rose, better, better_log)],
+  "**S42.** What messages said was wrong with the default, and whether it was.", c("Default", "What looked wrong", "Forecasts", "Messages", "Default too high", "Default too low", "Lowered", "Raised", "Deaths then fell", "Deaths then rose", "Better", "Better, log scale"))
+```
+
 **Correction.** Where our replacements ended up. *Right way* means the replacement moved towards reported deaths,
 *crossed over* that it went from too high to too low or the reverse, and *closer* that its median ended nearer to
 reported deaths.
@@ -370,11 +381,11 @@ reported deaths.
 x <- sup("correction-direction")
 x[, phase := sub("^swapped", "Swapped", sub("^moved", "Moved", sub("^before", "Before", sub("^from", "From", fcase(phase == "all", "All", phase %in% c("fell", "flat", "rose"), paste("Deaths", phase), default = phase)))))]
 table_of(x[, .(phase, swaps, default_too_high, chosen_too_high, right_way, overshot, closer, better, better_log, median_better, median_better_log)],
-  "**S42.** What each swap did.", c("Swaps", "Number", "Default too high", "Replacement too high", "Right way", "Crossed over", "Closer", "Better WIS", "Better WIS, log scale", "Median better than default", "Same, log scale"))
+  "**S43.** What each swap did.", c("Swaps", "Number", "Default too high", "Replacement too high", "Right way", "Crossed over", "Closer", "Better WIS", "Better WIS, log scale", "Median better than default", "Same, log scale"))
 x <- sup("correction-parts")[what %in% c("default", "chosen", "median") & set == "without failures" & phase != "flat"]
 x <- x[order(scale != "natural", match(phase, ph), match(what, c("default", "chosen", "median")))]
 table_of(x[, .(scale, c(all = "All", fell = "Fell", rose = "Rose")[phase], c(default = "Default", chosen = "Our replacement", median = "Our median")[what], swaps, wis, underprediction, overprediction, dispersion)],
-  "**S43.** Parts of WIS for swapped forecasts, leaving out defaults with a WIS over 1,000.", c("Scale", "Deaths then", "Forecast", "Swaps", "Mean WIS", "Too low (underprediction)", "Too high (overprediction)", "Width (dispersion)"))
+  "**S44.** Parts of WIS for swapped forecasts, leaving out defaults with a WIS over 1,000.", c("Scale", "Deaths then", "Forecast", "Swaps", "Mean WIS", "Too low (underprediction)", "Too high (overprediction)", "Width (dispersion)"))
 ce <- sup("correction-ceiling"); dm <- sup("doubted-model")
 ```
 

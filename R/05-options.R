@@ -133,3 +133,32 @@ save(doubted[, .(swaps = .N, messages = uniqueN(statement), weeks = uniqueN(week
                  chosen_beat_default = sum(chosen < QRA),
                  typical_doubted = gm(`Case convolution` / QRA), typical_chosen = gm(chosen / QRA),
                  typical_median = gm(median / QRA))], "doubted-model")
+
+# --- What reviewers said was wrong, and whether they were right --------------
+# Part A of the codebook, with "level or direction" split by what the message said
+direction <- fread("data/codes-direction.csv")
+stopifnot(setequal(direction$statement, codes[A %like% "level", statement]))
+worry <- merge(pairs[group %in% c("state choice", "near miss"),
+                     .(week, location, state, statement, A, alternative, swapped = group == "state choice")],
+               direction, by = "statement", all.x = TRUE)
+worry[, said := fcase(first %in% c("too high", "too low"), first, first == "neither", "no direction",
+                      A %in% c("wide", "narrow"), paste("too", A), default = "not said")]
+relative <- dcast(read("data/relative-wis.csv")[truth == "latest" & scale %in% c("natural", "log(x + 1)")],
+                  week + location ~ fifelse(scale == "natural", "natural", "log"), value.var = "relative_wis")
+one_of <- function(m, v) scored[scale == "natural" & model == m, c(id, v), with = FALSE]
+worry <- merge(worry, one_of("QRA", c("miss", "dispersion", "phase")), by = id)
+worry <- merge(worry, scored[scale == "natural", .(week, location, alternative = model, new_miss = miss,
+                                                   new_dispersion = dispersion)], by = c(id, "alternative"))
+worry <- merge(worry, relative, by = id)
+stopifnot(worry[, sum(swapped)] == 110, !anyNA(worry[, .(miss, new_miss, natural)]))
+save(worry[, .(changes = .N, messages = uniqueN(statement[!is.na(statement) & statement != ""]), weeks = uniqueN(week),
+               first_week = min(week), last_week = max(week),
+               default_too_high = sum(miss > 0), default_too_low = sum(miss < 0),
+               lowered = sum(new_miss < miss), raised = sum(new_miss > miss), narrowed = sum(new_dispersion < dispersion),
+               new_too_high = sum(new_miss > 0), new_too_low = sum(new_miss < 0),
+               default_typical = exp(median(miss)), new_typical = exp(median(new_miss)),
+               better = sum(natural < 1), better_log = sum(log < 1),
+               then_fell = sum(phase == "fell"), then_rose = sum(phase == "rose")),
+           keyby = .(swapped, said)], "said")
+# Swaps where the default missed a rise, by what reviewers had said
+save(worry[swapped & phase == "rose" & miss < 0, .(swaps = .N), keyby = said], "said-missed-rise")
