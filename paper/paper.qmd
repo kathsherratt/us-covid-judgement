@@ -63,8 +63,8 @@ notes mark gaps.*
 - Someone usually checks a forecast before it goes out, and may change it. We ask when people do this,
   whether it helps, and why they do it.
 - For a year we forecast weekly COVID-19 deaths in US states. Each week we could keep our automatic
-  forecast for a state, or swap it for one from another of our models. We swapped `r nrow(main)` of
-  `r format(sp[check %like% "whichever", sum(forecasts)], big.mark = ",")`.
+  forecast for a state, or swap it for one from another of our models. We swapped
+  `r nrow(main)` of `r format(sp[check %like% "whichever", sum(forecasts)], big.mark = ",")`.
 - **When?** We stepped in most when our models disagreed, the forecast was steep, or a state had many
   deaths.
 - **Did it help?** A little. We were better at *spotting* a poor forecast than at *choosing* what to
@@ -177,9 +177,9 @@ notes mark gaps.*
 ### Did it help?
 
 - **We were better than chance at spotting poor forecasts.** Of `r S(TRUE, "forecasts")` defaults we
-  swapped, `r worst$swapped` were among the worst tenth (Fig 3a). Chance would give
-  `r round(S(TRUE, "forecasts") / 10)`. Pick one default we swapped and one we kept from the same week, and
-  the swapped one was worse `r pc(S(TRUE, "same_week"))` of the time.
+  swapped, `r worst$swapped` were among the worst tenth (Fig 3a), where chance
+  would give `r round(S(TRUE, "forecasts") / 10)`. Pick one default we swapped and one we kept from the same
+  week, and the swapped one was worse `r pc(S(TRUE, "same_week"))` of the time.
 - **But we missed most of them.** We left `r worst$forecasts - worst$swapped` of the worst
   `r worst$forecasts` alone.
 - **We were not good at choosing a replacement.** In `r C("swaps")` swaps we chose something other than our
