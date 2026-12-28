@@ -191,13 +191,12 @@ notes mark gaps.*
 k <- c("too high", "too low", "too wide", "no direction", "not said")
 x <- sa[swapped == TRUE][match(k, said)]
 knitr::kable(data.table(
-  c("**Too high**", "**Too low**", "**Too wide**", "**Far from the data**, no direction given", "**Not said**"),
-  sprintf("%d (%d)", x$changes, x$messages),
-  c(sprintf("Lowered %d", x$lowered[1]), sprintf("Raised %d", x$raised[2]), sprintf("Narrowed %d", x$narrowed[3]),
-    sprintf("Raised %d", x$raised[4]), sprintf("Lowered %d, raised %d", x$lowered[5], x$raised[5])),
-  off_by(x$default_typical), off_by(x$new_typical), sprintf("%d of %d", x$better, x$changes)),
-  col.names = c("What looked wrong", "Swaps (messages)", "What we did", "Typical default", "Typical replacement", "Replacement scored better"),
-  align = "lrlrrr", caption = "**Table 2.** What we said was wrong with a default, what we did about it, and what happened. Typical is the median, relative to reported deaths.")
+  c("**Too high**", "**Too low**", "**Too wide**", "**Far from the data**", "**Not said**"),
+  sprintf("%d (%d)", x$changes, x$messages), off_by(x$default_typical), off_by(x$new_typical), x$better),
+  col.names = c("What looked wrong", "Swaps (messages)", "Default", "Replacement", "Improved"),
+  align = "lrrrr", caption = sprintf("**Table 2.** What we said was wrong, and what happened. Typical (median) forecasts, relative to reported deaths. We lowered all %d defaults we called too high, raised all %d we called too low, and narrowed %d of the %d we called too wide.",
+    W("too high", "lowered"), W("too low", "raised"), W("too wide", "narrowed"), W("too wide", "changes")))
+stopifnot(W("too high", "lowered") == W("too high", "changes"), W("too low", "raised") == W("too low", "changes"))
 ```
 
 - **But we worried about low forecasts at the wrong time.** After all `r W("too low", "changes")` swaps we made because a
