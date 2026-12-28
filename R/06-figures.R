@@ -98,7 +98,63 @@ count <- ggplot(made, aes(week, N)) +
 stack_plots(list(flow, us, count), c(1.15, 2.8, 1.5), "figures/fig1.png", 7, 6.6,
             align_after = 1)
 
-# --- Figure 2: how the QRA and people weighted the three models -------------
+# --- Figure 2: what prompted a swap -----------------------------------------
+terms <- c(modelsopposed = "Models opposed (vs agree)",
+           "modelspartly disagree" = "Models partly disagree (vs agree)",
+           size = "More recent deaths*", change = "Steeper forecast*",
+           jump = "Bigger jump from latest data*", off_trend = "Further from recent trend*",
+           "width_groupnarrowest quarter" = "Narrowest forecasts (vs middle half)",
+           "width_groupwidest quarter" = "Widest forecasts (vs middle half)")
+odds <- fread("data/supplement/multilevel-fuller.csv")[term != "(Intercept)"]
+odds[, name := factor(terms[term], rev(terms))]
+stopifnot(!anyNA(odds$name))
+forest <- ggplot(odds, aes(odds_ratio, name)) +
+  geom_vline(xintercept = 1, colour = muted, linewidth = 0.3) +
+  geom_segment(aes(x = low, xend = high, yend = name), colour = "#257de0", linewidth = 0.8) +
+  geom_point(size = 2.8, colour = "#257de0") +
+  scale_x_log10(breaks = c(0.5, 1, 2, 5, 10)) +
+  labs(x = "Odds ratio for a swap, with 95% interval (above 1: more likely). *Per standard deviation", y = NULL)
+ggsave("figures/fig2.png", forest, width = 7.2, height = 3, dpi = 200)
+
+# --- Figure 3: spotting poor forecasts, and choosing replacements -----------
+tenths <- fread("data/supplement/spotting-tenths.csv")
+tenths[, share := swapped / forecasts]
+spotting <- ggplot(tenths, aes(tenth, share)) +
+  geom_col(width = 0.8, fill = "#257de0") +
+  geom_hline(yintercept = tenths[, sum(swapped) / sum(forecasts)], colour = muted,
+             linewidth = 0.3, linetype = "22") +
+  annotate("text", x = 5.5, y = tenths[, sum(swapped) / sum(forecasts)] + 0.006, vjust = 0,
+           label = "All forecasts", size = 2.8, colour = muted) +
+  geom_text(data = tenths[tenth %in% c(1, 10)], aes(label = sprintf("%d of %d", swapped, forecasts)),
+            vjust = -0.5, size = 2.9, colour = ink) +
+  scale_x_continuous(breaks = c(1, 10), labels = c("Best tenth", "Worst tenth")) +
+  scale_y_continuous(labels = scales::percent, limits = c(0, 0.31), expand = expansion(add = 0)) +
+  labs(title = "a. Spotting: share of defaults swapped, by how they scored against the Hub ensemble",
+       x = NULL, y = NULL) + theme(panel.grid.major.x = element_blank())
+
+picks <- read("data/supplement/choosing-swaps.csv")[alternative != "median"]
+picks[, ratio := chosen / median]
+n_pick <- picks[, .(text = sprintf("%d of %d", sum(ratio < 1), .N), n = .N), by = alternative]
+in_order <- n_pick[order(n), alternative]
+picks[, alternative := factor(alternative, in_order)]
+n_pick[, alternative := factor(alternative, in_order)]
+name_pick <- c(Rt = "Rt", mean = "Mean of the three", "Case convolution" = "Case convolution",
+               Timeseries = "Timeseries")
+choosing <- ggplot(picks, aes(ratio, alternative)) +
+  geom_vline(xintercept = 1, colour = muted, linewidth = 0.3) +
+  geom_point(size = 2, alpha = 0.6, colour = "#257de0",
+             position = position_jitter(height = 0.18, width = 0, seed = 1)) +
+  geom_text(data = n_pick, aes(x = 16, label = text), hjust = 1, size = 2.9, colour = ink) +
+  annotate("text", x = 16, y = 4.75, label = "Beat our median", hjust = 1, size = 2.8, colour = muted) +
+  scale_x_log10(breaks = c(0.1, 0.25, 0.5, 1, 2, 4), labels = c("0.1", "0.25", "0.5", "1", "2", "4"),
+                limits = c(min(picks$ratio) * 0.95, 16)) +
+  scale_y_discrete(labels = name_pick, expand = expansion(add = c(0.5, 0.95))) +
+  labs(title = "b. Choosing: score of the forecast we chose, relative to our median",
+       x = "Relative WIS (below 1: our choice was better)", y = NULL) +
+  theme(panel.grid.major.y = element_blank())
+stack_plots(list(spotting, choosing), c(2.5, 2.9), "figures/fig3.png", 7.2, 5.4)
+
+# --- Supplement: how the QRA and people weighted the three models -----------
 weights <- fread("data/supplement/weights-weekly.csv")
 model_hue <- line_hue[single]
 qra_span <- as.IDate(c("2021-02-15", "2021-11-29"))
@@ -122,9 +178,9 @@ by_people <- ggplot(picked[swaps > 0], aes(week, swaps, fill = model)) +
   scale_fill_manual(values = c(model_hue, "All three (mean or median)" = "#8c8c8c"), drop = FALSE) +
   scale_x_date(limits = qra_span, date_breaks = "1 month", date_labels = "%b %Y") +
   labs(title = "b. People: which forecast they swapped to, number of states", x = NULL, y = NULL)
-stack_plots(list(by_qra, by_people), c(1, 1), "figures/fig2.png", 7, 5)
+stack_plots(list(by_qra, by_people), c(1, 1), "figures/figS6.png", 7, 5)
 
-# --- Figure 3: what a swap did to the message, by reason for doubt ----------
+# --- Supplement: what a swap did to the message, by reason for doubt --------
 words <- c("Remote chance", "Highly unlikely", "Unlikely", "Realistic possibility",
            "Likely", "Highly likely", "Almost certain")
 cuts <- c(0, 0.075, 0.225, 0.375, 0.525, 0.775, 0.925, 1)
@@ -152,7 +208,7 @@ message <- ggplot(lines, aes(x, chance)) +
                      limits = c(0, 1.16), expand = expansion(add = 0.01)) +
   facet_wrap(~reason, nrow = 1) + labs(x = NULL, y = NULL) +
   theme(panel.grid.major = element_blank(), panel.spacing = unit(9, "pt"))
-ggsave("figures/fig3.png", message, width = 7.2, height = 4.4, dpi = 200)
+ggsave("figures/figS7.png", message, width = 7.2, height = 4.4, dpi = 200)
 
 # --- Supplement: performance against the Hub baseline -----------------------
 grey <- "#8c8c8c"
@@ -195,23 +251,7 @@ by_model <- ggplot(when, aes(vs_baseline, name, colour = kind)) +
        x = "Typical WIS relative to the Hub baseline (below 1: better)", y = NULL)
 stack_plots(list(over_time, by_model), c(2.1, 3), "figures/figS1.png", 7.6, 6.2)
 
-# --- Supplement: what prompted a swap, and whether it helped ----------------
-terms <- c(modelsopposed = "Models opposed (vs agree)",
-           "modelspartly disagree" = "Models partly disagree (vs agree)",
-           size = "More recent deaths*", change = "Steeper forecast*",
-           jump = "Bigger jump from latest data*", off_trend = "Further from recent trend*",
-           "width_groupnarrowest quarter" = "Narrowest forecasts (vs middle half)",
-           "width_groupwidest quarter" = "Widest forecasts (vs middle half)")
-odds <- fread("data/supplement/multilevel-fuller.csv")[term != "(Intercept)"]
-odds[, name := factor(terms[term], rev(terms))]
-stopifnot(!anyNA(odds$name))
-forest <- ggplot(odds, aes(odds_ratio, name)) +
-  geom_vline(xintercept = 1, colour = muted, linewidth = 0.3) +
-  geom_segment(aes(x = low, xend = high, yend = name), colour = "#257de0", linewidth = 0.8) +
-  geom_point(size = 2.8, colour = "#257de0") +
-  scale_x_log10(breaks = c(0.5, 1, 2, 5, 10)) +
-  labs(title = "a. What prompted a swap: odds ratio with 95% interval",
-       x = "Odds ratio (above 1: more likely). *Per standard deviation", y = NULL)
+# --- Supplement: whether each swap helped -----------------------------------
 swaps <- relative[group %in% c("state choice", "near miss")]
 swaps[, set := factor(group, c("near miss", "state choice"),
                       c("Near miss: suggested, not made", "Swapped"))]
@@ -226,9 +266,9 @@ helped <- ggplot(swaps, aes(pmax(relative_wis, 0.01), set)) +
             colour = ink, size = 2.9, hjust = 1, lineheight = 0.95) +
   scale_x_log10(breaks = c(0.01, 0.1, 1, 10), labels = c("<0.01", "0.1", "1", "10"),
                 limits = c(0.009, 70)) +
-  labs(title = "b. Whether it helped: WIS of the alternative divided by the default",
-       x = "Relative WIS (below 1: changing was better). Line shows the median", y = NULL)
-stack_plots(list(forest, helped), c(3, 2), "figures/figS2.png", 7.2, 5.6)
+  labs(x = "Relative WIS (below 1: changing was better). Line shows the median",
+       y = NULL)
+ggsave("figures/figS2.png", helped, width = 7.2, height = 2.2, dpi = 200)
 
 # --- Supplement: change in level and width, by reason -----------------------
 two <- changes[group == "state choice"]

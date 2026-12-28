@@ -6,7 +6,7 @@ of weekly COVID-19 deaths in the US before submitting them to the
 Each week they could replace the default forecast in any state. This repository
 looks at how well the forecasts did, what prompted a change, and whether it helped.
 
-**Status: second draft.** The [paper](paper/paper.qmd) is drafted in bullet points. The
+**Status: fifth draft.** The [paper](paper/paper.qmd) is drafted in bullet points. The
 [analysis plan](analysis-plan.md) was written before any forecast was scored, and lists
 what was added afterwards.
 
@@ -27,6 +27,7 @@ what was added afterwards.
 | `R/05-performance.R` | Performance of every model against the Hub's baseline and ensemble |
 | `R/05-supplement.R` | What prompted a swap, checks and other supplementary analyses |
 | `R/05-revisions.R` | Whether the data behind a swap were later revised |
+| `R/05-spotting.R` | Whether we swapped the right forecasts, and chose good replacements |
 | `R/05-confidence.R` | Reasons for low confidence, weights, likelihood in words, and alternatives to swapping |
 | `R/05-rt-turning.R` | An error in the Rt model, and what it did to its forecasts |
 | `R/06-figures.R` | Figures |
@@ -44,7 +45,7 @@ what was added afterwards.
 renv::restore()
 for (f in c("01-decisions", "03-changes", "04-score", "05-supplement",
             "05-performance", "05-revisions", "05-rt-turning", "05-confidence",
-            "06-figures", "06-history")) {
+            "05-spotting", "06-figures", "06-history")) {
   system2("Rscript", sprintf("R/%s.R", f))
 }
 rmarkdown::render("paper/paper.qmd")

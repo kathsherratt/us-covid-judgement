@@ -1,0 +1,7 @@
+check,swaps,chosen_better,median_better,chosen_vs_median,messages,messages_median_better
+"Main: natural scale, latest deaths",75,25,49,1.05505535136751,34,25
+Log scale,75,22,52,1.19298164006068,34,26
+First-reported deaths,75,27,47,1.06497722014386,34,23
+"Without defaults with a WIS over 1,000",70,24,45,1.05270858313903,30,22
+"Before the error in Rt, 7 June 2021",68,24,43,1.02811091257716,28,20
+Without 19 April 2021,62,17,44,1.07338326181561,32,24

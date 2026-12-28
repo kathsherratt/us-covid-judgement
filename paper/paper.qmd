@@ -1,6 +1,6 @@
 ---
-title: "What do you do when you don't trust your model? Human judgement and confidence in epidemic forecasts"
-subtitle: "Fourth draft, 27 December 2026, in bullet points. Authors to be agreed."
+title: "When did we overrule our model, and did it help? Human judgement in weekly COVID-19 forecasts"
+subtitle: "Fifth draft, 28 December 2026, in bullet points. Authors to be agreed."
 output:
   html_document:
     self_contained: true
@@ -23,36 +23,36 @@ sup <- function(f) fread(sprintf("data/supplement/%s.csv", f))
 rel <- rd("data/relative-wis.csv")
 nat <- rel[truth == "latest" & scale == "natural"]
 main <- nat[group == "state choice"]; near <- nat[group == "near miss"]
-lg <- rel[scale == "log(x + 1)" & group == "state choice"]
-chg <- rd("data/changes.csv")[group == "state choice"]
 perf <- sup("performance")[area == "states" & set == "all weeks"]
-ml <- sup("multilevel-fuller")
-wk <- sup("weights-weekly"); wc <- sup("weights-chosen")
-yr <- sup("yardstick-reasons"); ym <- sup("yardstick-meaning"); ys <- rd("data/supplement/yardstick-swaps.csv")
-sg <- sup("signs-model"); sw <- sup("signs-swapped"); ss <- sup("signs-said")
-op <- sup("options-swaps")[scale == "natural"]; sep <- sup("separate")[models == "all"]
+ml <- sup("multilevel-fuller"); mc <- sup("multilevel-counts")
+sp <- sup("spotting"); te <- sup("spotting-tenths"); ch <- sup("choosing-checks")
+cm <- sup("choosing-models"); ru <- sup("rules"); fm <- sup("swaps-from-median")
+agreed <- fread("data/coding-agreement-round2.csv")[one == "first" & two == "second" & part == "B"]
+fc <- rd("data/forecasts.csv.gz")
 
 n1 <- function(x) sprintf("%.1f", x); n2 <- function(x) sprintf("%.2f", x)
 pc <- function(x) sprintf("%.0f%%", 100 * x)
+big_n <- function(x) ifelse(x >= 100, format(round(x), big.mark = ",", trim = TRUE), n1(x))
 of <- function(x) sprintf("%d of %d", sum(x), length(x))
 better <- function(x) of(x$relative_wis < 1)
-md <- function(x) n2(median(x$relative_wis))
-big_n <- function(x) ifelse(x >= 100, format(round(x), big.mark = ",", trim = TRUE), n1(x))
-P <- function(m, v) perf[model == m][[v]]
-int <- function(r, d = 1) sprintf(paste0("%.", d, "f (95%% interval %.", d, "f to %.", d, "f)"), r[[1]], r[[2]], r[[3]])
-odds <- function(t) int(ml[term == t, .(odds_ratio, low, high)])
-sign <- function(m, s) int(sg[model == m & sign == s, .(ratio, low, high)], 2)
-Y <- function(v, b = "all") yr[B == b][[v]]
-O <- function(m, v, b = "all") op[model == m & B == b][[v]]
-said <- function(p, d, column) tolower(ys[state == p & week == as.IDate(d)][[column]])
-deaths4 <- function(p, d) ys[state == p & week == as.IDate(d), sprintf("%d to %d", latest_seen, observed)]
-meant <- function(m, w) ym[models == m & word == w, pc(rose)]
+P <- function(m, v = "vs_baseline") perf[model == m][[v]]
+odds <- function(t) ml[term == t, sprintf("%.1f (95%% interval %.1f to %.1f)", odds_ratio, low, high)]
+share <- function(k, l) mc[measure == k & level == l, pc(replaced / forecasts)]
+nat_check <- "Main: natural scale, latest deaths"
+R <- function(r, v = "vs_baseline", k = nat_check) ru[check == k & rule == r][[v]]
+S <- function(sw, v, k = nat_check) sp[check == k & swapped == sw][[v]]
+C <- function(v, k = nat_check) ch[check == k][[v]]
+Mo <- function(m) cm[alternative == m, sprintf("%d of %d", better, swaps)]
+all_k <- "All weeks, whichever default"
+submitted <- "What we submitted"; none <- "No review: keep every default"
+ours <- "Our flags, then the median"; everywhere <- "Median everywhere"
+steep <- "Flag the steepest, then the median"; far <- "Flag the furthest from the median, then the median"
+worst <- te[tenth == 10]
+failed <- fm[median > 1000]
+florida <- function(h) format(fc[location == "12" & week == as.IDate("2022-02-28") & model == "Rt" &
+  horizon == h & abs(quantile - 0.5) < 1e-6, round(value, -3)], big.mark = ",")
 big <- main[wis_default > 1000]; rest <- main[wis_default <= 1000]
-top <- wk[, pmax(get("Case convolution_weight"), Rt_weight, Timeseries_weight)]
-narrow <- function(b = unique(chg$B)) of(chg[B %in% b, width95 < 1])
-seen <- function(b, s) ss[B == b & sign == s, sprintf("%d of %d", present, swaps)]
-rate <- function(s, p) sw[sign == s & present == p, pc(swapped / forecasts)]
-all_three <- wc[alternative %in% c("mean", "median"), sum(swaps)]
+stopifnot(nrow(failed) == 5, failed[state == "Florida", chosen > median])
 ```
 
 *Bullets marked ◆ interpret the results and are there to be reworked. Bracketed
@@ -60,52 +60,45 @@ notes mark gaps.*
 
 ## Summary
 
-- Before a forecast goes out, someone usually looks at it and decides whether they trust it. We ask
-  what people did when they didn't.
-- For a year we forecast weekly COVID-19 deaths in US states with three simple models, each built on
-  a different assumption. An ensemble weighted them by past performance. Each week, people could
-  swap its forecast in any state.
-- The ensemble usually leaned on one assumption. People brought the others back: of
-  `r sum(wc$swaps)` swaps, `r wc[alternative == "Rt", swaps]` went to the model it had almost
-  dropped, and `r all_three` to all three equally.
-- People doubted the data, the method, or whether a changing epidemic could be forecast. These are
-  reasons for low *confidence*. But a forecast only states *likelihood*, so each swap became a new
-  claim about the future. `r Y("reversed")` of `r Y("swaps")` reversed whether deaths were more likely
-  to rise or fall, and these were not right more often.
-- ◆ The reason for doubt should shape the response. Swapping worked for faulty data. When the
-  epidemic was changing, averaging the two forecasts would have worked better than picking one,
-  though we have few examples.
-- ◆ We suggest forecasts state how confident their makers are, and why, next to the likelihood.
+- Someone usually checks a forecast before it goes out, and may change it. We ask when people do this,
+  whether it helps, and why they do it.
+- For a year we forecast weekly COVID-19 deaths in US states. Each week we could keep our automatic
+  forecast for a state, or swap it for one from another of our models. We swapped `r nrow(main)` of
+  `r format(sp[check %like% "whichever", sum(forecasts)], big.mark = ",")`.
+- **When?** We stepped in most when our models disagreed, the forecast was steep, or a state had many
+  deaths.
+- **Did it help?** A little. We were better at *spotting* a poor forecast than at *choosing* what to
+  use instead. Always replacing the forecasts we flagged with the median of our models would have scored
+  just as well.
+- **Why?** We doubted the data, the method, or whether a changing epidemic could be forecast. But for
+  `r main[B == "none", .N]` swaps we never wrote down a reason.
+- ◆ We suggest teams record the doubt and the reason for it, not only the replacement.
 
 ## Introduction
 
-- What should you do when you don't trust your model? Past performance says which model did well. It
-  does not say whether its assumptions still hold.
-- Every model simplifies, and we rarely know which simplification is right. One response to this
-  *structural uncertainty* is to build several simple models and combine them. Ensembles usually
-  weight models by performance. People can weight them too, by judging which assumption to believe.
-- People choosing between models can do about as well as an algorithm (Petropoulos et al. 2018). In
-  epidemics, people's own forecasts have been compared with models (Farrow et al. 2017; Bosse et al.
-  2022; McAndrew et al. 2022), but we know less about people choosing *between* models. [Systematic
-  search needed before claiming a gap.]
-- Not trusting a forecast is different from expecting something else to happen. Guidance for UK
-  intelligence analysts separates the two (PHIA 2025):
-  - **Likelihood** is how probable something is. A "yardstick" gives seven terms for it, from
-    *remote chance* to *almost certain*.
-  - **Confidence** is "the soundness and stability of the foundations" of that judgement. It can be
-    low for three reasons: the **information** base, the **rigour** of the analysis, or the
-    complexity and **volatility** of the situation.
-- Epidemic forecasts are usually shared as likelihood alone.
-- We ask how people weighted the three assumptions, why their confidence was low, and whether
-  swapping the forecast was a good response.
+- Models miss things that people can see, so people check forecasts and sometimes overrule them.
+  Should they?
+- In medicine and psychology, formulas usually predict at least as well as experts (Meehl 1954; Grove
+  et al. 2000). The exception is when an expert knows something the formula can't, such as a patient's
+  broken leg (Dawes et al. 1989).
+- But judgement has more than one part. People are "much better at selecting and coding information
+  than they are at integrating it" (Dawes 1979). So someone might see that a forecast is wrong
+  without knowing what should replace it.
+- In business forecasting, large adjustments by people tend to help and small ones often don't (Fildes
+  et al. 2009). People choosing between models do about as well as an algorithm, and avoid the worst
+  model more often (Petropoulos et al. 2018).
+- In epidemics, people's own forecasts have been compared with models (Farrow et al. 2017; Bosse et al.
+  2022; McAndrew et al. 2022). We know less about people reviewing forecasts from their own team's
+  models. [Systematic search needed before claiming a gap.]
+- We ask when we overruled our model, whether it helped, and what reasons we gave.
 
 ## Methods
 
-### Three assumptions
+### Three simple models
 
 - From 22 February 2021 to 7 March 2022 we submitted forecasts of weekly deaths, one to four weeks
   ahead, to the US COVID-19 Forecast Hub (Fig 1).
-- Each model was built on one simple idea, to capture some of the structural uncertainty (Table 1;
+- We used three models, each built on one simple assumption (Table 1;
   [#44](https://github.com/epiforecasts/covid-us-forecasts/issues/44), [#87](https://github.com/epiforecasts/covid-us-forecasts/issues/87)).
 
 | Model | What it assumes | When it should fail |
@@ -116,226 +109,195 @@ notes mark gaps.*
 
 : **Table 1.** What each model assumed.
 
-- The default forecast was a quantile regression average (QRA). It weighted the models by recent
-  performance, with one set of weights for every state. We also had the mean and median, which treat
-  the three equally. The QRA stopped running in late November 2021, and the median became the default.
-- Coding errors meant two models did not run quite as intended (supplement). We analyse the
-  forecasts as reviewers saw them.
+- The default forecast was a quantile regression average (QRA), which weighted the models by recent
+  performance. We also had their mean and median. The QRA stopped running in late November 2021, and the
+  median became the default.
+- Each Monday reviewers looked at plots, and could swap the default in any state for one of the other
+  forecasts. Their written rule was to keep it unless it looked clearly wrong.
+- ◆ This set-up was unusual. Most teams would adjust one model, or choose between versions of it. We
+  could only choose between simple models that were meant to differ. That made each judgement easy to
+  see and to score, but the forced choice was our own design.
+- Coding errors meant two models did not run quite as intended (supplement). We analyse the forecasts as
+  reviewers saw them.
 
-### The weekly review
+### When did we step in?
 
-- Each Monday reviewers looked at plots and could swap the default in any state. Their written rule
-  was to keep it unless it looked clearly wrong. One reviewer recalls wanting to keep the QRA where
-  possible, and not trying to optimise a score.
-- We rebuilt the default and the choice for every state and week, giving `r nrow(main)` state swaps
-  and `r nrow(near)` near misses, where a change was suggested but not made.
+- We rebuilt the default and the choice for every state and week. This gave `r nrow(main)` state swaps, and
+  `r nrow(near)` near misses, where a change was suggested but not made.
+- We fitted a multilevel logistic model of whether a default was swapped, with varying intercepts for week
+  and state. The predictors describe what reviewers could see, such as whether our models were *opposed*,
+  with one rising and one falling.
 
-### Reasons for low confidence
+### Did it help?
 
-- **What reviewers said.** We coded the reasons in the team's messages using PHIA's three. The
-  supplement gives the codebook and agreement between coders.
-- **What could be seen that day.** Reasons were often not given, so we also looked for one sign of
-  each in every forecast:
-  - *information:* a spike in the last five weeks of deaths or cases
-  - *rigour:* the QRA put over 90% of its weight on one model
-  - *volatility:* our models were opposed, with one rising and one falling
-- We used a multilevel model to ask whether forecasts with each sign scored worse, allowing for
-  state and week.
+- We use the weighted interval score (WIS; Bracher et al. 2021), averaged over four weeks ahead. Lower
+  is better. "Typical" performance is the geometric mean of WIS relative to the Hub's baseline, which
+  carries the last count forward.
+- **Spotting:** were the defaults we swapped worse than the ones we kept? We compare each with the Hub's
+  ensemble of many teams, to allow for some states and weeks being harder to forecast.
+- **Choosing:** was our replacement better than the median of our models, which needs no judgement?
+- Both use the `r format(R(none, "forecasts"), big.mark = ",")` state forecasts, `r S(TRUE, "forecasts")` of
+  them swapped, from weeks when the QRA was the default.
 
-### Likelihood in words
+### Why did we step in?
 
-- For each forecast, we took the chance it gave to *more deaths in four weeks' time than in the
-  latest week*, and gave it the yardstick's word. We left out states with
-  under five deaths in the latest week.
-
-### Scores
-
-- We use the weighted interval score (WIS; Bracher et al. 2021), averaged over four weeks ahead.
-  Lower is better. For swaps, we divide the WIS of the chosen forecast by that of the default, so
-  below 1 means the swap helped.
-- Before scoring, we planned to code the reasons, score the swaps, and ask whether people who doubted a
-  forecast chose a more certain one. Everything else came later and is exploratory: the weights,
-  signs, yardstick words, alternatives to swapping, comparison with the Hub, and model of swaps.
+- We coded the reasons in the team's messages, using guidance for UK intelligence analysts (PHIA 2025).
+  It separates how *likely* something is from how *confident* the analyst is in that judgement.
+  Confidence can be low because of the information, the rigour of the analysis, or a complex and
+  volatile situation. The supplement has the codebook and agreement between coders.
+- Before scoring, we planned to code the reasons, score the swaps, and compare them with always using the
+  median. Splitting spotting from choosing came after we had seen the scores, so it is exploratory. So are the
+  Hub comparisons.
 
 ![**Fig 1.** The weekly review, each model's US forecasts, and state and national forecasts swapped. One case convolution forecast in early 2022 goes off the scale.](../figures/fig1.png)
 
 ## Results
 
-### People weighted the assumptions differently
+### How good were the forecasts?
 
-- **Overall, the forecasts were reasonable.** A typical submission scored
-  `r pc(1 - P("submitted", "vs_baseline"))` better than the Hub's baseline, and
-  `r pc(P("submitted", "vs_ensemble") - 1)` worse than its ensemble of many teams (Table S1).
-- **The QRA usually leaned on one assumption** (Fig 2a). In `r of(top > 2/3)` weeks, one model had
-  over two thirds of the weight. Case convolution had `r pc(mean(wk[["Case convolution_weight"]]))` on
-  average, and Rt `r pc(mean(wk$Rt_weight))`.
-- **People widened it again** (Fig 2b). Of `r sum(wc$swaps)` swaps away from the QRA,
-  `r wc[alternative == "Rt", swaps]` went to Rt. In `r wc[alternative == "Rt", under_10]` of these the
-  QRA had given Rt under 10% of the weight. Another `r all_three` went to the mean or median.
-- **They acted when the assumptions disagreed.** The odds of a swap were `r odds("modelsopposed")`
-  times higher when our models were opposed than when they agreed. Steep
-  forecasts, and states with more deaths, were also swapped more (Fig S2).
+- **Better than the baseline, but not than many teams together.** A typical submission scored
+  `r pc(1 - R(submitted, k = all_k))` better than the Hub's baseline, and
+  `r pc(R(submitted, "vs_ensemble", all_k) - 1)` worse than its ensemble (Table S12).
+- **Alone, two of our three models were worse than the baseline.** Where every model made a forecast, Rt scored
+  `r n2(P("Rt"))` times its WIS, the timeseries `r n2(P("Timeseries"))`, case convolution
+  `r n2(P("Case convolution"))`, and our submission `r n2(P("submitted"))` (Table S1).
 
-![**Fig 2.** How the QRA and people weighted the three models, in weeks when the QRA was the default. In three weeks of July 2021 the QRA failed or looked too wide, and the median was submitted everywhere.](../figures/fig2.png)
+### When did we step in?
 
-### Why confidence was low
+- **When our models disagreed.** The odds of a swap were `r odds("modelsopposed")` times higher when
+  models were opposed than when they agreed (Fig 2). We swapped `r share("models", "opposed")` of these
+  forecasts, and `r share("models", "agree")` when they agreed.
+- **When the forecast was steep.** We swapped `r share("steepness", "4")` of the steepest quarter, and
+  `r share("steepness", "1")` of the flattest.
+- **Where more people were dying.** We swapped `r share("size_quarter", "4")` in the quarter of forecasts
+  with the most recent deaths, and `r share("size_quarter", "1")` in the quarter with the fewest.
+
+![**Fig 2.** What made a swap more likely, in weeks when the QRA was the default.](../figures/fig2.png)
+
+### Did it help?
+
+- **We were better than chance at spotting poor forecasts.** Of `r S(TRUE, "forecasts")` defaults we
+  swapped, `r worst$swapped` were among the worst tenth (Fig 3a). Chance would give
+  `r round(S(TRUE, "forecasts") / 10)`. Pick one default we swapped and one we kept from the same week, and
+  the swapped one was worse `r pc(S(TRUE, "same_week"))` of the time.
+- **But we missed most of them.** We left `r worst$forecasts - worst$swapped` of the worst
+  `r worst$forecasts` alone.
+- **We were not good at choosing a replacement.** In `r C("swaps")` swaps we chose something other than our
+  median. The median would have been better in `r C("median_better")` (Fig 3b). Rt was our usual choice, and
+  beat the median `r Mo("Rt")` times.
+
+![**Fig 3.** Spotting poor forecasts, and choosing replacements, in weeks when the QRA was the default.](../figures/fig3.png)
+
+- **So most of the benefit came from the flag.** Keeping our flags but always replacing with the median would
+  have scored the same as what we submitted (Table 2). Using the median everywhere, with no flags, would have
+  been worse than either.
+- **Simple flags did not do as well as we did.** Flagging the same number of forecasts by how steep they
+  were, or how far from the median, found fewer of the worst. We did not tune these, and a better rule might
+  match us.
+
+```{r rules}
+rows <- c("Hub ensemble", ours, submitted, steep, far, none, everywhere, "Hub baseline")
+name <- c("Hub ensemble", "**Our flags, then the median**", "**What we submitted**", "Steepest forecasts flagged, then the median",
+          "Furthest from the median flagged, then the median", "No review", "Median everywhere", "Hub baseline")
+t2 <- ru[check == nat_check][match(rows, rule)]
+knitr::kable(data.table(name, n2(t2$vs_baseline), big_n(t2$mean_wis), pc(t2$beat_baseline),
+  ifelse(t2$flagged %in% c(0, t2$forecasts[1]), "", sprintf("%d of %d", t2$worst_flagged, t2$flagged))),
+  col.names = c("", "Typical WIS, vs baseline", "Mean WIS", "Beat baseline", "Flags in the worst tenth"),
+  align = "lrrrr", caption = sprintf("**Table 2.** What we did, against simple rules, over %s state forecasts.", format(t2$forecasts[1], big.mark = ",")))
+```
+
+- **Much of the gain came from a few failures.** `r nrow(big)` of the `r nrow(main)` defaults we swapped had a
+  mean WIS over 1,000. Overall `r better(main)` swaps improved the score. Without the failures it was
+  `r better(rest)`. On the log scale, reviewing made almost no difference
+  (`r n2(R(submitted, k = "Log scale"))` against `r n2(R(none, k = "Log scale"))` without review).
+- **The simple rule could fail too.** Once the median was the default, it broke in `r nrow(failed)` forecasts
+  where case convolution was missing, because it was then the average of two models. We spotted all of
+  these, and fixed `r failed[, sum(chosen < median)]` by choosing the timeseries (Table S16).
+- **In the other one, we made things worse.** For Florida on 28 February 2022 we swapped the median for Rt, and
+  submitted `r florida(1)` deaths for the next week and `r florida(2)` for the week after. About 1,000 a week
+  were being reported. We found no reason in our records, so we can't tell whether this was a judgement or a
+  slip. [KS to check.]
+
+### Why did we step in?
 
 ```{r reasons}
-k <- c("information", "rigour", "volatility")
-common <- sapply(k, function(s) sw[sign == s, sum(forecasts[present == TRUE]) / sum(forecasts)])
-here <- sapply(k, function(s) ss[B == s & sign == s, present / swaps])
+k <- c("information", "rigour", "volatility", "none")
 knitr::kable(data.table(
-  c("**Information:** faulty data", "**Rigour:** doubt about a model, or how it was weighted", "**Volatility:** cases and deaths parting, or models pulling apart"),
-  sapply(k, function(s) main[B == s, sprintf("%d (%d)", .N, uniqueN(statement))]),
-  c("Spike in recent data", "Over 90% weight on one model", "Models opposed"),
-  sprintf("%s, against %s", pc(here), pc(common)),
-  sapply(k, function(s) sg[model == "QRA" & sign == s, sprintf("%.2f (%.2f to %.2f)", ratio, low, high)])),
-  col.names = c("What reviewers said", "Swaps (messages)", "Sign that day", "Sign present: these swaps, against all forecasts", "WIS of the default with the sign, relative to without"),
-  align = "lrlll", caption = "**Table 2.** PHIA's three reasons for low confidence. The last two columns use weeks when the QRA was the default. The last column has 95% intervals.")
+  c("**Information**", "**Rigour**", "**Volatility**", "**None given**"),
+  c("The data looked wrong, such as a spike or a backlog", "A model, or how the models were weighted, looked wrong",
+    "The epidemic was changing, such as cases and deaths moving apart", ""),
+  sapply(k, function(s) main[B == s, .N]),
+  sapply(k, function(s) main[B == s & statement != "", uniqueN(statement)])),
+  col.names = c("Reason for low confidence", "What we doubted", "Swaps", "Messages"),
+  align = "llrr", caption = "**Table 3.** The main reason we gave for each swap, sorted by PHIA's three reasons for low confidence. One message could cover several states.")
 ```
 
-- **What reviewers said partly matched what could be seen.** Each sign was about twice as common in the
-  swaps blamed on it as in all forecasts (Table 2). But only the spike was specific to its reason. Our
-  models were also opposed in `r seen("information", "volatility")` swaps blamed on data. Reviewers gave
-  no reason for `r main[B == "none", .N]` of `r nrow(main)` swaps.
-- **Two of the three signs were real warnings.** The default scored worse when our models were
-  opposed, and slightly worse after a spike in the data. It did not when the QRA relied on one model.
-- **Reviewers acted on only one of these two.** They swapped `r rate("volatility", TRUE)` of forecasts when our
-  models were opposed, and `r rate("volatility", FALSE)` when they were not. After a spike they
-  swapped no more often than usual (`r rate("information", TRUE)`).
-- **The Hub's ensemble of many teams was no worse with any of them** (Table S27). ◆ These were
-  limits of our three assumptions, not only harder weeks to forecast.
+- **All three reasons came up** (Table 3), though we had not used the framework at the time. Sorting them took
+  some judgement: in the final check, two coders agreed on the reason for `r agreed$matches` of
+  `r agreed$statements` messages.
+- **Often there was no reason.** For `r main[B == "none", .N]` of `r nrow(main)` swaps the messages didn't say
+  why, or there was no message.
+- There are too few messages to say whether some reasons led to better swaps (Table S20).
 - [Quote 1, once its author agrees.]
-
-### What a swap did
-
-- **It changed the message.** The yardstick word changed in `r Y("changed")` of `r Y("swaps")` swaps,
-  and `r Y("reversed")` reversed whether deaths were more likely to rise or fall (Fig 3). In those, the
-  default had the direction right `r Y("default_right")` times, and the swap `r Y("chosen_right")`.
-- **For example,** in Massachusetts on 5 April 2021 the default said more deaths were
-  *`r said("Massachusetts", "2021-04-05", "word_default")`*, and we submitted
-  *`r said("Massachusetts", "2021-04-05", "word_chosen")`*. Deaths fell, from
-  `r deaths4("Massachusetts", "2021-04-05")`. In Florida on 10 May the default said
-  *`r said("Florida", "2021-05-10", "word_default")`*, and we submitted
-  *`r said("Florida", "2021-05-10", "word_chosen")`*. Deaths fell there too, from
-  `r deaths4("Florida", "2021-05-10")`, so the default was right.
-- **It did not show the doubt.** This was our planned question. People who doubted a forecast often
-  chose a more certain one: the 95% interval got narrower in `r narrow()` swaps. It covered
-  `r pc(O("default", "cover95"))` of outcomes before the swap and `r pc(O("alternative", "cover95"))`
-  after, so readers still saw too much certainty.
-- **It improved the score in `r better(main)` swaps,** with a median relative WIS of `r md(main)`. Most
-  of the gain came from `r nrow(big)` very poor defaults. Without them `r better(rest)` helped. Near
-  misses would have helped in `r better(near)`.
-
-![**Fig 3.** The chance each forecast gave to more deaths in four weeks' time, before and after a swap, by the reason for doubt. Words are from PHIA's yardstick.](../figures/fig3.png)
-
-### Whether it helped depended on why
-
-```{r response}
-r3 <- c("information", "rigour", "volatility", "none", "all")
-g <- function(m, v) sapply(r3, function(b) O(m, v, b))
-knitr::kable(data.table(
-  c("Information", "Rigour", "Volatility", "Not stated", "**All**"),
-  sprintf("%d of %d", g("alternative", "better"), g("alternative", "swaps")), n2(g("alternative", "median")),
-  sprintf("%d of %d", g("blend", "better"), g("blend", "swaps")), n2(g("blend", "median")),
-  sprintf("%s, %s, %s", pc(g("default", "cover95")), pc(g("alternative", "cover95")), pc(g("blend", "cover95")))),
-  col.names = c("Reason for doubt", "Swap better than default", "Median relative WIS", "Blend better than default", "Median relative WIS", "95% coverage: default, swap, blend"),
-  align = "lrrrrr", caption = "**Table 3.** Two responses to low confidence: swapping, as we did, or averaging the default with the forecast we chose.")
-```
-
-- **Faulty data: swapping worked.** It helped `r O("alternative", "better", "information")` of
-  `r O("alternative", "swaps", "information")` times (Table 3). Averaging would have kept part of the
-  error.
-- **A changing epidemic: swapping did not.** It helped half the time. The default
-  had been right in `r Y("default_right", "volatility")` of the `r Y("reversed", "volatility")` swaps
-  that reversed the message. Coverage fell from
-  `r pc(O("default", "cover95", "volatility"))` to `r pc(O("alternative", "cover95", "volatility"))`.
-  Averaging would have helped more often, and kept the coverage.
-- **Doubt about a model: swapping helped less than half the time.** Averaging would have helped about as
-  often, with smaller losses.
-- These examples illustrate the idea and do not test it. All `r main[B == "volatility", .N]` swaps for
-  volatility come from `r main[B == "volatility", uniqueN(statement)]` messages.
 
 ## Discussion
 
-**The reason for low confidence should shape the response**
+**People can flag, and a rule can replace**
 
-- ◆ **Information: replace the forecast.** The model takes every count at face value, and a person can
-  know that one is wrong. This is the "broken leg" of clinical judgement: a fact the formula cannot
-  see, and a good reason to overrule it (Meehl 1954; Dawes et al. 1989).
-- ◆ **Rigour: change the weights.** The doubt is about how the models were combined. People did this
-  by hand, going back to equal weights or to a model the QRA had dropped. Our evidence is weakest here:
-  relying on one model was not a sign of a worse default.
-- ◆ **Volatility: keep the possibilities open, and say so.** When cases and deaths part, one assumption
-  has probably broken, but that doesn't tell you which to believe instead. We picked one anyway.
+- ◆ Our result fits an old idea: people know what to look for, but are less good at putting it together
+  (Dawes 1979). Other fields support each half. Child-welfare call workers were more likely to overrule
+  a risk score when it was wrong (De-Arteaga et al. 2020). And simple averages of forecasts are hard to beat
+  (Claeskens et al. 2016).
+- ◆ Not all the evidence agrees. When judges overruled an algorithm on bail, 90% did worse than the algorithm
+  (Angelova et al. 2025).
+- ◆ One approach to test is to let people flag forecasts, and decide in advance what replaces them. The rule
+  needs its own check: our median failed when a model was missing.
 
-**An interval does not already include this doubt**
+**Record the doubt, not only the replacement**
 
-- A sceptic might say a good interval already includes all our doubt, so stating confidence counts it
-  twice.
-- ◆ Ours did not include structural uncertainty. The QRA averages the models' intervals, so
-  disagreement between the models is not added.
-- We could have kept the three as separate, equally likely possibilities. The 95% interval would then have
-  covered `r pc(sep[model == "Three separate", cover95])` of outcomes, against
-  `r pc(sep[model == "QRA", cover95])` for the QRA. But its typical score would have been worse
-  (`r n2(sep[model == "Three separate", vs_baseline])` of the baseline's, against
-  `r n2(sep[model == "QRA", vs_baseline])`). ◆ Scoring did not reward showing what we didn't know.
-- ◆ Confidence can also be tested. When a submission said a rise was *highly likely*, deaths rose
-  `r meant("agree", "Highly likely")` of the time if our models agreed, and
-  `r meant("opposed", "Highly likely")` if they were opposed. Other confident words were also
-  worth less (Table S30).
-- ◆ Agreement is only a good sign if the models differ in what they assume. Ours were built to.
-  [Check: the IPCC also bases confidence on evidence and agreement.]
-
-**Swapping is one response among several**
-
-- ◆ Economics has a simple way to describe the choices. People unhappy with an organisation can leave
-  (*exit*) or speak up (*voice*), and *loyalty* makes them slower to leave (Hirschman 1970).
-- ◆ Reviewers were loyal to the QRA, and left it for another model when they had to. They never held a
-  forecast back because of doubt, as far as we can tell. [KS to check.] They did voice their doubts,
-  but only to each other.
-- ◆ The comparison only goes so far. An ensemble is a way to stay with every model at once, and has no
-  clear place in it.
-
-**What we suggest**
-
-- ◆ *For people using forecasts:* ask how confident the forecasters are, why, and whether their models
-  disagree. A narrow interval does not answer this.
-- ◆ *For people making them:* keep the default, and record beside it how confident you are, which of the
-  three reasons applies, and what would change your mind. Submit both versions if you swap, so that the
-  judgement can be scored.
+- ◆ Our submissions gave no sign of which forecasts we had doubted, or why. A forecast's interval says how
+  likely each outcome is. It doesn't say how confident its makers are in the model behind it.
+- ◆ We could only study our own judgement because the default, the choice and some of the reasons happened to
+  be kept. Teams who adjust one model by hand may leave even less of a trace.
+- ◆ We suggest keeping four things with each change: the forecast before and after, how confident you were,
+  which of the three reasons applied, and what would change your mind.
+- ◆ We can't say that this would improve forecasts. It would let teams find out whether their judgement helps.
 
 **Limits**
 
-- One team and one target. `r main[week < as.IDate("2021-07-01"), .N]` of the `r nrow(main)` swaps came
-  before July 2021, when deaths were mostly falling. One message could cover up to
-  `r main[statement != "", .N, by = statement][, max(N)]` states.
-- We did not use PHIA's framework at the time, and coded the messages years later. The codes say why
-  confidence was low, not how low.
-- We chose the three signs after seeing scores, though their definitions were already in use here.
-  Counting how many were present did not work as a confidence rating (Table S26).
-- On the log scale, swaps showed no overall gain (`r better(lg)`). An
-  [earlier plan](https://github.com/epiforecasts/covid-us-forecasts/blob/evaluation/cuf-evaluation-handoff.md) by one author made that scale the main
-  one. We chose the natural scale before scoring.
-- One author made many of the choices, wrote many of the messages, and helped code and analyse them.
-  Much of the coding and analysis used an AI assistant.
+- This is one team, one target and one year. `r main[week < as.IDate("2021-07-01"), .N]` of the
+  `r nrow(main)` swaps came before July 2021, and one message could cover up to
+  `r main[statement != "", .N, by = statement][, max(N)]` states. We describe what we did, and not how forecasters
+  behave in general.
+- We coded the messages years later. The codes say why confidence was low, not how low.
+- One author made many of the choices, wrote many of the messages, and helped code and analyse them. Much of the
+  coding and analysis used an AI assistant.
 
 ## References
 
-*We have read the PHIA guidance and the relevant parts of Dawes et al. (1989). The rest are known
-from abstracts and summaries, and all need reading in full.*
+*We have read the PHIA guidance, and the relevant parts of Dawes (1979) and Dawes et al. (1989). The
+rest are known from abstracts and summaries, and all need reading in full.*
 
+- Angelova V, Dobbie W, Yang CS (2025). Algorithmic recommendations and human discretion.
+  <https://doi.org/10.1093/restud/rdaf084>
 - Bosse NI et al. (2022). <https://doi.org/10.1371/journal.pcbi.1010405>
 - Bracher J et al. (2021). Evaluating epidemic forecasts in an interval format.
   <https://doi.org/10.1371/journal.pcbi.1008618>
+- Claeskens G et al. (2016). The forecast combination puzzle: a simple theoretical explanation.
+  <https://doi.org/10.1016/j.ijforecast.2015.12.005>
+- Dawes RM (1979). The robust beauty of improper linear models in decision making.
+  <https://doi.org/10.1037/0003-066X.34.7.571>
 - Dawes RM, Faust D, Meehl PE (1989). Clinical versus actuarial judgment.
   <https://doi.org/10.1126/science.2648573>
+- De-Arteaga M, Fogliato R, Chouldechova A (2020). A case for humans-in-the-loop: decisions in the
+  presence of erroneous algorithmic scores. <https://doi.org/10.1145/3313831.3376638>
 - Farrow DC et al. (2017). <https://doi.org/10.1371/journal.pcbi.1005248>
-- Hirschman AO (1970). Exit, voice, and loyalty: responses to decline in firms, organizations, and
-  states. Harvard University Press.
+- Fildes R et al. (2009). Effective forecasting and judgmental adjustments.
+  <https://doi.org/10.1016/j.ijforecast.2008.11.010>
+- Grove WM et al. (2000). Clinical versus mechanical prediction: a meta-analysis.
+  <https://doi.org/10.1037/1040-3590.12.1.19>
 - McAndrew T et al. (2022). <https://doi.org/10.1186/s12879-022-07794-5>
-- Meehl PE (1954). Clinical versus statistical prediction.
-  <https://doi.org/10.1037/11281-000>
+- Meehl PE (1954). Clinical versus statistical prediction. <https://doi.org/10.1037/11281-000>
 - Petropoulos F et al. (2018). <https://doi.org/10.1016/j.jom.2018.05.005>
 - PHIA (2025). Explaining uncertainty in UK intelligence assessment.
   <https://www.gov.uk/government/publications/explaining-uncertainty-in-uk-intelligence-assessment/explaining-uncertainty-in-uk-intelligence-assessment>

@@ -173,6 +173,22 @@ It added, all after seeing scores (`R/05-confidence.R`):
   possibilities.
 - Performance and the model of what prompted a swap moved to the supplement.
 
+The fifth draft asks when we overruled the default and whether it helped. The fourth draft's additions
+moved to the supplement, and the model of what prompted a swap moved back to the paper. It added, all
+after seeing scores (`R/05-spotting.R`):
+
+- Whether the defaults we swapped scored worse than the ones we kept, relative to the Hub ensemble
+  (*spotting*).
+- Whether the forecast we chose scored better than our median (*choosing*). Comparing our choices with
+  submitting the median everywhere was already planned.
+- What we would have scored by keeping our flags and always replacing with the median, and by flagging
+  with simple rules instead: the steepest forecasts, those furthest from the median, or those where
+  our models were opposed. No others were tried.
+- Swaps made when the median was the default. The comparison of every model (Table S1) leaves out the
+  11 swaps where case convolution was missing. Five of these had defaults with a WIS over 1,000 after the QRA
+  stopped, including Florida on 28 February 2022, where the swap doubled the error. The paper now gives our
+  overall performance over all state forecasts, which is slightly worse than on the smaller set.
+
 ## An earlier plan
 
 One author wrote a [plan for evaluating the same forecasts](https://github.com/epiforecasts/covid-us-forecasts/blob/evaluation/cuf-evaluation-handoff.md)
