@@ -254,16 +254,17 @@ knitr::kable(data.table(name, n2(t2$vs_baseline), big_n(t2$mean_wis), pc(t2$beat
 - ◆ One approach to test is to let people flag forecasts, and decide in advance what replaces them. That rule
   needs its own check, as our median could fail.
 
-**Which mistakes were we guarding against?**
+**Which mistakes did we catch?**
 
-- ◆ Mostly forecasts that were too high. This was partly right: `r K2("worst tenth", "too high")` of the worst
-  `r worst$forecasts` were too high, and lowering forecasts usually helped. In supply chains too, lowering a
-  forecast is more likely to help than raising one (Fildes et al. 2009).
-- ◆ But we were poor at guarding against missing a rise. A forecast that climbs away from the data is easy to see.
-  One that misses a rise looks like more of the same.
-- ◆ Missing a rise may matter more to people using forecasts than a false alarm. WIS treats errors of the
-  same size alike, and we found no record of discussing which to avoid. Teams could agree this before they
-  start. [KS to check.]
+- ◆ Mostly forecasts that were too high, though that wasn't a stated aim. The messages asked whether the uncertainty
+  looked too wide, and whether a forecast fitted recent data and its trend. Some worried that a forecast was too low.
+- ◆ This partly worked: `r K2("worst tenth", "too high")` of the worst `r worst$forecasts` were too high, and lowering
+  forecasts usually helped. In supply chains too, lowering a forecast is more likely to help than raising one
+  (Fildes et al. 2009).
+- ◆ But judging a forecast by the recent trend won't flag one that misses a turning point. A forecast that climbs away
+  from the data is easy to see. One that misses a rise looks like more of the same.
+- ◆ No message we coded weighed whether being too low was worse than being too high. Missing a rise may matter more to
+  people using forecasts, but WIS treats errors of the same size alike. Teams could agree this before they start.
 - ◆ Work on overseeing AI separates how well people tell good from bad, and how readily they raise a flag (Langer
   et al. 2024). We would add which kind of mistake they flag.
 
