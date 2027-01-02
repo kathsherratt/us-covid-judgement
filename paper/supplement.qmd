@@ -363,7 +363,8 @@ table_of(x[, .(set, share_of(`swapped_too high`, `forecasts_too high`), share_of
 ```
 
 **What we said was wrong.** Part A of the codebook, with *level* split by whether the message said the forecast was
-too high or too low. One coder split these after seeing the scores. [KS to second-code.] *Kept* are near misses, where
+too high or too low. Two coders split these separately and agreed on all 23 messages. Both had already seen the results, and
+the second coder wrote some of the messages. *Kept* are near misses, where
 the last two columns show what the suggested change would have done.
 
 ```{r}

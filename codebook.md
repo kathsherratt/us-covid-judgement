@@ -42,7 +42,9 @@ More than one can apply.
 ### Which way was the level wrong?
 
 Added in December 2026, after the forecasts had been scored, for the statements coded `level`. The codes are in
-`data/codes-direction.csv`. So far only the first coder has done this, knowing the results.
+`data/codes-direction.csv`. Each coder worked separately, without
+seeing the other's codes, and they agreed on all 23. Both had seen the results, and the second coder saw the
+definitions below beside each message.
 
 | Code | Use when the words say | Invented example |
 |---|---|---|

@@ -198,7 +198,8 @@ replace *spotting* and *choosing*. It added, all after seeing scores (`R/05-opti
 - With hindsight, how often any option would have beaten the default.
 - How the model we doubted most scored against our replacements.
 - What messages said was wrong with the default, and whether it was. This uses part A of the codebook, with *level*
-  split into too high and too low. One coder did this, knowing the scores. Results are the same without the two least
+  split into too high and too low. Two coders did this separately, knowing the results, and agreed on
+  all 23. Results are the same without the two least
   explicit messages (S30 and S31).
 - We also looked at whether replacements were closer than the default to a continuation of the last four weeks'
   trend. They were in 93 of 110 swaps, but so was our median, so this says nothing about how we chose. It is not in

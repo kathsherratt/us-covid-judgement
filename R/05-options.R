@@ -136,7 +136,8 @@ save(doubted[, .(swaps = .N, messages = uniqueN(statement), weeks = uniqueN(week
 
 # --- What reviewers said was wrong, and whether they were right --------------
 # Part A of the codebook, with "level or direction" split by what the message said
-direction <- fread("data/codes-direction.csv")
+direction <- fread("data/codes-direction.csv") # two coders, who agreed on every message
+stopifnot(direction[, all(first == second)])
 stopifnot(setequal(direction$statement, codes[A %like% "level", statement]))
 worry <- merge(pairs[group %in% c("state choice", "near miss"),
                      .(week, location, state, statement, A, alternative, swapped = group == "state choice")],

@@ -38,7 +38,7 @@ what was added afterwards.
 | `analysis-plan.md` | Definitions and comparisons |
 | `data/decisions.csv` | One row per state and week |
 | `data/codes.csv` | Final codes for each statement |
-| `data/codes-direction.csv` | Whether each message about the level of a forecast said it was too high or too low |
+| `data/codes-direction.csv` | Whether each message about the level of a forecast said it was too high or too low, from both coders |
 | `data/reviewed.csv` | Which decisions each statement covers |
 
 ## Rebuild

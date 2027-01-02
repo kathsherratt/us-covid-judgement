@@ -1,24 +1,24 @@
-statement,first
-S08,neither
-S09,too low
-S11,neither
-S12,neither
-S20,too high
-S28,too high
-S30,too low
-S31,too low
-S33,too high
-S34,too high
-S36,too low
-S38,too low
-S40,too high
-S45,too low
-S47,too low
-S49,too low
-S53,too low
-S54,too low
-S55,too low
-S60,too low
-S66,neither
-S73,too low
-S74,too low
+statement,first,second
+S08,neither,neither
+S09,too low,too low
+S11,neither,neither
+S12,neither,neither
+S20,too high,too high
+S28,too high,too high
+S30,too low,too low
+S31,too low,too low
+S33,too high,too high
+S34,too high,too high
+S36,too low,too low
+S38,too low,too low
+S40,too high,too high
+S45,too low,too low
+S47,too low,too low
+S49,too low,too low
+S53,too low,too low
+S54,too low,too low
+S55,too low,too low
+S60,too low,too low
+S66,neither,neither
+S73,too low,too low
+S74,too low,too low

@@ -59,7 +59,8 @@ D <- function(v, p = "all") di[phase == p][[v]]
 sa <- sup("said"); W <- function(k, v) sa[swapped == TRUE & said == k][[v]]
 off_by <- function(x) sprintf("%.0f%% too %s", 100 * abs(x - 1), ifelse(x > 1, "high", "low"))
 stopifnot(!sup("said-missed-rise")$said %in% "too low")
-top_high <- main[statement %in% fread("data/codes-direction.csv")[first == "too high", statement], .N, by = statement][, max(N)]
+dr <- fread("data/codes-direction.csv"); stopifnot(dr[, all(first == second)])
+top_high <- main[statement %in% dr[first == "too high", statement], .N, by = statement][, max(N)]
 K2 <- function(s, k) kd[set == s & kind == k, forecasts]
 stopifnot(nrow(failed) == 5, failed[state == "Florida", chosen > median])
 ```
@@ -136,7 +137,8 @@ notes mark gaps.*
   describes what made a swap more likely, with varying intercepts for week and state. We then ask whether the defaults we
   swapped were worse than those we kept, relative to the Hub's ensemble of many teams, as some forecasts are harder.
 - We coded the team's messages for *what looked wrong*, such as the level of the forecast or its width. After
-  seeing the scores, one coder split level into too high and too low. [KS to second-code.]
+  seeing the scores, two coders separately split level into too high and too low, and agreed on all
+  `r nrow(dr)` messages.
 - **Explanation.** We also coded *why* the forecast was doubted, using guidance for UK intelligence analysts (PHIA
   2025). It separates how likely something is from how confident the analyst is in that judgement. Confidence can be
   low because of the information, the rigour of the analysis, or a complex and volatile situation.
